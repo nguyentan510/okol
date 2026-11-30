@@ -8,7 +8,7 @@
     "./probe": "./src/probe.tsx"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1 --test-timeout=300000 --test-force-exit \"src/**/*.test.ts\"",
+    "test": "node --test --test-concurrency=1 --test-timeout=300000 --test-force-exit \"src/**/*.test.ts\" \"metrics/**/*.test.ts\"",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
