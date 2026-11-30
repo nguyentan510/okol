@@ -104,7 +104,7 @@ Thêm một giá trị vào tập đóng là thay đổi hợp đồng: chỉ qu
 - Tên hợp đồng: `<miền>.<thứ>`, viết thường, dấu chấm. **[lint]** Ví dụ: `script.beat`, `segment.spec`, `board.segment`, `timeline`, `encode.profile`, `envelope.request`, `envelope.response`, `ledger.entry`, `thresholds`, `bible`, `scene.graph`, `review.segment`, `producer.decision`.
 - Phiên bản: `<chính>.<phụ>`. Tăng số chính khi một file cũ không còn hợp lệ; khi đó phải kèm hàm chuyển file cũ.
 - Trong mã: schema Zod tên `<PascalCase>Schema`, kiểu suy ra tên `<PascalCase>`: `SegmentSpecSchema`, `SegmentSpec`.
-- Khoá JSON: camelCase. **[lint]** Không khoá động: mọi tập hợp là mảng các phần tử có `id`.
+- Khoá JSON: camelCase. **[lint]** Không khoá động: mọi tập hợp là mảng. Phần tử phải có `id` khi được tạo tác khác hoặc vân tay tham chiếu tới (beat, phân đoạn, cảnh, dữ kiện, take); danh sách giá trị có thứ tự chỉ dùng bên trong một phần tử (ví dụ `tokens`, `cues` của một beat) được phép không có `id` và được xác định bằng vị trí.
 - Trường tuỳ chọn viết thành kiểu cho phép `null` và vẫn nằm trong `required`.
 - Trường vân tay không bao giờ nằm trong tạo tác do tác nhân viết.
 
