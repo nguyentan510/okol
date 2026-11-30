@@ -1,0 +1,11 @@
+{"date": "2026-11-30", "package": "WP-K0-01", "role": "reviewer", "model": "claude-opus-5-5", "costUsd": 1.1442, "contextTokens": 116682, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-02", "role": "builder", "model": "claude-opus-5-5", "costUsd": 4.3536, "contextTokens": 213507, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-N1", "role": "builder", "model": "claude-opus-5-5", "costUsd": 1.1882, "contextTokens": 113476, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-N1", "role": "reviewer", "model": "claude-opus-5-5", "costUsd": 0.7197, "contextTokens": 102820, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-02", "role": "reviewer", "model": "claude-sonnet-5-5", "costUsd": 0.6475, "contextTokens": 129632, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-06", "role": "builder", "model": "claude-sonnet-5-5", "costUsd": 1.4148, "contextTokens": 179249, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-05", "role": "builder", "model": "claude-sonnet-5-5", "costUsd": 1.61, "contextTokens": 194061, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-05", "role": "reviewer", "model": "claude-sonnet-5-5", "costUsd": 0.4227, "contextTokens": 113137, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-06", "role": "reviewer", "model": "claude-sonnet-5-5", "costUsd": 0.3609, "contextTokens": 106671, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-06", "role": "reviewer-r2", "model": "claude-sonnet-5-5", "costUsd": 0.3508, "contextTokens": 86929, "source": "child-session usage at archive"}
+{"date": "2026-11-30", "package": "WP-K0-03", "role": "reviewer", "model": "claude-sonnet-5-5", "costUsd": 0.4377, "contextTokens": 113535, "source": "child-session usage at archive"}
