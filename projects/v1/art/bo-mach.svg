@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <g id="bo-mach">
+    <rect id="tam-mach" x="10" y="10" width="300" height="200" rx="10" fill="#1f7a4d"/>
+    <g id="duong-mach" fill="none" stroke="#9de5b8" stroke-width="2">
+      <path d="M30 40 h80 v40 h50"/><path d="M290 60 h-70 v70 h-40"/><path d="M30 180 h100 v-40 h30"/>
+    </g>
+    <rect id="o-chip" x="130" y="70" width="70" height="70" rx="6" fill="#2e3340"/>
+    <g id="tu-dien" fill="#e0b84a"><rect x="40" y="90" width="16" height="26"/><rect x="250" y="150" width="16" height="26"/><rect x="230" y="30" width="16" height="26"/></g>
+  </g>
+</svg>

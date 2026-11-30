@@ -40,4 +40,4 @@ human_gate: "chủ dự án chọn giá trị ngưỡng motion.* và determinism
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged

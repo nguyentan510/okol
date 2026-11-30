@@ -83,6 +83,10 @@ Vật phẩm: `packages/verify/metrics/human/pairs.json` (năm clip neo là năm
 - [x] Mốc bắt đầu và kết thúc (giờ:phút:giây) của từng clip neo: mặc định 0:30–1:10 cho cả năm video, tức khung 900–2100 ở 30 khung/giây (phương án C2).
 - [x] Clip đã tải về ngoài repo (`.cache/` hoặc máy chủ dự án) để tính hash, hoặc cho phép một gói tự tải: không tải; neo là link và mốc, so cặp xem trực tuyến, bỏ yêu cầu hash (phương án D1).
 
+## HG-K1-2: nghe giọng đoạn chuẩn
+
+- [x] Giọng đoạn chuẩn (9 take VieNeu-TTS, 37,73 giây, `WP-K1-03`) dùng được: đạt (chủ dự án, 30/11/2026).
+
 ## Ngưỡng motion.* và determinism.* (điểm chờ của `WP-K1-01`)
 
 - [x] Chủ dự án chấp nhận năm giá trị đề xuất ở ADR 0016 làm ngưỡng tạm và cho phép Orchestrator ghi vào `okol.thresholds.json` (30/11/2026, phương án E1): `motion.maxIdleSeconds` 2, `motion.maxSimultaneousMovers` 5, `motion.minCarryRatio` 0,75, `determinism.relaxedMinGridSsim` 0,98, `determinism.relaxedMaxPixelDiff` 16. Hiệu chỉnh lại sau khi đoạn chuẩn được nhận.
