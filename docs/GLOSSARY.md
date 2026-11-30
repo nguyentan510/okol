@@ -45,7 +45,7 @@ Khi `docs/design.md` hoặc `docs/plan.md` dùng một từ khác với bảng n
 | hệ hình | `tableau` | Một bộ vật thể duy nhất tiến hoá suốt một phân đoạn | tableau (trong văn xuôi) |
 | stage | `stage` | Trạng thái bố cục ứng với một beat: tiêu điểm, vật lùi, vật ở vùng nào | bước, pha hình |
 | tiêu điểm | `focus` | Vật duy nhất mắt phải nhìn trong một beat | trọng tâm |
-| vùng | `zone` | Ô có tên trên lưới sân khấu; tác nhân chọn vùng, mã tính toạ độ | vị trí, slot |
+| vùng | `zone` | Ô có tên trên lưới sân khấu; tác nhân chọn vùng, mã tính toạ độ. Tập đóng mười một vùng, xem `docs/conventions.md` §2 | vị trí, slot |
 | diễn viên | `actor` | Vật thể trong cảnh: hình, chữ hoặc số | đối tượng, element, layer |
 | tư thế | `pose` | Trạng thái tĩnh có tên của một diễn viên | dáng, state (trong văn xuôi) |
 | handoff | `handoff` | Tư thế tĩnh chung giữa khung cuối một phân đoạn và khung đầu phân đoạn kế | match cut, nối cảnh |

@@ -67,7 +67,7 @@ Mọi định danh nội dung viết thường, không dấu, không khoảng tr
 | Diễn viên | kebab-case, duy nhất trong phân đoạn | `ly-ca-phe` | |
 | Tư thế | kebab-case | `ly-giua-khung` | Định nghĩa trong bảng phác |
 | Motif | kebab-case | `ly-ca-phe` | Khai trong bible |
-| Vùng | tên tiếng Anh trong tập đóng của kit | `left`, `center`, `right`, `top`, `bottom` | Tập đầy đủ do `WP-K0-03` chốt |
+| Vùng | tên tiếng Anh trong tập đóng của kit | `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`, `full`, `caption` | Mười một vùng, xuất ở `ZONES` của `@okol/kit`; lý do ở `docs/adr/0005-*` |
 | Dữ kiện | `f<NNN>` | `f012` | Không dùng tiền tố `k` |
 | Nguồn | `src<NN>` | `src04` | |
 | Tài sản | `art/<slug>.svg` | `art/ly-ca-phe.svg` | Bộ phận trong SVG có `id` kebab-case |
