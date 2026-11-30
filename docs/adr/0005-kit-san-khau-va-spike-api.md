@@ -1,4 +1,4 @@
-# 0003 — Kit sân khấu, tập vùng, font và spike API Remotion
+# 0005 — Kit sân khấu, tập vùng, font và spike API Remotion
 
 Cả hai API Remotion định dùng chạy được trên Chrome Headless Shell 158.0.8127.2 và cho hash PNG từng khung trùng ở `concurrency` 1 và 3: `useGsapTimeline` (`@remotion/gsap`) và `HtmlInCanvasMotionBlur` (`@remotion/motion-blur`). Nhoè chạy bằng WebGL phần mềm vì Chrome không tạo được WebGPU ở máy thử; trên máy mục tiêu chưa thử. Cảnh thường dựng bằng kit cũng trùng hash mọi khung.
 

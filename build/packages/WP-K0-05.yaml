@@ -17,4 +17,4 @@ done:
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
-status: assigned
+status: merged
