@@ -2,10 +2,10 @@
 
 Chỉ Orchestrator ghi file này.
 
-- **Mốc hiện tại:** chưa bắt đầu. K0 mở khi mọi mục ở "Điểm chờ 0" trong `build/HUMAN.md` đã được đánh dấu.
-- **Gói đang chạy:** không có.
+- **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
+- **Gói đang chạy:** `WP-K0-01` (Builder, nhánh `wp/k0-01`).
 - **Gói đã gộp:** không có.
-- **Việc kế tiếp:** chủ dự án hoàn tất điểm chờ 0; sau đó giao `WP-K0-01`.
+- **Việc kế tiếp:** Reviewer duyệt `WP-K0-01`; gộp; giao `WP-K0-02`. Song song: chủ dự án hoàn tất điểm chờ 0.
 
 ## K0: thứ tự giao
 
