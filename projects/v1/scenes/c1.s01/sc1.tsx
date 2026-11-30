@@ -170,13 +170,12 @@ export const Scene: FC = () => {
     ty = sy - s * GRAIN.y;
   }
 
-  // Điện thoại: vào ở đầu beat 1, nảy khi câu trả lời hiện, trượt xuống góc dưới phải khi sang beat 2.
+  // Điện thoại: đã hiện ở khung 0 (mốc đầu beat ở khung 0), vào bằng phóng nhẹ ở đầu beat 1, nảy khi câu trả lời hiện, trượt xuống góc dưới phải khi sang beat 2.
   const enter = seg(open.framesSince, 0, 16);
   const bump = seg(answerCue.framesSince, 0, 6) * (1 - seg(answerCue.framesSince, 6, 12, INOUT));
   const slide = seg(next.framesSince, 0, 70, INOUT);
   const phoneStyle: CSSProperties = {
     position: "absolute", left: PHONE.cx - PHONE.w / 2, top: PHONE.cy - PHONE.h / 2, width: PHONE.w, height: PHONE.h,
-    opacity: enter,
     transform: `translate(${slide * 470}px, ${slide * 170}px) scale(${(0.92 + 0.08 * enter) * (1 + 0.05 * bump) * (1 - 0.38 * slide)})`,
   };
   const ask = seg(open.framesSince, 6, 14);
