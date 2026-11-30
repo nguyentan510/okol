@@ -22,7 +22,8 @@ function main(argv: readonly string[]): number {
     // Cảnh spike cần @remotion/gsap và @remotion/motion-blur nên chỉ chịu luật mã kit.
     const spikes = list("scenes", (n) => n.startsWith("spike-") && n.endsWith(".tsx"));
     const scenes = list("scenes", (n) => !n.startsWith("spike-") && n.endsWith(".tsx"));
-    found.push(...lintFiles([...kit, ...spikes], "kit"), ...lintFiles(scenes, "scene"));
+    const harness = list("harness", (n) => /\.tsx?$/.test(n));
+    found.push(...lintFiles([...kit, ...spikes, ...harness], "kit"), ...lintFiles(scenes, "scene"));
   } else {
     const [flag, mode, ...files] = argv;
     if (flag !== "--mode" || (mode !== "kit" && mode !== "scene") || files.length === 0) {
