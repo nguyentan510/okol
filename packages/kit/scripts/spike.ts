@@ -1,7 +1,9 @@
 // Spike API: mỗi API định dùng một cảnh thử 2 giây, dựng ở concurrency 1 (hai lần) và N (N = min(3, số lõi được dùng)), so hash PNG từng khung.
-// Kết quả (đạt, lệch, hỏng) là dữ liệu hợp lệ; lệnh chỉ thoát khác 0 khi chính lệnh hỏng.
+// Mã thoát: 0 khi mọi cảnh dựng được và hash trùng; 1 khi một cảnh dựng hỏng hoặc hash lệch (vẫn in và ghi đủ kết quả);
+// 2 khi dùng sai tham số hoặc chính lệnh hỏng.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { spikeProblems } from "./spike-verdict.ts";
 import { CompareConcurrencyError, OUT_DIR, bundleHarness, compareConcurrency, differingFrames, renderHashes } from "./frames.ts";
 
 const SPIKES = ["spike-gsap", "spike-motion-blur"] as const;
@@ -77,7 +79,9 @@ async function main(): Promise<number> {
   }
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(path.join(OUT_DIR, "spike-results.json"), `${JSON.stringify(results, null, 2)}\n`);
-  return 0;
+  const problems = spikeProblems(results);
+  for (const problem of problems) console.error(`KIT_SPIKE_MISMATCH: ${problem}`);
+  return problems.length === 0 ? 0 : 1;
 }
 
 main().then(
