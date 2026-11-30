@@ -56,6 +56,20 @@ test("khớp lời: c1.s01 đạt khi ly-ca-phe gắn mốc đầu c1.b02; gắn
   assert.equal(bad.measures["worstLateFrames"], 53);
 });
 
+test("khớp lời: mốc ở khung 0, vật đã hiện ở khung 0 là đã tới (kể cả giữ yên); vật chưa hiện ở khung 0 thì vẫn muộn", () => {
+  const ref = [{ actor: "a", beatId: "c1.b01", wordIndex: 0 }];
+  const cue0 = [{ beatId: "c1.b01", wordIndex: 0, frame: 0 }];
+  const held = track("a", 12, (f) => (f < 5 ? 0 : (f - 4) * 10));
+  const ok = checkCue(held, cue0, ref, CUE_T, P);
+  assert.equal(ok.ok, true);
+  assert.equal(ok.measures["worstLateFrames"], 0);
+  const late = checkCue(track("a", 12, (f) => (f < 5 ? 0 : (f - 4) * 10), (f) => (f < 5 ? 0 : 1)), cue0, ref, CUE_T, P);
+  assert.equal(late.ok, false);
+  assert.match(late.failures.join("\n"), /CUE_LATE: a/);
+  const absent = checkCue(track("a", 12, (f) => (f < 5 ? 0 : (f - 4) * 10)).filter((r) => r.frame >= 5).concat(track("z", 12, () => 0)), cue0, ref, CUE_T, P);
+  assert.equal(absent.ok, false);
+});
+
 test("khớp lời: diễn viên không bao giờ chuyển động là mốc chưa giải được", () => {
   const rows = track("a", 10, () => 0);
   const r = checkCue(rows, [{ beatId: "c1.b01", wordIndex: 0, frame: 3 }], [{ actor: "a", beatId: "c1.b01", wordIndex: 0 }], CUE_T, P);
