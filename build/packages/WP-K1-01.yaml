@@ -3,7 +3,7 @@ goal: "Mỗi dòng máy của bảng chấm thành một lệnh có mã thoát, 
 milestone: K1
 lane: "A"
 depends: ["WP-K1-N1"]
-owns: ["packages/verify/metrics/", "docs/rubric.md"]
+owns: ["packages/verify/metrics/", "docs/rubric.md", "packages/verify/package.json", "packages/verify/tsconfig.json"]  # mở rộng 30/11/2026 theo needs-decision: ca thử và typecheck của metrics phải nằm trong pnpm test và pnpm typecheck
 reads: ["docs/design.md", "packages/verify/", "packages/contracts/", "fixtures/demo/", "okol.thresholds.json", "build/human.md"]
 out_of_scope: ["sửa okol.thresholds.json (chỉ chủ dự án)", "sửa packages/verify/src ngoài metrics", "tải hay commit clip video có bản quyền", "chấm đẹp xấu"]
 adr: "0016"               # ADR của gói đặt tại docs/adr/0016-<slug>.md
@@ -32,11 +32,12 @@ extra_checks:
 done:
   - "docs/rubric.md liệt kê mọi dòng bảng chấm, mỗi dòng ghi máy hay người và lệnh tương ứng"
   - "mỗi dòng máy có một lệnh thoát 0 khi đạt, khác 0 khi hỏng; có ca đạt và ca hỏng trên fixtures"
-  - "mỗi dòng người có khuôn so cặp và ít nhất một clip neo: link, mốc bắt đầu và kết thúc, hash nội dung khi tải; không file video nào trong repo"
+  - "mỗi dòng người có khuôn so cặp và ít nhất một clip neo có link; mốc bắt đầu, kết thúc và hash điền ở HG-K1-4 (chủ dự án xem video), anchors --strict thoát 1 tới khi điền; không file video nào trong repo"
+  - "ca thử và typecheck của packages/verify/metrics chạy trong pnpm test và pnpm typecheck"
   - "ADR 0016 đề xuất giá trị cho motion.* và determinism.* kèm số đo trên fixtures; okol.thresholds.json không bị sửa"
   - "không file nào ngoài owns bị đổi"
 human_gate: "chủ dự án chọn giá trị ngưỡng motion.* và determinism.* từ đề xuất trong ADR 0016"
 max_returns: 2
 round: 1
 prior_review: null
-status: pending
+status: assigned

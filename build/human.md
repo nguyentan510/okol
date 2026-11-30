@@ -65,6 +65,24 @@ Chủ dự án duyệt danh sách gói K1 và ước lượng trong `build/state
 - [x] Giấy phép VieNeu-TTS cho phép dùng cho video của chủ dự án: được (Apache-2.0, chủ dự án xác nhận 30/11/2026).
 - [x] Giọng 10 take thử dùng được làm giọng nháp cho đoạn chuẩn: dùng được (chủ dự án, 30/11/2026).
 
+## HG-K1-1: duyệt lời và bảng phác đoạn chuẩn
+
+Mở khi `WP-K1-02` gộp. Chặn `WP-K1-03` (giọng) và `WP-K1-04` (minh hoạ). Trong lúc chờ: `WP-K1-01`, `WP-K1-N2`, `WP-K1-06` vẫn chạy. Thời gian phản hồi cam kết 48 giờ.
+
+Vật phẩm: `projects/v1/review/hg-k1-1.md` (lời và bảng phác theo từng beat; nguồn: `projects/v1/script.json`, `projects/v1/board/`). Thời lượng ước lượng 38,2 giây theo âm tiết, chưa đo bằng giọng thật. Ba dữ kiện f001–f003 chưa kiểm nguồn; lời không nêu số liệu.
+
+- [ ] Lời 40 giây đạt, hoặc ghi chú cụ thể theo beat:
+- [ ] Bảng phác đạt, hoặc ghi chú cụ thể theo beat:
+
+## HG-K1-4: mốc và hash của năm clip neo
+
+Mở khi `WP-K1-01` gộp. Không chặn gói nào trước `WP-K1-05`; chặn việc dùng dòng người của bảng chấm ở HG-K1-3.
+
+Vật phẩm: `packages/verify/metrics/human/pairs.json` (năm clip neo là năm video tham chiếu). Với mỗi video, chủ dự án chọn đoạn neo:
+
+- [ ] Mốc bắt đầu và kết thúc (giờ:phút:giây) của từng clip neo:
+- [ ] Clip đã tải về ngoài repo (`.cache/` hoặc máy chủ dự án) để tính hash, hoặc cho phép một gói tự tải:
+
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 
 | Điểm | Mốc | Chủ dự án nhận | Câu hỏi |
