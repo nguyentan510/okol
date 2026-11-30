@@ -39,6 +39,6 @@ done:
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
-round: 1
-prior_review: null
-status: assigned
+round: 2
+prior_review: "build/review/WP-K1-N5.md"
+status: returned
