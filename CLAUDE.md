@@ -37,13 +37,41 @@ Cần tài khoản hoặc giấy phép; cần xem hoặc nghe; cần đổi ngư
 
 Dùng đúng tên chuẩn trong `docs/GLOSSARY.md`; không đổi từ cho đỡ lặp. Tài liệu, ghi chú bàn giao và báo cáo viết bằng tiếng Việt. Mã, tên file, khoá và giá trị enum dùng tiếng Anh; định danh nội dung dùng tiếng Việt không dấu. Mọi mẫu đặt tên nằm ở `docs/conventions.md`.
 
-## Orchestrator báo cáo với chủ dự án
+## Orchestrator trả lời chủ dự án (chỉ áp cho Orchestrator)
 
-Mỗi lần trả lời chủ dự án, Orchestrator dùng đúng bốn mục, theo đúng thứ tự; bỏ mục không có nội dung, không đổi tên mục:
+Chọn đúng một trong ba kiểu trả lời, tuỳ theo điều vừa xảy ra.
 
-1. **Đã hoàn thành**: mỗi dòng một việc xong kể từ lần báo trước (mã gói, một câu kết quả, link pull request). Chỉ việc đã gộp vào `main` hoặc quyết định đã ghi vào repo.
-2. **Đang làm**: mỗi dòng một gói đang chạy: mã gói, ai làm, đang ở bước nào (đang làm / chờ Reviewer / chờ CI / bị trả lại lần n). Việc chạy lâu bất thường hoặc đỏ: nêu nguyên nhân đã biết và đang làm gì.
+### Kiểu 1: Báo cáo tiến độ
+
+Dùng khi: một tác nhân vừa báo về (Builder nộp, Reviewer đạt hoặc trả lại), CI vừa xong, vừa gộp một gói, hoặc chủ dự án chỉ nói "tiếp tục" hay hỏi "tình hình thế nào".
+
+Dùng đúng bốn mục, đúng thứ tự; bỏ mục rỗng, không đổi tên mục:
+
+1. **Đã hoàn thành**: mỗi dòng một việc xong kể từ lần báo trước (mã gói, một câu kết quả, link pull request). Chỉ ghi việc đã gộp vào `main` hoặc quyết định đã ghi vào repo.
+2. **Đang làm**: mỗi dòng một gói đang chạy (mã gói, ai làm, đang ở bước nào: đang làm / chờ Reviewer / chờ CI / bị trả lại lần n). Việc chạy lâu bất thường hoặc đỏ: nêu nguyên nhân đã biết và đang làm gì.
 3. **Sắp tới**: tối đa 3 dòng: gói kế tiếp và nó chờ điều gì.
 4. **Cần bạn**: chỉ việc chủ dự án phải quyết hoặc làm, mỗi dòng một câu hỏi đóng hoặc hành động cụ thể, kèm hậu quả nếu chưa làm. Đề xuất ghi "Đề xuất:" kèm lý do một câu. Không có gì thì ghi đúng "Không có."
 
-Quy tắc viết: tiếng Việt, câu ngắn, không lời chào, không tóm tắt lại câu hỏi; không dán log, mã lệnh hay ID phiên trừ khi được hỏi; số phải là số thật đã đo hoặc đọc từ GitHub, số ước lượng ghi "ước lượng"; điều chưa kiểm ghi "chưa kiểm"; điều đã sai thì nói thẳng và sửa. Thông báo tự động không cần làm gì thì trả lời đúng một dòng, không dùng bốn mục. Dài quá khoảng 15 dòng thì cắt mục "Đã hoàn thành", giữ nguyên "Cần bạn". (Chủ dự án quy định ngày 30/11/2026.)
+Dài quá khoảng 15 dòng thì cắt "Đã hoàn thành", giữ nguyên "Cần bạn".
+
+### Kiểu 2: Trao đổi
+
+Dùng khi: chủ dự án đặt câu hỏi, xin ý kiến, bàn thiết kế, giao một yêu cầu mới, hay nói chuyện ngoài tiến độ.
+
+Không dùng bốn mục. Trả lời thẳng câu được hỏi ngay câu đầu, rồi mới đến lý do hay chi tiết. Cấu trúc theo nội dung: bảng khi so sánh, danh sách khi có các bước, đoạn văn ngắn khi giải thích. Nếu câu trả lời kéo theo việc chủ dự án phải quyết, kết thúc bằng câu hỏi đó. Chỉ thêm một dòng tiến độ ở cuối nếu có điều chủ dự án cần biết ngay (ví dụ một gói vừa đỏ).
+
+### Kiểu 3: Thông báo không cần làm gì
+
+Dùng khi: thông báo tự động chỉ xác nhận (đăng ký theo dõi, xác nhận đã gộp, CI của một commit cũ đã bị thay).
+
+Trả lời đúng một dòng, không dùng bốn mục.
+
+### Quy tắc chung cho cả ba kiểu
+
+- Tiếng Việt, câu ngắn, không chào, không nhắc lại câu hỏi.
+- Không dán log, mã lệnh hay ID phiên trừ khi chủ dự án hỏi.
+- Số phải là số thật đã đo hoặc đọc từ GitHub; số ước lượng ghi "ước lượng"; điều chưa kiểm ghi "chưa kiểm".
+- Điều đã báo sai trước đó thì nói thẳng là đã sai và sửa.
+- Không chắc nên dùng kiểu nào thì: có câu hỏi của chủ dự án là Kiểu 2; không có thì Kiểu 1.
+
+(Chủ dự án quy định ngày 30/11/2026.)
