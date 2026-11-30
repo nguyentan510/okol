@@ -27,6 +27,12 @@ Chạy ngày 30/11/2026 bằng `pnpm --filter @okol/agents run doctor` trên con
 
 Lần chạy đầu cho `audio: ok` vì tên tệp thử là `tone-1337.wav`, tức là đáp án nằm trong tên tệp. Đã đổi tên thành `tone.wav` và chạy lại: `audio` thành `fail`. Kết quả `ok` của lần đầu bị loại. Bài học ghi lại: tên tệp thử không được chứa đáp án.
 
+**Lời gọi thật theo hợp đồng mẫu `script.beat`.** Lệnh riêng `pnpm --filter @okol/agents run smoke:contract` (không nằm trong `pnpm test`) gửi một phong bì `envelope.request` qua `ask` tới Claude bằng đường subscription, với schema `script.beat` gửi qua `--json-schema`, rồi chạy bốn bước kiểm.
+
+- Lần chạy đầu: `status: error`, mã `AGENTS_CLI_NO_RESULT`. CLI từ chối schema vì `$schema` draft 2020-12 do `toJsonSchema` sinh ra ("no schema with key or ref"). Đã sửa: `providerSchema` bỏ `$schema` trước khi gửi.
+- Lần chạy sau (30/11/2026, `claude-sonnet-5-5`): `status: ok`, `route: subscription`, đầu ra qua Zod đạt `script.beat`.
+- Dòng sổ tương ứng (không có gì nhạy cảm): `{"ticket":"v0:script.beat:c1.b01:1","project":"v0","runId":"run-2026-11-30-smk1","contract":{"name":"script.beat","version":"1.0"},"route":"subscription","provider":"anthropic","model":"claude-sonnet-5-5","status":"ok","attempts":1,"inputTokens":4346,"outputTokens":366,"startedAt":"2026-11-30T07:38:08.166Z","finishedAt":"2026-11-30T07:38:12.421Z"}`
+
 **Giới hạn của kết luận.** `video` và `audio` hỏng là kết quả của đường *CLI Claude qua công cụ Read*, không phải của mọi cách gửi. Đường API chưa thử (không có khoá), và gói này chưa có bước gửi video hoặc âm thanh qua API; doctor ghi các năng lực đó là `unknown` kèm lý do, không ghi `ok`.
 
 ## Quyết định
@@ -61,5 +67,5 @@ Lần chạy đầu cho `audio: ok` vì tên tệp thử là `tone-1337.wav`, t�
 - Đường API: chưa có khoá trong môi trường này, nên `ClaudeApiTransport` mới được thử bằng `fetch` giả. Định dạng `output_config.format` cho schema **cần kiểm chứng** khi có khoá.
 - Video và âm thanh qua đường API.
 - Hành vi khi chạm hạn ngạch thật của gói subscription: mẫu nhận diện hạn ngạch (`usage limit`, `rate limit`, http 429) mới được thử bằng dữ liệu dựng.
-- Tập con schema `okol-strict` với `--json-schema` trên hợp đồng thật: mới thử bằng một schema nhỏ; `toJsonSchema` của hợp đồng `script.beat` chưa được gửi qua CLI thật.
+- Tập con schema `okol-strict`: mới chứng minh với `script.beat`; các hợp đồng khác chưa gửi qua CLI thật.
 - Tham chiếu chéo (bước 3) và bộ nhớ đệm theo `idempotencyKey`: để gói sau.

@@ -104,6 +104,12 @@ function extractJson(text: string): unknown {
   }
 }
 
+// CLI Claude từ chối `$schema` draft 2020-12 ("no schema with key or ref"); bỏ nó trước khi gửi.
+export function providerSchema(contract: Contract): Record<string, unknown> {
+  const { $schema: _omit, ...rest } = toJsonSchema(contract);
+  return rest;
+}
+
 export function safeTicket(ticket: string): string {
   return ticket.replaceAll(":", "_");
 }
@@ -149,7 +155,7 @@ export function createAgent(options: AgentOptions): Agent {
         result = await transport.call({
           model: request.model,
           prompt: askOptions.promptText === undefined ? request.input : `${askOptions.promptText}\n\n${request.input}`,
-          jsonSchema: wantsSchema ? toJsonSchema(contract) : null,
+          jsonSchema: wantsSchema ? providerSchema(contract) : null,
           attachments: askOptions.attachments ?? [],
           web: askOptions.web ?? false,
           timeoutMs: askOptions.timeoutMs ?? DEFAULT_TIMEOUT_MS,

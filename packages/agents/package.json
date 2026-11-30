@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "doctor": "node src/cli.ts doctor"
+    "doctor": "node src/cli.ts doctor",
+    "smoke:contract": "node src/smoke-contract.ts"
   },
   "dependencies": {
     "@okol/contracts": "workspace:*",

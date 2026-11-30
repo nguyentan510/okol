@@ -33,6 +33,7 @@ test("the schema capability sends the contract's JSON Schema to the transport", 
   const transport = new FakeTransport([{ text: JSON.stringify(sampleBeat()) }]);
   await createAgent({ transport, dir: tempDir() }).ask(sampleRequest());
   assert.equal(transport.calls[0]?.jsonSchema?.title, "script.beat");
+  assert.equal(transport.calls[0]?.jsonSchema?.$schema, undefined);
   const noSchema = new FakeTransport([{ text: JSON.stringify(sampleBeat()) }]);
   await createAgent({ transport: noSchema, dir: tempDir() }).ask(sampleRequest({ capabilities: ["text"] }));
   assert.equal(noSchema.calls[0]?.jsonSchema, null);
