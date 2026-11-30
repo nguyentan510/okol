@@ -1,0 +1,41 @@
+id: WP-K1-03
+goal: "Lời đoạn chuẩn đã duyệt được đọc bằng VieNeu-TTS thành take theo câu và timeline theo khung, để mọi mốc lời của bảng phác phân giải được thành khung"
+milestone: K1
+lane: "B"
+depends: ["WP-K1-02", "WP-K1-N4"]
+owns: ["projects/v1/audio/", "projects/v1/timeline.json", "packages/voice/src/errors.ts", "packages/voice/providers/", "packages/voice/spike/"]
+reads: ["projects/v1/script.json", "projects/v1/board/", "packages/voice/", "packages/contracts/", "docs/adr/0004-voice-provider-and-aligner.md", "docs/adr/0014-*", "build/human.md"]
+out_of_scope: ["sửa lời hay bảng phác (đã duyệt ở HG-K1-1)", "đổi giao diện provider hay Aligner ngoài errors.ts", "chấm giọng hay dở (HG-K1-2)"]
+adr: null
+context:
+  - path: "docs/adr/0014-*"
+    why: "VieNeu-TTS v3 Turbo trên máy mục tiêu: 0,91 giây đọc mỗi giây âm thanh, CER trung bình 3,66%; việc hoãn: ghim revision model, khoá môi trường Python"
+  - path: "build/human.md"
+    why: "HG-K1-0: giấy phép và giọng nháp đã được chấp nhận; HG-K1-1: lời đạt nguyên văn"
+  - path: "build/state.md"
+    why: "Việc hoãn: chuyển VOICE_PROVIDER_FAILED vào src/errors.ts; ghim revision model; khoá môi trường Python"
+env:
+  - "máy mục tiêu: container cloud 4 lõi, 15 GB RAM, không GPU; model và đệm ngoài repo (.cache/)"
+  - "đọc và đo chạy lần lượt dưới khoá máy"
+ask_before:
+  - "CER trung bình của Whisper trên các take vượt 5% hoặc một câu vượt 15%"
+  - "thời lượng thật ngoài 35–45 giây"
+  - "cần sửa chữ của lời để giọng đọc đúng (ví dụ cách viết 'ây ai')"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-03 --base origin/main
+extra_checks:
+  - "lệnh dựng giọng projects/v1 bằng VieNeu-TTS (ghi trong handoff), chạy hai lần: lần hai trúng đệm hoàn toàn"
+done:
+  - "mỗi câu một take 48 kHz, tổng mẫu bằng tổng khung nhân 1.600; timeline.json qua hợp đồng timeline"
+  - "mọi mốc lời trong projects/v1/board/ phân giải được thành số khung nguyên"
+  - "handoff ghi CER từng take và thời lượng thật"
+  - "VOICE_PROVIDER_FAILED nằm trong packages/voice/src/errors.ts; revision model VieNeu-TTS được ghim; môi trường Python có file khoá"
+  - "không file nào ngoài owns bị đổi"
+human_gate: "HG-K1-2: chủ dự án nghe giọng đoạn chuẩn"
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned

@@ -5,7 +5,7 @@ Chỉ Orchestrator ghi file này.
 - **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
 - **Gói đang chạy:** đợt 2 K1: `WP-K1-N2`, `WP-K1-01`, `WP-K1-02` (giao 12:47 UTC). Đợt 1 đã gộp: `WP-K1-N1` (#24), `WP-K1-N3` (#23), `WP-K1-N4` (#26).
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** sau `WP-K1-N1` gộp: giao song song `WP-K1-N2`, `WP-K1-01`, `WP-K1-02`. Chạy `hashes` và `kit-hashes` trên máy local trước video phát hành đầu tiên.
+- **Việc kế tiếp:** giao `WP-K1-03` (giọng) và `WP-K1-04` (minh hoạ) ngay; sau `WP-K1-01` gộp: `WP-K1-06` (hai cảnh vàng) và `WP-K1-N5` (dọn đường). `WP-K1-05` sau 01, 03, 04, N2, N3, N5 và HG-K1-2.
 
 ## Quyền và cách thực thi
 
@@ -59,7 +59,7 @@ Chỉ Orchestrator ghi file này.
 
 - ADR 0005 mục Lint và ADR 0010 hàng spike lỗi thời; lint kit còn lọt tham số hàm, `Math[k]`, `Reflect.get`, `eval`, tách lồng nhau; bí danh theo tên cả file có thể bắt thừa (review `WP-K1-N3`). Spike thoát 1 khi lệch, kể cả cảnh nhoè.
 - Voice: chưa có file khoá môi trường Python, chưa ghim revision model VieNeu-TTS; chuyển `VOICE_PROVIDER_FAILED` vào `src/errors.ts` ở `WP-K1-03` (review `WP-K1-N4`).
-- Repo chưa có lệnh kiểm cả dự án (`project-check`); `WP-K1-02` kiểm bằng script tạm. Mở gói tuần tự trước `WP-K1-05`.
+- Repo chưa có lệnh kiểm cả dự án (`project-check`); `WP-K1-02` kiểm bằng script tạm. Làm ở `WP-K1-N5`.
 - Ngưỡng so le, đường cong, chữ chưa có khoá trong `okol.thresholds.json`; thêm khoá là đổi hợp đồng `thresholds` (gói tuần tự). Bảng phác `fixtures/demo` c1.s01 lệch mã cảnh (`ly-ca-phe` gắn mốc đầu beat nhưng chỉ vẽ ở cảnh 2), dòng Khớp lời bắt được (review `WP-K1-01`).
 - Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
 

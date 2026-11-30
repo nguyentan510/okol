@@ -1,0 +1,44 @@
+id: WP-K1-N5
+goal: "Dọn đường cho đoạn chuẩn: hợp đồng ngưỡng có khoá cho so le, đường cong, chữ; có lệnh kiểm cả dự án; fixtures c1.s01 khớp bảng phác; clip neo có mốc theo quyết định HG-K1-4"
+milestone: K1
+lane: "sequential"
+depends: ["WP-K1-01"]
+owns: ["packages/contracts/", "fixtures/demo/", "packages/verify/metrics/", "package.json", "okol.thresholds.json"]
+reads: ["docs/adr/0013-board-segment-so-khung-canh-va-export-scene.md", "docs/adr/0016-*", "docs/rubric.md", "build/human.md", "build/handoff/WP-K1-02.md", "build/review/WP-K1-01.md", "projects/v1/"]
+out_of_scope: ["đổi giá trị ngưỡng đã chốt (motion.*, determinism.*, cue.*, audio.*)", "sửa projects/v1", "sửa packages/kit, packages/render, packages/store"]
+adr: "0017"               # ADR của gói đặt tại docs/adr/0017-<slug>.md
+context:
+  - path: "docs/adr/0016-*"
+    why: "bảng 'Tham số chưa có khoá': staggerMinSpreadFrames, curveMinRunFrames, curveMinSpeedVariation, textBaseFrames, textFramesPerWord đang nằm trong Params của metrics"
+  - path: "build/human.md"
+    why: "HG-K1-4: neo mặc định 0:30–1:10 (khung 900–2100) cho cả năm video, không tải clip, bỏ yêu cầu hash; E1: chủ dự án cho Orchestrator ghi ngưỡng; okol.thresholds.json chỉ thêm khoá mới, không đổi giá trị đã có"
+  - path: "build/handoff/WP-K1-02.md"
+    why: "mục 5: script kiểm dự án tạm; lệnh project-check thật phải thay được script đó trên projects/v1"
+  - path: "build/review/WP-K1-01.md"
+    why: "non_blocking: lệch bảng phác fixtures c1.s01 (ly-ca-phe gắn mốc đầu beat nhưng chỉ vẽ ở cảnh 2); cli.test.ts thiếu ca hỏng mức lệnh cho curve và focus"
+env:
+  - "CI 6 job song song; không cần máy mục tiêu"
+ask_before:
+  - "giá trị cho khoá ngưỡng mới khác giá trị đang dùng trong Params của metrics (ADR 0016)"
+  - "lệnh project-check cần dữ liệu mà projects/v1 chưa có (timeline, segments, lock) và không thể bỏ qua có điều kiện"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N5 --base origin/main
+extra_checks:
+  - "pnpm okol:project-check -- --project projects/v1 (tên lệnh do gói đặt, ghi trong handoff)"
+  - "node packages/verify/metrics/cli.ts anchors --strict true"
+done:
+  - "hợp đồng thresholds có khoá cho staggerMinSpreadFrames, curveMinRunFrames, curveMinSpeedVariation, textBaseFrames, textFramesPerWord; okol.thresholds.json ghi đúng giá trị đang dùng ở ADR 0016; metrics đọc từ file ngưỡng, không còn hằng số riêng"
+  - "lệnh kiểm cả dự án chạy được từ gốc repo, thoát 0 trên fixtures/demo và trên projects/v1 (phần còn thiếu của projects/v1 được báo là chưa có, không báo hỏng); có ca hỏng"
+  - "bảng phác fixtures/demo c1.s01 khớp mã cảnh; dòng Khớp lời thoát 0 trên c1.s01"
+  - "pairs.json: năm neo có startFrame 900, endFrame 2100; anchors --strict thoát 0 mà không đòi contentHash"
+  - "cli.test.ts có ca hỏng mức lệnh cho curve và focus"
+  - "ADR 0017 ghi khoá mới và quyết định HG-K1-4"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: pending

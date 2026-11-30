@@ -1,0 +1,38 @@
+id: WP-K1-04
+goal: "Có minh hoạ SVG cho mọi vật trong bảng phác đoạn chuẩn, bộ phận có tên để chuyển động, không chứa chữ, qua một lệnh kiểm SVG"
+milestone: K1
+lane: "C"
+depends: ["WP-K1-02"]
+owns: ["projects/v1/art/", "packages/verify/art/"]
+reads: ["projects/v1/board/", "projects/v1/script.json", "docs/design.md", "docs/conventions.md", "fixtures/demo/art/", "build/human.md"]
+out_of_scope: ["sửa bảng phác (đã duyệt ở HG-K1-1)", "viết mã cảnh hay chuyển động", "chấm đẹp xấu"]
+adr: "0018"               # ADR của gói đặt tại docs/adr/0018-<slug>.md
+context:
+  - path: "projects/v1/board/"
+    why: "danh sách vật (diễn viên) và bộ phận mà bảng phác nhắc tới, kể cả nền sống: sóng, mây, chim, người, xe tải"
+  - path: "docs/conventions.md"
+    why: "mục 2: tài sản art/<slug>.svg, bộ phận trong SVG có id kebab-case"
+  - path: "build/human.md"
+    why: "điều chủ dự án thích ở bảng tham chiếu: minh hoạ động, nền sống; HG-K1-1 giữ nền sống ở mọi beat"
+env:
+  - "không cần máy mục tiêu"
+ask_before:
+  - "một vật trong bảng phác cần ảnh bitmap hoặc tài sản có giấy phép ngoài"
+  - "lệnh kiểm SVG cần quy tắc mới chưa có trong conventions"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-04 --base origin/main
+extra_checks:
+  - "lệnh kiểm SVG của gói (ghi trong handoff) chạy trên projects/v1/art/"
+done:
+  - "lệnh kiểm SVG thoát 0 khi: SVG hợp lệ, không có phần tử text, không tham chiếu ngoài (href http, font ngoài), id kebab-case; có ca hỏng cho từng điều"
+  - "mọi diễn viên và bộ phận mà projects/v1/board/ nhắc tới có trong một file art/<slug>.svg với đúng id; lệnh kiểm báo thiếu bằng mã thoát khác 0"
+  - "ADR 0018 ghi quy tắc kiểm SVG"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned

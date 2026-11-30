@@ -36,4 +36,4 @@ human_gate: "HG-K1-1: chủ dự án duyệt lời và bảng phác"
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged
