@@ -1,0 +1,9 @@
+.git
+node_modules
+**/node_modules
+out
+.cache
+dist
+providers.json
+.env
+.env.*
