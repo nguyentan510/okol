@@ -3,8 +3,8 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
-- **Gói đang chạy:** làn A `WP-K0-03` (nhánh `wp/k0-03`, rồi `WP-K0-04`); làn B `WP-K0-06` (`wp/k0-06`); làn C `WP-K0-05` (`wp/k0-05`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
-- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0); đều Reviewer đạt, CI xanh, 30/11/2026.
+- **Gói đang chạy:** làn A `WP-K0-03` (nhánh `wp/k0-03`, rồi `WP-K0-04`); làn B `WP-K0-06` (`wp/k0-06`); làn C trống (chờ điểm chờ 0 cho `WP-K0-07`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
+- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6); đều Reviewer đạt, CI xanh, 30/11/2026.
 - **Việc kế tiếp:** duyệt và gộp từng gói của ba làn; giao `WP-K0-04` khi làn A xong `WP-K0-03`. `WP-K0-07` chặn bởi điểm chờ 0 (tài khoản model, điều khoản). `WP-K0-08` sau 03, 04, 05.
 
 ## Quyền và cách thực thi
@@ -29,6 +29,7 @@ Chỉ Orchestrator ghi file này.
 ## Việc hoãn từ review
 
 - `check:owns` nên bắt buộc hoặc cảnh báo khi thiếu `--base` (review `WP-K0-N1`).
+- Bộ quét import của `@okol/store` đọc bằng văn bản; digest Docker mặc định là hash `Dockerfile`, `WP-K0-08` truyền digest thật (review `WP-K0-05`).
 - `ROOT_OWNED_DIRS` cài cứng `tools/`; CI chưa chạy trong ảnh Docker; ADR 0001 ghi sai số ca thử (review `WP-K0-01`).
 
 ## Ước lượng

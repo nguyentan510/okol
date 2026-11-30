@@ -1,4 +1,4 @@
-# 0003 — Provider TTS giả, bộ căn chỉnh theo âm tiết, bộ nhớ đệm take
+# 0004 — Provider TTS giả, bộ căn chỉnh theo âm tiết, bộ nhớ đệm take
 
 `@okol/voice` ở K0 dùng một provider TTS giả tất định và một `Aligner` chia đều theo âm tiết; provider thật và Whisper chưa được thử, ghi là "cần kiểm chứng".
 
