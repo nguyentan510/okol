@@ -1,0 +1,315 @@
+{
+  "machine": {
+    "startedAt": "2026-11-30T08:50:00.001Z",
+    "node": "v22.23.5",
+    "nproc": 4,
+    "cpus": 4,
+    "memTotalMb": 16087,
+    "loadavg": [
+      3.43,
+      2.32,
+      1.47
+    ],
+    "uname": "Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux",
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "concurrency": 4,
+  "runs": [
+    {
+      "mode": "cold",
+      "concurrency": 4,
+      "voiceMs": 23,
+      "voice": {
+        "cacheHits": 6,
+        "cacheMisses": 0,
+        "takes": 6,
+        "durationFrames": 265
+      },
+      "segments": [
+        {
+          "id": "c1.s01",
+          "cacheHit": false,
+          "ms": 21945,
+          "key": "1e0e209911c8075b39b6c5d0782a6ed6b46444319eb9b5a38cff65ce948a3988"
+        },
+        {
+          "id": "c1.s02",
+          "cacheHit": false,
+          "ms": 14736,
+          "key": "e8c94d3935e8e66a2b5f59f92658ff826525c66f0088e48f587caa5fa7cf30d7"
+        },
+        {
+          "id": "c2.s01",
+          "cacheHit": false,
+          "ms": 18035,
+          "key": "530fa4e6aaf3d82257f4970aa77240c6bd154a9f41dbb0f3def5ca822fdda7c5"
+        }
+      ],
+      "renderedSegments": 3,
+      "cacheHits": 0,
+      "concatMs": 836,
+      "muxMs": 547,
+      "totalMs": 56481,
+      "finalFrames": 265,
+      "timelineFrames": 265,
+      "finalFile": "/home/user/okol/out/bench/final-4-1/final.mp4",
+      "audioSamples": 424000,
+      "audioSeconds": 8.833,
+      "videoSeconds": 8.833333,
+      "peak": {
+        "rssMb": 2137,
+        "atMs": 33872,
+        "pssMb": null,
+        "maxProcesses": 10
+      },
+      "samplesThinned": [
+        {
+          "tMs": 3,
+          "rssMb": 130,
+          "pssMb": 128,
+          "processes": 1
+        },
+        {
+          "tMs": 14919,
+          "rssMb": 1126,
+          "pssMb": 1124,
+          "processes": 2
+        },
+        {
+          "tMs": 19967,
+          "rssMb": 1986,
+          "pssMb": 1450,
+          "processes": 10
+        },
+        {
+          "tMs": 31515,
+          "rssMb": 1187,
+          "pssMb": 1185,
+          "processes": 2
+        },
+        {
+          "tMs": 36855,
+          "rssMb": 1035,
+          "pssMb": 1033,
+          "processes": 2
+        },
+        {
+          "tMs": 46299,
+          "rssMb": 1201,
+          "pssMb": 1199,
+          "processes": 2
+        },
+        {
+          "tMs": 51721,
+          "rssMb": 1965,
+          "pssMb": 1432,
+          "processes": 10
+        }
+      ]
+    },
+    {
+      "mode": "cold",
+      "concurrency": 4,
+      "voiceMs": 11,
+      "voice": {
+        "cacheHits": 6,
+        "cacheMisses": 0,
+        "takes": 6,
+        "durationFrames": 265
+      },
+      "segments": [
+        {
+          "id": "c1.s01",
+          "cacheHit": false,
+          "ms": 16394,
+          "key": "1e0e209911c8075b39b6c5d0782a6ed6b46444319eb9b5a38cff65ce948a3988"
+        },
+        {
+          "id": "c1.s02",
+          "cacheHit": false,
+          "ms": 14182,
+          "key": "e8c94d3935e8e66a2b5f59f92658ff826525c66f0088e48f587caa5fa7cf30d7"
+        },
+        {
+          "id": "c2.s01",
+          "cacheHit": false,
+          "ms": 17845,
+          "key": "530fa4e6aaf3d82257f4970aa77240c6bd154a9f41dbb0f3def5ca822fdda7c5"
+        }
+      ],
+      "renderedSegments": 3,
+      "cacheHits": 0,
+      "concatMs": 782,
+      "muxMs": 514,
+      "totalMs": 50154,
+      "finalFrames": 265,
+      "timelineFrames": 265,
+      "finalFile": "/home/user/okol/out/bench/final-4-2/final.mp4",
+      "audioSamples": 424000,
+      "audioSeconds": 8.833,
+      "videoSeconds": 8.833333,
+      "peak": {
+        "rssMb": 2156,
+        "atMs": 28283,
+        "pssMb": 1629,
+        "maxProcesses": 10
+      },
+      "samplesThinned": [
+        {
+          "tMs": 17,
+          "rssMb": 1061,
+          "pssMb": 1059,
+          "processes": 2
+        },
+        {
+          "tMs": 9908,
+          "rssMb": 1221,
+          "pssMb": 1219,
+          "processes": 2
+        },
+        {
+          "tMs": 15323,
+          "rssMb": 1420,
+          "pssMb": 1422,
+          "processes": 3
+        },
+        {
+          "tMs": 25966,
+          "rssMb": 1241,
+          "pssMb": 1227,
+          "processes": 2
+        },
+        {
+          "tMs": 31724,
+          "rssMb": 1092,
+          "pssMb": 1090,
+          "processes": 2
+        },
+        {
+          "tMs": 40460,
+          "rssMb": 1233,
+          "pssMb": 1231,
+          "processes": 2
+        },
+        {
+          "tMs": 45809,
+          "rssMb": 2050,
+          "pssMb": 1500,
+          "processes": 10
+        }
+      ]
+    },
+    {
+      "mode": "warm",
+      "concurrency": 4,
+      "voiceMs": 14,
+      "voice": {
+        "cacheHits": 6,
+        "cacheMisses": 0,
+        "takes": 6,
+        "durationFrames": 265
+      },
+      "segments": [
+        {
+          "id": "c1.s01",
+          "cacheHit": true,
+          "ms": 2,
+          "key": "1e0e209911c8075b39b6c5d0782a6ed6b46444319eb9b5a38cff65ce948a3988"
+        },
+        {
+          "id": "c1.s02",
+          "cacheHit": true,
+          "ms": 1,
+          "key": "e8c94d3935e8e66a2b5f59f92658ff826525c66f0088e48f587caa5fa7cf30d7"
+        },
+        {
+          "id": "c2.s01",
+          "cacheHit": true,
+          "ms": 1,
+          "key": "530fa4e6aaf3d82257f4970aa77240c6bd154a9f41dbb0f3def5ca822fdda7c5"
+        }
+      ],
+      "renderedSegments": 0,
+      "cacheHits": 3,
+      "concatMs": 878,
+      "muxMs": 517,
+      "totalMs": 1797,
+      "finalFrames": 265,
+      "timelineFrames": 265,
+      "finalFile": "/home/user/okol/out/bench/final-4-3/final.mp4",
+      "audioSamples": 424000,
+      "audioSeconds": 8.833,
+      "videoSeconds": 8.833333,
+      "peak": {
+        "rssMb": 1132,
+        "atMs": 1537,
+        "pssMb": 1129,
+        "maxProcesses": 3
+      },
+      "samplesThinned": [
+        {
+          "tMs": 16,
+          "rssMb": 1093,
+          "pssMb": 1091,
+          "processes": 2
+        }
+      ]
+    },
+    {
+      "mode": "warm",
+      "concurrency": 4,
+      "voiceMs": 7,
+      "voice": {
+        "cacheHits": 6,
+        "cacheMisses": 0,
+        "takes": 6,
+        "durationFrames": 265
+      },
+      "segments": [
+        {
+          "id": "c1.s01",
+          "cacheHit": true,
+          "ms": 1,
+          "key": "1e0e209911c8075b39b6c5d0782a6ed6b46444319eb9b5a38cff65ce948a3988"
+        },
+        {
+          "id": "c1.s02",
+          "cacheHit": true,
+          "ms": 1,
+          "key": "e8c94d3935e8e66a2b5f59f92658ff826525c66f0088e48f587caa5fa7cf30d7"
+        },
+        {
+          "id": "c2.s01",
+          "cacheHit": true,
+          "ms": 1,
+          "key": "530fa4e6aaf3d82257f4970aa77240c6bd154a9f41dbb0f3def5ca822fdda7c5"
+        }
+      ],
+      "renderedSegments": 0,
+      "cacheHits": 3,
+      "concatMs": 814,
+      "muxMs": 511,
+      "totalMs": 1682,
+      "finalFrames": 265,
+      "timelineFrames": 265,
+      "finalFile": "/home/user/okol/out/bench/final-4-4/final.mp4",
+      "audioSamples": 424000,
+      "audioSeconds": 8.833,
+      "videoSeconds": 8.833333,
+      "peak": {
+        "rssMb": 1133,
+        "atMs": 1534,
+        "pssMb": 1129,
+        "maxProcesses": 3
+      },
+      "samplesThinned": [
+        {
+          "tMs": 16,
+          "rssMb": 1093,
+          "pssMb": 1091,
+          "processes": 2
+        }
+      ]
+    }
+  ]
+}

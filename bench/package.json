@@ -1,0 +1,15 @@
+{
+  "name": "@okol/bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lát cắt dọc và phép đo hiệu năng K0. Không thuộc workspace pnpm (pnpm-workspace.yaml nằm ngoài owns của WP-K0-09); chạy bằng node trực tiếp.",
+  "scripts": {
+    "bench:slice": "node src/cli.ts slice",
+    "bench:matrix": "node src/cli.ts matrix",
+    "bench:resume": "node src/cli.ts resume",
+    "bench:hashes": "node src/cli.ts hashes",
+    "bench:all": "node src/cli.ts all",
+    "typecheck": "../packages/render/node_modules/.bin/tsc --noEmit -p tsconfig.json"
+  }
+}
