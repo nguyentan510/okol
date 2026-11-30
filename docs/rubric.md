@@ -20,6 +20,8 @@ Ngưỡng đọc từ `okol.thresholds.json`. Cờ `--thresholds <file>` trỏ t
 
 Tham số của số đo chưa có khoá trong `okol.thresholds.json` (đứng ở `Params` trong `packages/verify/metrics/lib.ts`, ghi đè bằng `--params <file>`) là giá trị đề xuất, chưa chốt; ADR 0016 liệt kê chúng và đề nghị khoá.
 
+Mốc lời ở khung 0 của phân đoạn (dòng 1): vật đã hiện ở khung 0 (có hộp, độ mờ từ 0,5, kích thước dương) được tính là đã tới ở khung 0, `lateBy` bằng 0, kể cả khi vật giữ yên vài khung cho handoff. Lý do: phép đo chuyển động chỉ xét từ khung 1 nên không thấy vật đã có sẵn. Vật chưa hiện ở khung 0 thì vẫn tính theo khung bắt đầu chuyển động và báo muộn như cũ.
+
 Dữ liệu vào là `boxes.jsonl` của một phân đoạn (khung tính từ đầu phân đoạn, như `renderSegment` ghi), kèm timeline, bảng phác và đặc tả phân đoạn của chính phân đoạn đó.
 
 ## 2. Dòng máy

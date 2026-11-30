@@ -1,0 +1,92 @@
+{
+  "segment": "c1.s01",
+  "tableau": "Hai làn song song cùng một vạch đích: người đi bộ bên trái, người đạp xe bên phải, rồi hai cột thời gian ở giữa",
+  "actors": [
+    { "id": "vach-dich", "label": "Vạch đích chung của hai làn, ở trên cùng" },
+    { "id": "duong-di-bo", "label": "Làn của người đi bộ, bên trái" },
+    { "id": "duong-dap-xe", "label": "Làn của người đạp xe, bên phải, so le sau làn kia" },
+    { "id": "nguoi-di-bo", "label": "Người đi bộ, chạy dọc làn trái từ dưới lên" },
+    { "id": "nguoi-dap-xe", "label": "Người đạp xe, chạy dọc làn phải từ dưới lên" },
+    { "id": "thanh-di-bo", "label": "Cột thời gian đi bộ, cao 40 phần" },
+    { "id": "thanh-dap-xe", "label": "Cột thời gian đạp xe, cao 12 phần, so le sau cột kia" },
+    { "id": "nhan-ba-km", "label": "Chữ thiết kế nêu quãng đường chung" },
+    { "id": "nhan-di-bo", "label": "Chữ thiết kế nêu thời gian đi bộ" },
+    { "id": "nhan-dap-xe", "label": "Chữ thiết kế nêu thời gian đạp xe" },
+    { "id": "nhan-gap-ba", "label": "Chữ thiết kế nêu tỷ lệ giữa hai thời gian" }
+  ],
+  "poses": [],
+  "stages": [
+    {
+      "beatId": "c1.b01",
+      "placements": [
+        { "actor": "duong-di-bo", "zone": "left", "role": "focus" },
+        { "actor": "duong-dap-xe", "zone": "right", "role": "normal" },
+        { "actor": "vach-dich", "zone": "top", "role": "normal" },
+        { "actor": "nhan-ba-km", "zone": "top", "role": "normal" },
+        { "actor": "nguoi-di-bo", "zone": "left", "role": "normal" },
+        { "actor": "nguoi-dap-xe", "zone": "right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b02",
+      "placements": [
+        { "actor": "nguoi-di-bo", "zone": "left", "role": "focus" },
+        { "actor": "duong-di-bo", "zone": "left", "role": "normal" },
+        { "actor": "duong-dap-xe", "zone": "right", "role": "dim" },
+        { "actor": "nguoi-dap-xe", "zone": "right", "role": "dim" },
+        { "actor": "vach-dich", "zone": "top", "role": "normal" },
+        { "actor": "nhan-ba-km", "zone": "top", "role": "dim" },
+        { "actor": "nhan-di-bo", "zone": "bottom-left", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b03",
+      "placements": [
+        { "actor": "nguoi-dap-xe", "zone": "right", "role": "focus" },
+        { "actor": "duong-dap-xe", "zone": "right", "role": "normal" },
+        { "actor": "duong-di-bo", "zone": "left", "role": "dim" },
+        { "actor": "nguoi-di-bo", "zone": "left", "role": "dim" },
+        { "actor": "vach-dich", "zone": "top", "role": "normal" },
+        { "actor": "nhan-ba-km", "zone": "top", "role": "dim" },
+        { "actor": "nhan-di-bo", "zone": "bottom-left", "role": "normal" },
+        { "actor": "nhan-dap-xe", "zone": "bottom-right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b04",
+      "placements": [
+        { "actor": "nhan-gap-ba", "zone": "center", "role": "focus" },
+        { "actor": "thanh-di-bo", "zone": "center", "role": "normal" },
+        { "actor": "thanh-dap-xe", "zone": "center", "role": "normal" },
+        { "actor": "nguoi-di-bo", "zone": "left", "role": "dim" },
+        { "actor": "nguoi-dap-xe", "zone": "right", "role": "dim" },
+        { "actor": "duong-di-bo", "zone": "left", "role": "dim" },
+        { "actor": "duong-dap-xe", "zone": "right", "role": "dim" },
+        { "actor": "vach-dich", "zone": "top", "role": "dim" },
+        { "actor": "nhan-di-bo", "zone": "bottom-left", "role": "normal" },
+        { "actor": "nhan-dap-xe", "zone": "bottom-right", "role": "normal" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "quang-duong", "actor": "nhan-ba-km", "beatId": "c1.b01", "text": "3 km" },
+    { "id": "thoi-gian-di-bo", "actor": "nhan-di-bo", "beatId": "c1.b02", "text": "40 phút" },
+    { "id": "thoi-gian-dap-xe", "actor": "nhan-dap-xe", "beatId": "c1.b03", "text": "12 phút" },
+    { "id": "ty-le-thoi-gian", "actor": "nhan-gap-ba", "beatId": "c1.b04", "text": "Gấp 3 lần" }
+  ],
+  "handoffIn": null,
+  "handoffOut": null,
+  "cueBindings": [
+    { "id": "hien-hai-lan", "actor": "duong-di-bo", "beatId": "c1.b01", "text": "quãng", "occurrence": null, "pose": null },
+    { "id": "ke-vach-dich", "actor": "vach-dich", "beatId": "c1.b01", "text": "quãng", "occurrence": null, "pose": null },
+    { "id": "hien-ba-km", "actor": "nhan-ba-km", "beatId": "c1.b01", "text": "ba", "occurrence": null, "pose": null },
+    { "id": "nguoi-di-bo-vao", "actor": "nguoi-di-bo", "beatId": "c1.b01", "text": "bộ", "occurrence": null, "pose": null },
+    { "id": "nguoi-dap-xe-vao", "actor": "nguoi-dap-xe", "beatId": "c1.b01", "text": "xe", "occurrence": null, "pose": null },
+    { "id": "nguoi-di-bo-di", "actor": "nguoi-di-bo", "beatId": "c1.b02", "text": null, "occurrence": null, "pose": null },
+    { "id": "hien-bon-muoi-phut", "actor": "nhan-di-bo", "beatId": "c1.b02", "text": "bốn", "occurrence": null, "pose": null },
+    { "id": "nguoi-dap-xe-di", "actor": "nguoi-dap-xe", "beatId": "c1.b03", "text": null, "occurrence": null, "pose": null },
+    { "id": "hien-muoi-hai-phut", "actor": "nhan-dap-xe", "beatId": "c1.b03", "text": "mười", "occurrence": null, "pose": null },
+    { "id": "hai-cot-moc-len", "actor": "thanh-di-bo", "beatId": "c1.b04", "text": null, "occurrence": null, "pose": null },
+    { "id": "hien-gap-ba", "actor": "nhan-gap-ba", "beatId": "c1.b04", "text": "chênh", "occurrence": null, "pose": null }
+  ]
+}

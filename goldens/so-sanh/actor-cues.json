@@ -1,0 +1,13 @@
+[
+  { "actor": "duong-di-bo", "beatId": "c1.b01", "wordIndex": 2 },
+  { "actor": "vach-dich", "beatId": "c1.b01", "wordIndex": 2 },
+  { "actor": "nhan-ba-km", "beatId": "c1.b01", "wordIndex": 4 },
+  { "actor": "nguoi-di-bo", "beatId": "c1.b01", "wordIndex": 10 },
+  { "actor": "nguoi-dap-xe", "beatId": "c1.b01", "wordIndex": 15 },
+  { "actor": "nguoi-di-bo", "beatId": "c1.b02", "wordIndex": 0 },
+  { "actor": "nhan-di-bo", "beatId": "c1.b02", "wordIndex": 5 },
+  { "actor": "nguoi-dap-xe", "beatId": "c1.b03", "wordIndex": 0 },
+  { "actor": "nhan-dap-xe", "beatId": "c1.b03", "wordIndex": 5 },
+  { "actor": "thanh-di-bo", "beatId": "c1.b04", "wordIndex": 0 },
+  { "actor": "nhan-gap-ba", "beatId": "c1.b04", "wordIndex": 5 }
+]
