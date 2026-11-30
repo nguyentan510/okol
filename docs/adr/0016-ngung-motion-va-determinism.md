@@ -63,7 +63,7 @@ Các tham số dưới đây nằm trong `Params` (`packages/verify/metrics/lib.
 - `okol.thresholds.json` không đổi; lệnh `rhythm`, `carry`, `determinism --mode relaxed` thoát 2 cho tới khi chủ dự án chốt (`HG` của gói: chọn giá trị `motion.*` và `determinism.*`).
 - Khớp lời đo khung tới là khung bắt đầu chuyển động gần mốc nhất, không phải khung hiện đầu tiên như `cueTimings` của `src/metrics.ts`: vật có sẵn từ đầu rồi mới được mốc gọi (ly phóng to) thì cách cũ đo sai −82 khung ở `c2.s01`.
 - Dòng Dẫn mắt coi diễn viên đã hiện ở khung đầu phân đoạn là đã vào sân khấu, vì `BoxProbe` không thấy khung trước đó. Hệ quả: tiêu điểm đứng yên suốt một beat mở đầu phân đoạn vẫn đạt nếu đã hiện từ khung 0.
-- Lệnh chưa nằm trong `pnpm test`: script `test` và `tsconfig.json` của `@okol/verify` chỉ quét `src/` và `harness/`, nằm ngoài `owns` của gói này (xem ghi chú bàn giao).
+- Ca thử và typecheck của `metrics/` chạy trong `pnpm test` và `pnpm typecheck` (script `test` và `tsconfig.json` của `@okol/verify` đã thêm `metrics`).
 
 ## Đường lùi
 
