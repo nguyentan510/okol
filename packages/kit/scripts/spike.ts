@@ -6,6 +6,30 @@ import { CompareConcurrencyError, OUT_DIR, bundleHarness, compareConcurrency, di
 
 const SPIKES = ["spike-gsap", "spike-motion-blur"] as const;
 
+// Chọn một cảnh bằng `--scene <id>` hoặc `--scene=<id>` (CI chia matrix theo cảnh). Không truyền thì chạy cả hai cảnh.
+class SpikeSceneError extends Error {}
+
+function selectScenes(argv: readonly string[]): readonly string[] {
+  const args = argv.filter((arg) => arg !== "--");
+  let scene: string | null = null;
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i] ?? "";
+    if (arg === "--scene") {
+      scene = args[i + 1] ?? "";
+      i += 1;
+    } else if (arg.startsWith("--scene=")) {
+      scene = arg.slice("--scene=".length);
+    } else {
+      throw new SpikeSceneError(`KIT_SPIKE_BAD_ARGS: tham số không hiểu "${arg}"; dùng --scene <id>.`);
+    }
+  }
+  if (scene === null) return SPIKES;
+  if (!(SPIKES as readonly string[]).includes(scene)) {
+    throw new SpikeSceneError(`KIT_SPIKE_UNKNOWN_SCENE: cảnh "${scene}" không có; các cảnh có: ${SPIKES.join(", ")}.`);
+  }
+  return [scene];
+}
+
 interface SpikeResult {
   readonly id: string;
   readonly renders: "ok" | "failed";
@@ -41,11 +65,12 @@ async function runSpike(serveUrl: string, id: string, n: number): Promise<SpikeR
 }
 
 async function main(): Promise<number> {
+  const scenes = selectScenes(process.argv.slice(2));
   const n = compareConcurrency();
   console.log(`Concurrency so sánh: 1 và ${String(n)}`);
   const serveUrl = await bundleHarness();
   const results: SpikeResult[] = [];
-  for (const id of SPIKES) {
+  for (const id of scenes) {
     const result = await runSpike(serveUrl, id, n);
     results.push(result);
     console.log(JSON.stringify(result, null, 2));
@@ -60,7 +85,7 @@ main().then(
     process.exit(code);
   },
   (error: unknown) => {
-    if (error instanceof CompareConcurrencyError) {
+    if (error instanceof CompareConcurrencyError || error instanceof SpikeSceneError) {
       console.error(error.message);
     } else {
       console.error("KIT_SPIKE_FAILED: lệnh spike hỏng.");
