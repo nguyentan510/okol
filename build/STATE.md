@@ -4,7 +4,7 @@ Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
 - **Gói đang chạy:** làn A `WP-K0-04` (nhánh `wp/k0-04`, cùng phiên con Builder làn A); làn B trống; làn C trống (chờ điểm chờ 0 cho `WP-K0-07`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
-- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7); đều Reviewer đạt, CI xanh, 30/11/2026.
+- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11); đều Reviewer đạt, CI xanh, 30/11/2026.
 - **Việc kế tiếp:** duyệt và gộp từng gói của ba làn; giao `WP-K0-04` khi làn A xong `WP-K0-03`. `WP-K0-07` đã mở khoá (điểm chờ 0 đủ bảy mục, chủ dự án xác nhận được chạy tự động bằng gói subscription); giao cho phiên con Builder làn C. `WP-K0-08` sau 03, 04, 05.
 
 ## Quyền và cách thực thi
@@ -34,6 +34,7 @@ Chỉ Orchestrator ghi file này.
 - Cách viết mốc `at` do `@okol/voice` tự đặt; gói định nghĩa đặc tả phân đoạn phải khớp (review `WP-K0-06`). Giọng tiếng Việt thật, Whisper: cần kiểm chứng.
 - Lint của kit chưa bắt `Math["random"]()`, `globalThis.fetch(...)`, `const f = fetch` (review `WP-K0-03`). `test:determinism` của kit chưa vào CI. Giấy phép GSAP: HG-K0-1.
 - Bảng gắn diễn viên với mốc lời chưa có hợp đồng; vào hợp đồng bảng phác ở K1. Ngưỡng `determinism.*`, `motion.*` còn null; ca thử của `@okol/verify` dùng giá trị riêng (review `WP-K0-04`).
+- Kết quả dò Claude qua gói subscription (ADR 0008): văn bản, schema, ảnh, web đạt; video, âm thanh không. Đường API chưa chạy thật. Số lần chạm giới hạn chưa có trong hợp đồng `ledger.entry` (review `WP-K0-07`).
 - `ROOT_OWNED_DIRS` cài cứng `tools/`; CI chưa chạy trong ảnh Docker; ADR 0001 ghi sai số ca thử (review `WP-K0-01`).
 
 ## Ước lượng
