@@ -30,7 +30,7 @@ Thư mục này mới chỉ có tài liệu và trạng thái của đội xây 
 | `build/review/` | Kết quả của Reviewer, mỗi gói một file |
 | `build/log/` | Nhật ký, chỉ ghi thêm |
 | `build/ledger.jsonl` | Sổ: token, thời gian, số vòng của từng gói |
-| `okol.thresholds.json` | Ngưỡng. Chủ dự án giữ; tác nhân chỉ đọc |
+| `okol.thresholds.json` | Ngưỡng. Chủ dự án giữ; tác nhân chỉ đọc. Giá trị `null` là chưa chốt; xem `docs/plan.md`, mục "Ngưỡng đã viết lại" |
 | `CLAUDE.md` | Quy tắc cho tác nhân làm việc trong repo này |
 | `projects/` | Dự án video (tạo từ K1) |
 

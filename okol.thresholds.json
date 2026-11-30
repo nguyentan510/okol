@@ -1,5 +1,4 @@
 {
-  "_note": "Chu du an giu file nay. Tac nhan chi doc. Gia tri null = chua chot; xem docs/plan.md muc 'Nguong da viet lai'.",
   "video": { "width": 1920, "height": 1080, "fps": 30, "audioSampleRate": 48000 },
   "build": { "maxReturnsPerPackage": 2, "ownerScoringRoundsCap": 3 },
   "cue": { "maxFramesFromCue": 2, "shareOfCuesWithin": 0.95, "lateAllowed": false },
