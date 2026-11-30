@@ -38,16 +38,16 @@ Không chặn gói nào đang chạy; chặn việc dùng GSAP trong video phát
 
 ## HG-K0-2: duyệt báo cáo K0
 
-Chặn: mở mốc K1. Không gói nào đang chạy. Mở ngày 30/11/2026; thời gian phản hồi cam kết 48 giờ.
+Đã trả lời ngày 30/11/2026: chủ dự án đồng ý cả sáu đề xuất. K0 qua. Mở ngày 30/11/2026; thời gian phản hồi cam kết 48 giờ.
 
 Vật phẩm: `docs/k0-report.md` (số đo đầy đủ), `docs/adr/0009-hash-khung-giua-container-va-may-muc-tieu.md`, `build/review/WP-K0-09.md`. Video lát cắt (265 khung, 8,83 giây, hình tròn và phụ đề) không commit; tái tạo bằng `node bench/src/cli.ts slice 3`.
 
-- [ ] **Qua K0?** Đi tiếp sang K1, đổi máy, hay giảm độ phức tạp cảnh:
-- [ ] **`concurrency` mặc định.** Chấp nhận mức 4 (27,7–28,9 khung/giây, RSS đỉnh 2.459 MB) khi máy không chạy việc khác? Đề xuất: chấp nhận. Nếu không, mức 3:
-- [ ] **Hash khung giữa máy.** Chấp nhận "trùng trong một loại container" để qua K0, hay bắt buộc chạy `hashes` và `kit-hashes` trên máy thứ hai (ví dụ máy local) trước? Đề xuất: chấp nhận cho K0, chạy trên máy local trước video phát hành đầu tiên:
-- [ ] **Gói sửa bundle dùng chung.** Mở trước K1? Gói webpack chiếm 59–70% thời gian mỗi phân đoạn. Đề xuất: mở:
-- [ ] **Đo lại với cảnh vàng.** Đo lại `concurrency` với hai cảnh vàng K1 trước khi chốt chính thức? Đề xuất: có, làm trong gói tích hợp K1:
-- [ ] **Xem video lát cắt.** Cần xem trước khi duyệt không? Cảnh không có thẩm mỹ cần chấm:
+- [x] **Qua K0?** Đi tiếp sang K1, đổi máy, hay giảm độ phức tạp cảnh: qua K0, đi tiếp sang K1 (chủ dự án, 30/11/2026).
+- [x] **`concurrency` mặc định.** Chấp nhận mức 4 (27,7–28,9 khung/giây, RSS đỉnh 2.459 MB) khi máy không chạy việc khác? Đề xuất: chấp nhận. Nếu không, mức 3: chấp nhận mức 4.
+- [x] **Hash khung giữa máy.** Chấp nhận "trùng trong một loại container" để qua K0, hay bắt buộc chạy `hashes` và `kit-hashes` trên máy thứ hai (ví dụ máy local) trước? Đề xuất: chấp nhận cho K0, chạy trên máy local trước video phát hành đầu tiên: chấp nhận đề xuất.
+- [x] **Gói sửa bundle dùng chung.** Mở trước K1? Gói webpack chiếm 59–70% thời gian mỗi phân đoạn. Đề xuất: mở: mở (`WP-K0-N3`).
+- [x] **Đo lại với cảnh vàng.** Đo lại `concurrency` với hai cảnh vàng K1 trước khi chốt chính thức? Đề xuất: có, làm trong gói tích hợp K1: có.
+- [x] **Xem video lát cắt.** Cần xem trước khi duyệt không? Cảnh không có thẩm mỹ cần chấm: không cần xem.
 
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 
