@@ -3,7 +3,7 @@ goal: "Có minh hoạ SVG cho mọi vật trong bảng phác đoạn chuẩn, b�
 milestone: K1
 lane: "C"
 depends: ["WP-K1-02"]
-owns: ["projects/v1/art/", "packages/verify/art/"]
+owns: ["projects/v1/art/", "packages/verify/art/", "packages/verify/package.json", "packages/verify/tsconfig.json"]  # mở rộng 30/11/2026 theo needs-decision: ca thử và kiểu của packages/verify/art phải chạy trong pnpm test và pnpm typecheck
 reads: ["projects/v1/board/", "projects/v1/script.json", "docs/design.md", "docs/conventions.md", "fixtures/demo/art/", "build/human.md"]
 out_of_scope: ["sửa bảng phác (đã duyệt ở HG-K1-1)", "viết mã cảnh hay chuyển động", "chấm đẹp xấu"]
 adr: "0018"               # ADR của gói đặt tại docs/adr/0018-<slug>.md
@@ -30,9 +30,10 @@ done:
   - "lệnh kiểm SVG thoát 0 khi: SVG hợp lệ, không có phần tử text, không tham chiếu ngoài (href http, font ngoài), id kebab-case; có ca hỏng cho từng điều"
   - "mọi diễn viên và bộ phận mà projects/v1/board/ nhắc tới có trong một file art/<slug>.svg với đúng id; lệnh kiểm báo thiếu bằng mã thoát khác 0"
   - "ADR 0018 ghi quy tắc kiểm SVG"
+  - "ca thử và typecheck của packages/verify/art chạy trong pnpm test và pnpm typecheck"
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged

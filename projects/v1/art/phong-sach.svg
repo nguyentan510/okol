@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <g id="phong-sach">
+    <rect id="tuong" x="0" y="0" width="640" height="360" fill="#e7ecf2"/>
+    <rect id="san" x="0" y="290" width="640" height="70" fill="#c3ccd8"/>
+    <g id="den-vang">
+      <rect id="den-1" x="80" y="20" width="120" height="14" fill="#ffd54a"/>
+      <rect id="den-2" x="260" y="20" width="120" height="14" fill="#ffd54a"/>
+      <rect id="den-3" x="440" y="20" width="120" height="14" fill="#ffd54a"/>
+    </g>
+    <g id="nguoi-do-trang">
+      <g id="nguoi-1">
+        <circle id="dau-1" cx="180" cy="190" r="14" fill="#f2d4b7"/>
+        <rect id="than-1" x="160" y="206" width="40" height="84" rx="12" fill="#ffffff"/>
+        <rect id="chan-1" x="164" y="290" width="32" height="12" fill="#8892a4"/>
+      </g>
+      <g id="nguoi-2">
+        <circle id="dau-2" cx="440" cy="196" r="14" fill="#f2d4b7"/>
+        <rect id="than-2" x="420" y="212" width="40" height="78" rx="12" fill="#ffffff"/>
+        <rect id="chan-2" x="424" y="290" width="32" height="12" fill="#8892a4"/>
+      </g>
+    </g>
+  </g>
+</svg>

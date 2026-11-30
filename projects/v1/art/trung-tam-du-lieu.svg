@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <g id="trung-tam-du-lieu">
+    <rect id="bau-troi" x="0" y="0" width="640" height="360" fill="#bfe0f5"/>
+    <circle id="nang" cx="560" cy="50" r="28" fill="#ffd54a"/>
+    <rect id="mat-dat" x="0" y="290" width="640" height="70" fill="#7f8896"/>
+    <rect id="toa-nha" x="90" y="130" width="460" height="160" fill="#d7dce5"/>
+    <rect id="mai-nha" x="80" y="116" width="480" height="18" fill="#9aa3b3"/>
+    <g id="hang-gia">
+      <rect id="gia-1" x="120" y="170" width="40" height="120" fill="#4a5266"/>
+      <rect id="gia-2" x="180" y="170" width="40" height="120" fill="#4a5266"/>
+      <rect id="gia-3" x="240" y="170" width="40" height="120" fill="#4a5266"/>
+      <rect id="gia-4" x="300" y="170" width="40" height="120" fill="#4a5266"/>
+      <rect id="gia-5" x="360" y="170" width="40" height="120" fill="#4a5266"/>
+      <rect id="gia-6" x="420" y="170" width="40" height="120" fill="#4a5266"/>
+    </g>
+    <g id="xe-tai">
+      <rect id="thung-xe" x="30" y="300" width="80" height="34" fill="#f0f0f0"/>
+      <rect id="dau-xe" x="110" y="310" width="30" height="24" fill="#c2453a"/>
+      <circle id="banh-sau" cx="55" cy="338" r="9" fill="#222831"/>
+      <circle id="banh-truoc" cx="125" cy="338" r="9" fill="#222831"/>
+    </g>
+  </g>
+</svg>

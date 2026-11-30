@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <g id="hat-cat">
+    <path id="than-hat" d="M100 30 L160 70 L170 130 L120 175 L55 165 L30 105 L55 55 Z" fill="#d9bb7c"/>
+    <path id="mat-sang" d="M100 30 L160 70 L120 85 L75 70 Z" fill="#ecd7a2"/>
+    <path id="mat-toi" d="M170 130 L120 175 L55 165 L110 130 Z" fill="#b99a5c"/>
+    <circle id="dom-sang" cx="125" cy="62" r="5" fill="#fff7dc"/>
+  </g>
+</svg>

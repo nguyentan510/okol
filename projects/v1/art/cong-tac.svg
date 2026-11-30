@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <g id="cong-tac">
+    <rect id="nen-luoi" x="0" y="0" width="320" height="180" fill="#1d2433"/>
+    <g id="o-bat" fill="#7be0a0">
+      <rect x="20" y="20" width="22" height="22"/><rect x="110" y="20" width="22" height="22"/><rect x="200" y="64" width="22" height="22"/><rect x="65" y="108" width="22" height="22"/><rect x="245" y="138" width="22" height="22"/>
+    </g>
+    <g id="o-tat" fill="#3b4660">
+      <rect x="65" y="20" width="22" height="22"/><rect x="155" y="20" width="22" height="22"/><rect x="245" y="20" width="22" height="22"/><rect x="20" y="64" width="22" height="22"/><rect x="110" y="64" width="22" height="22"/><rect x="20" y="108" width="22" height="22"/><rect x="155" y="108" width="22" height="22"/><rect x="200" y="138" width="22" height="22"/>
+    </g>
+  </g>
+</svg>
