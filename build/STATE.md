@@ -7,6 +7,12 @@ Chỉ Orchestrator ghi file này.
 - **Gói đã gộp:** không có.
 - **Việc kế tiếp:** Reviewer duyệt `WP-K0-01`; gộp; giao `WP-K0-02`. Song song: chủ dự án hoàn tất điểm chờ 0.
 
+## Quyền và cách thực thi
+
+- **Gộp:** chủ dự án cho phép Orchestrator tự gộp pull request của gói việc vào `main` khi Reviewer cho đạt và CI xanh (30/11/2026). Thiếu một trong hai điều kiện thì không gộp.
+- **Thực thi song song:** phiên chính là Orchestrator. Builder và Reviewer chạy trong phiên con riêng trên môi trường "okol", mỗi gói một nhánh `wp/k<mốc>-<nn>` và một pull request; Reviewer là phiên con mới cho mỗi pull request. Gói tuần tự có thể chạy trong phiên chính.
+- **Máy mục tiêu:** phiên con không phải máy mục tiêu; phép đo hiệu năng và bản dựng nghiệm thu chờ máy của chủ dự án.
+
 ## K0: thứ tự giao
 
 1. `WP-K0-01` rồi `WP-K0-02` (tuần tự).
