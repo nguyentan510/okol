@@ -21,6 +21,19 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  packages/voice:
+    dependencies:
+      '@okol/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
   tools/check-owns:
     dependencies:
       yaml:
