@@ -8,6 +8,8 @@
 - Lint của kit: bắt `Math["random"]()` (cả nháy đơn, kép, backtick), `Date["now"]`, `globalThis.fetch(...)`, `globalThis["fetch"](...)`, `const f = fetch`, `const { fetch } = globalThis`. Thêm ca thử cho từng cách và một ca chứng minh `{ fetch: 1 }` và `Math["floor"]` không bị bắt nhầm. Mọi ca cũ vẫn đạt.
 - ADR `docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md`.
 
+- Vòng sửa sau CI đỏ (Orchestrator yêu cầu): đã merge `origin/main` vào nhánh (không rebase). `determinism.ts` và `spike.ts` so concurrency 1 với N, N = `min(3, os.availableParallelism())`, in N thực dùng; dưới 2 lõi thoát 2 với `KIT_CONCURRENCY_TOO_LOW`. Phép so vẫn là hash PNG từng khung, trùng tuyệt đối. Trường kết quả spike đổi `concurrency1Vs3` thành `concurrency1VsN` và thêm `concurrencyCompared`. ADR 0010 thêm câu về phép so 1 và 3 đầy đủ ở WP-K0-09.
+
 ## Quyết định đã chọn
 
 - Đưa cả `test:determinism` và `spike` vào CI thay vì ghi lý do bỏ: đo 26 s và 120 s trên 4 lõi.
@@ -32,9 +34,12 @@ Mã thoát thật đã chạy trên nhánh `wp/k0-n2`:
 | `pnpm test` | 0 |
 | `pnpm typecheck` | 0 |
 | `pnpm check:owns -- --package WP-K0-N2 --base origin/main` | 0 |
-| `taskset -c 0,1 pnpm --filter @okol/verify test` (33 ca, 36 s) | 0 |
+| `taskset -c 0,1 pnpm --filter @okol/verify test` (33 ca, 28–36 s) | 0 |
 | `pnpm --filter @okol/kit test` (42 ca) | 0 |
 | `pnpm --filter @okol/tool-check-owns test` (23 ca) | 0 |
-| `pnpm --filter @okol/kit run test:determinism` (26 s) | 0 |
-| `pnpm --filter @okol/kit run spike` (120 s) | 0 |
+| `pnpm --filter @okol/kit run test:determinism` (26 s, N=3, 4 lõi) | 0 |
+| `taskset -c 0,1 pnpm --filter @okol/kit run test:determinism` (35 s, so 1 và 2, 0 khung lệch) | 0 |
+| `taskset -c 0 pnpm --filter @okol/kit run test:determinism` (1 lõi) | 2 (`KIT_CONCURRENCY_TOO_LOW`) |
+| `taskset -c 0,1 pnpm --filter @okol/kit run spike` (138 s, so 1 và 2, 0 khung lệch) | 0 |
+| `pnpm --filter @okol/kit run spike` (120 s, 4 lõi) | 0 |
 | `pnpm check:owns -- --package WP-K0-N2` | 2 (`OWNS_BAD_ARGS`) |

@@ -28,6 +28,8 @@ Chưa đo trên runner GitHub 2 lõi thật; ước tính thô là gấp đôi, 
 | `check:owns` | Thiếu `--base` thì thoát 2 (`OWNS_BAD_ARGS`); chế độ thử tại máy phải nói rõ `--local --files a,b,c`; `--local` đi cùng `--base` cũng bị từ chối | Thoát 0 mà không có base là lỗ hổng: owns đọc từ nhánh đang kiểm. CI vẫn truyền `--base` |
 | Lint | Thêm mẫu cho `fetch` đứng một mình (không phải khoá đối tượng), `globalThis`/`window`/`self`.`fetch`, và truy cập ngoặc vuông chuỗi hằng của `Math`, `Date`, `performance`, `crypto`, `globalThis`, `window`, `self` | Đóng ba cách vòng qua mẫu cũ |
 
+CI so concurrency 1 với N theo số lõi (N = min(3, `os.availableParallelism()`); dưới 2 lõi thì thoát 2 với `KIT_CONCURRENCY_TOO_LOW`); phép so 1 và 3 đầy đủ chạy trên máy mục tiêu ở WP-K0-09. Phép so vẫn là hash PNG từng khung, trùng tuyệt đối. Đo trên runner 2 lõi thật sẽ là lần chạy CI của PR này.
+
 ## Giới hạn đã biết
 
 Lint dựa trên mẫu chữ, không phải cây cú pháp: khoá tính động (`Math[name]`), `const g = globalThis; g.fetch(...)` hay `Reflect.get(globalThis, "fetch")` vẫn lọt (riêng `g.fetch(` bị bắt hụt vì có dấu chấm đứng trước). Chốt chặn thật cho tài nguyên ngoài là phép dựng kiểm tất định, không phải lint.
