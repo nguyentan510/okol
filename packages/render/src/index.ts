@@ -1,5 +1,7 @@
 export { buildSegmentClip, clipKey, hashDirectory, packageDigests } from "./build.ts";
 export type { BuildClipOptions, BuiltClip } from "./build.ts";
+export { ensureSceneBundle, sceneBundleHash, sceneKey } from "./bundle.ts";
+export type { SceneBundle, SceneBundleInputs, SceneBundleOptions } from "./bundle.ts";
 export { muxAudio, SAMPLE_RATE } from "./audio.ts";
 export { concatClips } from "./concat.ts";
 export { RenderError } from "./errors.ts";

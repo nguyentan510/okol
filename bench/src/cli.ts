@@ -2,7 +2,7 @@
 //   node src/cli.ts matrix            khung/giây, RAM đỉnh, chi phí cố định theo concurrency 2, 3, 4 (mỗi mức 2 lần)
 //   node src/cli.ts slice [N]         lát cắt dọc trọn fixtures/demo ở concurrency N (mặc định 3): 2 lần nguội, 2 lần đệm trúng
 //   node src/cli.ts resume            SIGKILL giữa chừng rồi chạy tiếp: phân đoạn đã xong không dựng lại
-//   node src/cli.ts hashes            hash khung ở concurrency 1 so với ma trận; ghi bench/reference/frame-hashes.json
+//   node src/cli.ts hashes [--write] hash khung ở concurrency 1 so với bench/reference/frame-hashes.json (lệch thì thoát khác 0); --write chỉ để chủ dự án đổi chuẩn
 //   node src/cli.ts locked -- cmd...  chạy một lệnh dưới khoá và lấy mẫu RAM của nó
 //   node src/cli.ts all               matrix, slice, resume, hashes lần lượt
 import { spawn, spawnSync } from "node:child_process";
@@ -15,7 +15,7 @@ import { ClipCache } from "../../packages/store/src/index.ts";
 import { acquireLock, BENCH_DIR } from "./lock.ts";
 import { peak, TreeSampler } from "./sampler.ts";
 import type { MemSample } from "./sampler.ts";
-import { runSlice } from "./slice.ts";
+import { bundleDirFor, runSlice } from "./slice.ts";
 import { OUT_DIR, PROFILE_FILE, prepareProject } from "./workspace.ts";
 
 const RESULTS = path.join(BENCH_DIR, "results");
@@ -71,15 +71,15 @@ async function matrix(): Promise<void> {
     const wallMs = Math.round(performance.now() - t);
     const samples = sampler.stop();
     const frames = segments.reduce((n, s) => n + s.frames, 0);
-    const framesMs = segments.reduce((n, s) => n + s.framesMs, 0);
+    const renderMs = segments.reduce((n, s) => n + s.renderMs, 0);
     const summary = {
       run: i + 1,
       repetition: i < 3 ? 1 : 2,
       concurrency,
       wallMs,
       frames,
-      fpsOverall: Math.round((frames / (framesMs / 1000)) * 100) / 100,
-      fixedMsPerSegment: Math.round(segments.reduce((n, s) => n + s.bundleMs + s.openChromeMs + s.startupMs, 0) / segments.length),
+      fpsOverall: Math.round((frames / (renderMs / 1000)) * 100) / 100,
+      fixedMsPerSegment: Math.round(segments.reduce((n, s) => n + s.bundleMs, 0) / segments.length),
       peak: peak(samples),
       samplesThinned: thin(samples),
       sampleCount: samples.length,
@@ -97,8 +97,10 @@ async function slice(concurrency: number): Promise<void> {
   const out: unknown[] = [];
   for (const mode of ["cold", "cold", "warm", "warm"] as const) {
     const cacheDir = path.join(OUT_DIR, `cache-slice-${concurrency}`);
-    if (mode === "cold" && out.length === 0) rmSync(cacheDir, { recursive: true, force: true });
-    if (mode === "cold" && out.length === 1) rmSync(cacheDir, { recursive: true, force: true });
+    if (mode === "cold") {
+      rmSync(cacheDir, { recursive: true, force: true });
+      rmSync(bundleDirFor(cacheDir), { recursive: true, force: true });
+    }
     const sampler = new TreeSampler();
     sampler.start();
     const result = await runSlice({ concurrency, cacheDir, projectName: "slice", outName: `final-${concurrency}-${out.length + 1}` });
@@ -192,26 +194,36 @@ async function resume(): Promise<void> {
   save("resume.json", { machine: machine(), runs: results });
 }
 
-async function hashes(): Promise<void> {
+async function hashes(write: boolean): Promise<void> {
   const { measureSegment } = await import("./phases.ts");
   const matrixFile = path.join(RESULTS, "matrix.json");
   if (!existsSync(matrixFile)) throw new Error("BENCH_NO_MATRIX: chạy `matrix` trước");
   const m = JSON.parse(readFileSync(matrixFile, "utf8")) as { runs: { concurrency: number; frameHashes: Record<string, string[]> }[] };
   const profile = loadProfile(PROFILE_FILE);
   const project = await prepareProject("hashes");
+  const referenceFile = path.join(BENCH_DIR, "reference", "frame-hashes.json");
+  const expected = existsSync(referenceFile) ? (JSON.parse(readFileSync(referenceFile, "utf8")) as { segments: Record<string, { frameHashes: string[] }> }).segments : {};
+  let mismatches = 0;
   const reference: Record<string, unknown> = {};
   const compare: Record<string, unknown> = {};
   for (const segment of project.inputs.timeline.segments) {
     const one = await measureSegment(project, segment.id, 1, profile, path.join(OUT_DIR, "work-hashes"));
     const perRun = m.runs.map((r) => ({ concurrency: r.concurrency, differing: (r.frameHashes[segment.id] ?? []).filter((h, i) => h !== one.frameHashes[i]).length }));
-    compare[segment.id] = { frames: one.frames, digestConcurrency1: one.frameDigest, differingVsMatrixRuns: perRun };
+    const want = expected[segment.id]?.frameHashes;
+    const vsReference = want === undefined ? null : one.frameHashes.filter((h, i) => h !== want[i]).length + Math.abs(one.frameHashes.length - want.length);
+    if (!write && vsReference !== 0) mismatches += 1;
+    compare[segment.id] = { frames: one.frames, digestConcurrency1: one.frameDigest, differingVsMatrixRuns: perRun, differingVsReference: vsReference };
     reference[segment.id] = { frames: one.frames, digest: one.frameDigest, frameHashes: one.frameHashes };
-    console.log(`hashes ${segment.id}: ${JSON.stringify(perRun)}`);
+    console.log(`hashes ${segment.id}: vsReference=${String(vsReference)} vsMatrix=${JSON.stringify(perRun)}`);
   }
   save("hashes.json", { machine: machine(), compare });
+  if (!write) {
+    if (mismatches > 0) throw new Error(`BENCH_HASH_MISMATCH: ${mismatches} phân đoạn lệch bench/reference/frame-hashes.json (hoặc thiếu chuẩn)`);
+    return;
+  }
   mkdirSync(path.join(BENCH_DIR, "reference"), { recursive: true });
   writeFileSync(
-    path.join(BENCH_DIR, "reference", "frame-hashes.json"),
+    referenceFile,
     `${JSON.stringify({ note: "SHA-256 PNG từng khung của lát cắt bench ở concurrency 1; so với máy khác bằng `node src/cli.ts hashes`", machine: machine(), segments: reference }, null, 2)}\n`,
   );
 }
@@ -257,14 +269,14 @@ async function main(): Promise<number> {
     if (cmd === "matrix") await matrix();
     else if (cmd === "slice") await slice(Number(rest[0] ?? "3"));
     else if (cmd === "resume") await resume();
-    else if (cmd === "hashes") await hashes();
+    else if (cmd === "hashes") await hashes(rest.includes("--write"));
     else if (cmd === "kit-hashes") await kitHashes();
     else if (cmd === "locked") return await locked(rest.filter((a) => a !== "--"));
     else if (cmd === "all") {
       await matrix();
       await slice(3);
       await resume();
-      await hashes();
+      await hashes(false);
     } else {
       console.error("dùng: node src/cli.ts matrix | slice [N] | resume | hashes | locked -- cmd | all");
       return 2;

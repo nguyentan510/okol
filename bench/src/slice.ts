@@ -74,6 +74,11 @@ function buildTrack(project: SliceProject, file: string): number {
   return total;
 }
 
+// Gói webpack chung nằm cạnh đệm clip: xoá đệm lạnh thì xoá cả gói (cli.ts).
+export function bundleDirFor(cacheDir: string): string {
+  return `${cacheDir}.bundles`;
+}
+
 export async function runSlice(options: SliceOptions): Promise<SliceResult> {
   const t0 = performance.now();
   const profile = loadProfile(PROFILE_FILE);
@@ -97,6 +102,7 @@ export async function runSlice(options: SliceOptions): Promise<SliceResult> {
       cache,
       sceneFrames: project.sceneFrames[segment.id] ?? [segment.durationFrames],
       concurrency: options.concurrency,
+      bundleDir: bundleDirFor(options.cacheDir),
       renderClip: async (o: RenderSegmentOptions) => {
         event(log, { type: "render-begin", segment: segment.id, concurrency: options.concurrency });
         const r = await renderSegment(o);
