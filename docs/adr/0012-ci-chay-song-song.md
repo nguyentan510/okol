@@ -37,5 +37,6 @@ Sau gói (PR #19):
 | Lần chạy | Tổng | static | test-render | test-verify | smoke-determinism | spike gsap | spike motion-blur | Tổng phút job |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 46391327311 (459ffea) | 131 s | 26 s | 85 s | 66 s | 94 s | 80 s | 128 s | 479 s |
+| 46391762279 (ADR commit) | 139 s | 21 s | 55 s | 45 s | 54 s | 54 s | 135 s | 364 s |
 
-Tổng phút chạy tăng so với trước (479 s so với 251–320 s) vì mỗi job dựng lại môi trường và cài phụ thuộc; chấp nhận được vì phút song song không tính phí ở repo public.
+Tổng phút chạy tăng so với trước (364–479 s so với 251–320 s) vì mỗi job dựng lại môi trường và cài phụ thuộc; chấp nhận được vì phút song song không tính phí ở repo public.
