@@ -3,7 +3,7 @@
   "beats": ["c2.b01", "c2.b02", "c2.b03"],
   "tableau": "Ly cà phê từ góc trái trở về giữa khung",
   "scenes": [
-    { "id": "c2.s01.sc1", "kind": "code", "determinism": "exact", "entry": "scenes/c2.s01/sc1.tsx", "template": null }
+    { "id": "c2.s01.sc1", "kind": "code", "determinism": "exact", "entry": "scenes/c2.s01/sc1.tsx", "template": null, "frames": null }
   ],
   "handoffIn": { "pose": "ly-thu-nho-goc-trai" },
   "handoffOut": null,

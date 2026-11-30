@@ -1,15 +1,19 @@
 // Kiểm chéo giữa các tạo tác của một dự án video: thứ mà từng hợp đồng riêng lẻ không thấy được.
+import type { BoardSegment } from "./board.ts";
 import type { ProjectBrief } from "./brief.ts";
 import type { Lock } from "./lock.ts";
 import type { Script } from "./script.ts";
 import type { SegmentSpec } from "./segment.ts";
 import type { Timeline } from "./timeline.ts";
+import { normalizeLine, normalizeWord, splitWords } from "./text.ts";
 
 export interface ProjectArtifacts {
   brief: ProjectBrief;
   script: Script;
   // Theo thứ tự trong phim.
   segments: readonly SegmentSpec[];
+  // Bảng phác theo thứ tự trong phim; mỗi phân đoạn đúng một bảng.
+  boards: readonly BoardSegment[];
   timeline: Timeline;
   lock: Lock;
 }
@@ -101,5 +105,76 @@ export function checkProject(project: ProjectArtifacts): ProjectIssue[] {
       }
     }
   }
+  checkSceneFrames(project, report);
+  checkBoards(project, report);
   return issues;
+}
+
+type Report = (code: string, message: string) => void;
+
+// Số khung các cảnh cộng đúng thời lượng phân đoạn trong timeline.
+function checkSceneFrames(project: ProjectArtifacts, report: Report): void {
+  for (const spec of project.segments) {
+    const segment = project.timeline.segments.find((candidate) => candidate.id === spec.id);
+    if (segment === undefined) continue;
+    const explicit = spec.scenes.flatMap((scene) => (scene.frames === null ? [] : [scene.frames]));
+    if (explicit.length === 0) continue;
+    const total = explicit.reduce((sum, n) => sum + n, 0);
+    if (total !== segment.durationFrames) {
+      report("CONTRACTS_SCENE_FRAMES", `${spec.id}: các cảnh cộng ${total} khung, timeline ghi ${segment.durationFrames}`);
+    }
+  }
+}
+
+// Kiểm bảng phác với đặc tả phân đoạn và kịch bản: thứ mà bảng phác một mình không thấy được.
+function checkBoards(project: ProjectArtifacts, report: Report): void {
+  const beats = new Map(project.script.chapters.flatMap((chapter) => chapter.beats).map((beat) => [beat.id, beat]));
+  const boardIds = project.boards.map((board) => board.segment).join(",");
+  const specIds = project.segments.map((spec) => spec.id).join(",");
+  if (boardIds !== specIds) {
+    report("CONTRACTS_BOARD_SEGMENTS", `bảng phác có phân đoạn ${boardIds}, đặc tả có ${specIds}`);
+  }
+  for (const board of project.boards) {
+    const spec = project.segments.find((candidate) => candidate.id === board.segment);
+    if (spec === undefined) continue;
+    const stageBeats = board.stages.map((stage) => stage.beatId).join(",");
+    if (stageBeats !== spec.beats.join(",")) {
+      report("CONTRACTS_BOARD_COVERAGE", `bảng phác ${board.segment} có stage cho beat (${stageBeats}), đặc tả có (${spec.beats.join(",")})`);
+    }
+    if (board.tableau !== spec.tableau) {
+      report("CONTRACTS_BOARD_TABLEAU", `hệ hình của bảng phác ${board.segment} khác của đặc tả`);
+    }
+    for (const key of ["handoffIn", "handoffOut"] as const) {
+      if (board[key]?.pose !== spec[key]?.pose) {
+        report("CONTRACTS_HANDOFF", `${board.segment}: ${key} của bảng phác (${board[key]?.pose ?? "null"}) khác đặc tả (${spec[key]?.pose ?? "null"})`);
+      }
+    }
+    for (const text of board.designText) {
+      const beat = beats.get(text.beatId);
+      if (beat === undefined) continue;
+      const line = normalizeLine(text.text);
+      for (const [what, spoken] of [["lời đọc", beat.say ?? beat.text], ["phụ đề", beat.text]] as const) {
+        if (line === normalizeLine(spoken)) {
+          report("CONTRACTS_BOARD_TEXT_ECHO", `chữ thiết kế ${text.id} của ${board.segment} trùng nguyên câu ${what} của beat ${beat.id}`);
+        }
+      }
+    }
+    for (const binding of board.cueBindings) {
+      const beat = beats.get(binding.beatId);
+      if (beat === undefined || binding.text === null) continue;
+      const phrase = splitWords(binding.text).map(normalizeWord);
+      const words = splitWords(beat.text).map(normalizeWord);
+      let hits = 0;
+      for (let i = 0; i + phrase.length <= words.length; i += 1) {
+        if (phrase.every((word, k) => words[i + k] === word)) hits += 1;
+      }
+      if (hits === 0) {
+        report("CONTRACTS_BOARD_CUE_UNRESOLVED", `mốc gắn ${binding.id} của ${board.segment}: cụm "${binding.text}" không có trong phụ đề của ${beat.id}`);
+      } else if (binding.occurrence === null && hits > 1) {
+        report("CONTRACTS_BOARD_CUE_AMBIGUOUS", `mốc gắn ${binding.id} của ${board.segment}: cụm "${binding.text}" xuất hiện ${hits} lần, cần occurrence`);
+      } else if (binding.occurrence !== null && binding.occurrence > hits) {
+        report("CONTRACTS_BOARD_CUE_UNRESOLVED", `mốc gắn ${binding.id} của ${board.segment}: cụm "${binding.text}" chỉ xuất hiện ${hits} lần, không có lần thứ ${binding.occurrence}`);
+      }
+    }
+  }
 }

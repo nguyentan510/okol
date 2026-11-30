@@ -68,7 +68,7 @@ Mọi định danh nội dung viết thường, không dấu, không khoảng tr
 | Diễn viên | kebab-case, duy nhất trong phân đoạn | `ly-ca-phe` | |
 | Tư thế | kebab-case | `ly-giua-khung` | Định nghĩa trong bảng phác |
 | Motif | kebab-case | `ly-ca-phe` | Khai trong bible |
-| Vùng | tên tiếng Anh trong tập đóng của kit | `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`, `full`, `caption` | Mười một vùng, xuất ở `ZONES` của `@okol/kit`; lý do ở `docs/adr/0005-*` |
+| Vùng | tên tiếng Anh trong tập đóng của kit | `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`, `full`, `caption` | Mười một vùng, xuất ở `ZONES` của `@okol/kit` (nguồn chuẩn; `ZoneSchema` của `@okol/contracts` là bản sao, `board.test.ts` so hai danh sách); lý do ở `docs/adr/0005-*` |
 | Dữ kiện | `f<NNN>` | `f012` | Không dùng tiền tố `k` |
 | Nguồn | `src<NN>` | `src04` | |
 | Tài sản | `art/<slug>.svg` | `art/ly-ca-phe.svg` | Bộ phận trong SVG có `id` kebab-case |
@@ -92,6 +92,8 @@ Giá trị enum viết tiếng Anh, kebab-case. **[lint]** Tên tiếng Việt c
 | `capability` | `text`, `schema`, `image`, `video`, `audio`, `web` | |
 | `verdict` (dữ kiện) | `supported`, `partly`, `unsupported`, `unverified` | |
 | `data-box` | `text`, `art`, `decor` | chữ, hình, trang trí |
+| `zone` (bảng phác) | `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`, `full`, `caption` | mười một vùng; trùng `ZONES` của `@okol/kit`, `ZoneSchema` ở `@okol/contracts` là bản sao |
+| `role` (stage của bảng phác) | `focus`, `normal`, `dim` | tiêu điểm, bình thường, lùi xuống; `StageRoleSchema`. Mỗi stage đúng một `focus` |
 | Động từ (dự kiến, chốt ở K3) | `enter`, `exit`, `emphasize`, `connect`, `travel`, `count`, `morph`, `push-in` | vào, ra, nhấn, nối, chạy theo đường, đếm, biến hình, máy quay đẩy vào |
 | `lane` (gói việc) | `A`, `B`, `C`, `sequential`, `integration` | làn A, B, C; gói tuần tự; gói tích hợp |
 | Trạng thái gói việc (`status`) | `pending`, `assigned`, `submitted`, `in-review`, `returned`, `passed`, `merged`, `blocked`, `needs-decision` | chờ, đã giao, đã nộp, đang duyệt, bị trả lại, đạt, đã gộp, bị chặn, cần quyết định |
@@ -156,6 +158,8 @@ Thêm một giá trị vào tập đóng là thay đổi hợp đồng: chỉ qu
 | Thuộc tính đo hộp | `data-box` và `data-actor` | `data-box="art" data-actor="ly-ca-phe"` |
 
 Mã cảnh chỉ import từ `@okol/kit`, `react` và `remotion`. **[lint]**
+
+Mỗi file cảnh bằng mã (`scenes/<phân đoạn>/sc<N>.tsx`) export đúng một thành phần `export const Scene: FC` không props. Bộ dựng nhận nó qua mô-đun ảo `okol-scenes` và gắn cảnh đang hoạt động trực tiếp, không qua `<Sequence>`, để `useCue` tính mốc lời từ đầu phân đoạn. Lý do ở `docs/adr/0013-*`.
 
 ### 5.3 Đội xây dựng
 

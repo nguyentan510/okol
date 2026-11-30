@@ -43,7 +43,13 @@ test("withTimeout biến việc treo thành lỗi RENDER_TIMEOUT", async () => {
 
 test("resolveScenes: cảnh không phải mã, thiếu file, nhiều cảnh không chia khung đều bị từ chối", () => {
   const spec = project.inputs.segments.find((s) => s.id === "c2.s01");
-  const template = project.inputs.segments.find((s) => s.id === "c1.s02");
+  const code = project.inputs.segments.find((s) => s.id === "c1.s02");
+  assert.ok(code);
+  // fixtures/demo không còn cảnh mẫu; dựng một đặc tả cảnh mẫu từ c1.s02 để giữ ca từ chối.
+  const template = {
+    ...code,
+    scenes: [{ id: "c1.s02.sc1", kind: "template" as const, determinism: "exact" as const, entry: null, template: { id: "so-sanh-ba-cot", props: [{ id: "count", value: 3 }] }, frames: null }],
+  };
   const multi = project.inputs.segments.find((s) => s.id === "c1.s01");
   assert.ok(spec && template && multi);
   assert.deepEqual(resolveScenes(project.dir, spec, 30).sceneFrames, [30]);

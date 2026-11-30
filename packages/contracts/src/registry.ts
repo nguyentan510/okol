@@ -1,3 +1,4 @@
+import { BoardSegmentContract } from "./board.ts";
 import { ProjectBriefContract } from "./brief.ts";
 import type { Contract } from "./contract.ts";
 import { EncodeProfileContract } from "./encode-profile.ts";
@@ -15,6 +16,7 @@ export const CONTRACTS: readonly Contract[] = [
   ScriptBeatContract,
   ScriptContract,
   SegmentSpecContract,
+  BoardSegmentContract,
   TimelineContract,
   EncodeProfileContract,
   EnvelopeRequestContract,

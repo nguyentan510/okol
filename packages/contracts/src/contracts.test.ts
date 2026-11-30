@@ -96,6 +96,20 @@ test("project.brief: thời lượng tính bằng giây hoặc mã dự án sai 
   rejects(ProjectBriefSchema, { ...demo("brief.json"), project: "demo" }, "project");
 });
 
+// Cảnh mẫu vẫn là hợp đồng hợp lệ (dựng được từ K3); fixtures không còn dùng nó vì K0 từ chối.
+function templateSpec(): Json {
+  const spec = demo("segments/c1.s02.json") as Json;
+  spec.scenes[0] = {
+    id: "c1.s02.sc1",
+    kind: "template",
+    determinism: "exact",
+    entry: null,
+    template: { id: "so-sanh-ba-cot", props: [{ id: "count", value: 3 }] },
+    frames: null,
+  };
+  return spec;
+}
+
 test("segment.spec: cả ba đặc tả phân đoạn của fixtures đạt", () => {
   for (const id of ["c1.s01", "c1.s02", "c2.s01"]) accepts(SegmentSpecSchema, demo(`segments/${id}.json`));
 });
@@ -126,13 +140,15 @@ test("segment.spec: kind, determinism, entry và mã cảnh sai đều hỏng", 
   kSuffix.scenes[0].id = "c1.s01.k1";
   rejects(SegmentSpecSchema, kSuffix, "id");
 
-  const templateWithoutProps = demo("segments/c1.s02.json") as Json;
+  const templateWithoutProps = templateSpec();
   templateWithoutProps.scenes[0].template = null;
   rejects(SegmentSpecSchema, templateWithoutProps, "CONTRACTS_SCENE_KIND");
 
-  const dynamicProps = demo("segments/c1.s02.json") as Json;
+  const dynamicProps = templateSpec();
   dynamicProps.scenes[0].template.props = { count: 3 };
   rejects(SegmentSpecSchema, dynamicProps, "props");
+
+  accepts(SegmentSpecSchema, templateSpec());
 });
 
 test("timeline: timeline của fixtures đạt", () => {
