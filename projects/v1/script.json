@@ -1,0 +1,151 @@
+{
+  "project": "v1",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Từ hạt cát tới câu trả lời",
+      "beats": [
+        {
+          "id": "c1.b01",
+          "text": "Bạn vừa hỏi AI một câu, và chỉ trong chốc lát, nó đã trả lời.",
+          "say": "Bạn vừa hỏi ây ai một câu, và chỉ trong chốc lát, nó đã trả lời.",
+          "tokens": [{ "text": "AI", "say": ["ây", "ai"] }],
+          "intent": "intro",
+          "energy": 3,
+          "visual": {
+            "idea": "Khung chat trên điện thoại hiện câu hỏi, dấu chấm gõ nhấp nháy rồi câu trả lời hiện ra; máy quay lùi xa cho thấy chiếc điện thoại đặt trên một bãi biển",
+            "motif": "man-hinh-hoi",
+            "onScreenText": ["câu hỏi"]
+          },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b02",
+          "text": "Nhưng hành trình của câu trả lời ấy bắt đầu từ rất xa, từ một hạt cát ngoài bãi biển.",
+          "say": null,
+          "tokens": [],
+          "intent": "intro",
+          "energy": 2,
+          "visual": {
+            "idea": "Máy quay thu phóng vào cát dưới chân điện thoại cho tới khi một hạt cát chiếm giữa khung; nền bãi biển vẫn sống: sóng vỗ, mây trôi, chim bay",
+            "motif": "hat-cat",
+            "onScreenText": ["bắt đầu từ đâu?"]
+          },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b03",
+          "text": "Cát được nấu chảy, tinh luyện thành silicon, rồi cắt thành những tấm wafer mỏng.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 3,
+          "visual": {
+            "idea": "Hạt cát tan thành khối sáng nóng chảy, kéo thành thanh sáng bóng, rồi một lưỡi cắt lát ra những tấm tròn mỏng xếp chồng",
+            "motif": "tam-wafer",
+            "onScreenText": ["cát → silicon"]
+          },
+          "claimIds": ["f001"],
+          "voiceGroup": "c1.g02"
+        },
+        {
+          "id": "c1.b04",
+          "text": "Ánh sáng khắc lên mỗi tấm từng lớp mạch, tinh vi như cả một thành phố thu nhỏ.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 3,
+          "visual": {
+            "idea": "Một tia sáng quét lên mặt tấm wafer, mạch hiện dần từng lớp; máy quay đẩy vào, mạch hoá thành các con phố và toà nhà của một thành phố thu nhỏ",
+            "motif": "mach-khac",
+            "onScreenText": ["từng lớp một"]
+          },
+          "claimIds": ["f002"],
+          "voiceGroup": "c1.g02"
+        },
+        {
+          "id": "c1.b05",
+          "text": "Bên trong mỗi con chip là vô số công tắc nhỏ xíu, nhiều đến mức không ai đếm nổi.",
+          "say": null,
+          "tokens": [],
+          "intent": "data",
+          "energy": 4,
+          "visual": {
+            "idea": "Lưới công tắc nhấp nháy bật tắt, máy quay lùi ra mãi mà lưới vẫn tràn khỏi khung: đếm thử hiện vài con số nhảy rồi mờ đi vì không đếm kịp",
+            "motif": "cong-tac",
+            "onScreenText": ["vô số"]
+          },
+          "claimIds": ["f003"],
+          "voiceGroup": "c1.g03"
+        },
+        {
+          "id": "c1.b06",
+          "text": "Cùng là cát, nhưng một bên là bãi biển, một bên biết tính toán.",
+          "say": null,
+          "tokens": [],
+          "intent": "compare",
+          "energy": 3,
+          "visual": {
+            "idea": "Chia đôi khung: bên trái hạt cát nằm yên trên bãi biển, bên phải con chip sáng lên các đường tính toán; hai bên cùng một màu nguyên liệu ban đầu",
+            "motif": "con-chip",
+            "onScreenText": ["cùng nguyên liệu"]
+          },
+          "claimIds": [],
+          "voiceGroup": "c1.g03"
+        },
+        {
+          "id": "c1.b07",
+          "text": "Chip được gắn lên bo mạch, xếp vào từng giá máy chủ, rồi nối thành cả một trung tâm dữ liệu khổng lồ.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 4,
+          "visual": {
+            "idea": "Chuỗi thu phóng ra: con chip nằm trên bo mạch, bo mạch trượt vào giá máy chủ, giá nhân ra thành hàng dài trong một toà nhà trung tâm dữ liệu, đèn nháy khắp nơi",
+            "motif": "gia-may-chu",
+            "onScreenText": ["chip → bo mạch → giá máy chủ"]
+          },
+          "claimIds": [],
+          "voiceGroup": "c1.g04"
+        },
+        {
+          "id": "c1.b08",
+          "text": "Câu hỏi của bạn chạy qua cáp quang, băng qua hàng loạt con chip ấy, rồi quay về màn hình.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 4,
+          "visual": {
+            "idea": "Một xung sáng đại diện cho câu hỏi chạy dọc sợi cáp quang vào trung tâm dữ liệu, lướt qua các hàng chip rồi chạy ngược ra theo cáp",
+            "motif": "cap-quang",
+            "onScreenText": []
+          },
+          "claimIds": [],
+          "voiceGroup": "c1.g04"
+        },
+        {
+          "id": "c1.b09",
+          "text": "Đó là hành trình của một con chip AI: từ hạt cát, tới trung tâm dữ liệu, tới câu trả lời của bạn.",
+          "say": "Đó là hành trình của một con chip ây ai: từ hạt cát, tới trung tâm dữ liệu, tới câu trả lời của bạn.",
+          "tokens": [{ "text": "AI:", "say": ["ây", "ai:"] }],
+          "intent": "emphasis",
+          "energy": 5,
+          "visual": {
+            "idea": "Máy quay lùi nhanh và thu phóng ngược lại: trung tâm dữ liệu thu nhỏ thành chấm sáng, màn hình điện thoại phóng to chiếm trọn khung với câu trả lời hiện ra, tiêu đề video hiện lên",
+            "motif": "man-hinh-hoi",
+            "onScreenText": ["Hạt cát → câu trả lời"]
+          },
+          "claimIds": [],
+          "voiceGroup": "c1.g05"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    { "id": "f001", "text": "Chip bán dẫn được làm từ silicon tinh luyện từ cát, cắt thành các tấm wafer.", "sourceIds": [], "verdict": "unverified" },
+    { "id": "f002", "text": "Mạch của chip được khắc lên tấm wafer bằng ánh sáng, từng lớp một.", "sourceIds": [], "verdict": "unverified" },
+    { "id": "f003", "text": "Mỗi con chip chứa rất nhiều công tắc nhỏ (bóng bán dẫn); lời không nêu số cụ thể.", "sourceIds": [], "verdict": "unverified" }
+  ]
+}
