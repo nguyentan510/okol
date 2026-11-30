@@ -60,10 +60,10 @@ Chủ dự án duyệt danh sách gói K1 và ước lượng trong `build/state
 
 ## HG-K1-0: giấy phép và nghe thử giọng VieNeu-TTS
 
-Mở khi `WP-K1-N4` gộp. Chặn `WP-K1-03`. Vật phẩm: ADR 0014 (giấy phép, số đo) và 10 take thử.
+Đã trả lời ngày 30/11/2026; không còn chặn `WP-K1-03`. Vật phẩm: ADR 0014 (giấy phép, số đo) và 10 take thử.
 
-- [ ] Giấy phép VieNeu-TTS cho phép dùng cho video của chủ dự án:
-- [ ] Giọng 10 take thử dùng được làm giọng nháp cho đoạn chuẩn:
+- [x] Giấy phép VieNeu-TTS cho phép dùng cho video của chủ dự án: được (Apache-2.0, chủ dự án xác nhận 30/11/2026).
+- [x] Giọng 10 take thử dùng được làm giọng nháp cho đoạn chuẩn: dùng được (chủ dự án, 30/11/2026).
 
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 

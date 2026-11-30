@@ -7,8 +7,9 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "node --test \"src/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "test": "node --test \"src/**/*.test.ts\" \"providers/**/*.test.ts\" \"spike/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p providers/tsconfig.json",
+    "spike": "node spike/run.ts"
   },
   "dependencies": {
     "@okol/contracts": "workspace:*"
