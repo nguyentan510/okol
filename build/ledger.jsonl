@@ -47,3 +47,9 @@
 {"date":"2026-11-30","session":"okol/builder/WP-K1-N5","package":"WP-K1-N5","role":"builder","model":"claude-sonnet-5-5","cost_usd":1.87,"result":"gộp #37 (1 lần trả lại)"}
 {"date":"2026-11-30","session":"okol/builder/WP-K1-06","package":"WP-K1-06","role":"builder","model":"claude-sonnet-5-5","cost_usd":3.43,"result":"gộp #39"}
 {"date":"2026-11-30","session":"okol/reviewer/WP-K1-06/r1","package":"WP-K1-06","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.29,"result":"đạt"}
+{"date":"2026-11-30","session":"okol/reviewer/WP-K1-N5/r2","package":"WP-K1-N5","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":null,"result":"đạt (chi phí chưa đọc được)"}
+{"date":"2026-11-30","session":"okol/builder/WP-K1-N6","package":"WP-K1-N6","role":"builder","model":"claude-sonnet-5-5","cost_usd":0.84,"result":"gộp #41"}
+{"date":"2026-11-30","session":"okol/reviewer/WP-K1-N6/r1","package":"WP-K1-N6","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.41,"result":"đạt"}
+{"date":"2026-11-30","session":"okol/builder/WP-K1-N7","package":"WP-K1-N7","role":"builder","model":"claude-sonnet-5-5","cost_usd":0.57,"result":"gộp #44"}
+{"date":"2026-11-30","session":"okol/builder/WP-K1-05","package":"WP-K1-05","role":"builder","model":"claude-sonnet-5-5","cost_usd":5.07,"result":"gộp #42"}
+{"date":"2026-11-30","session":"okol/reviewer/WP-K1-05/r1","package":"WP-K1-05","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.42,"result":"đạt"}
