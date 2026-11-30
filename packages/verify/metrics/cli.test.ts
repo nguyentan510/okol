@@ -98,7 +98,9 @@ test("determinism: hash giống nhau thoát 0, một điểm ảnh khác thoát 
   assert.equal(run("determinism", "--a", a, "--b", slight, "--mode", "exact").code, 1);
   assert.equal(run("determinism", "--a", a, "--b", slight, "--mode", "relaxed", "--thresholds", CANDIDATE).code, 0);
   assert.equal(run("determinism", "--a", a, "--b", make("det-big", 120), "--mode", "relaxed", "--thresholds", CANDIDATE).code, 1);
-  assert.equal(run("determinism", "--a", a, "--b", slight, "--mode", "relaxed").code, 2);
+  const nulls = JSON.parse(readFileSync(CANDIDATE, "utf8")) as Record<string, unknown>;
+  nulls["determinism"] = { relaxedMinGridSsim: null, relaxedMaxPixelDiff: null };
+  assert.equal(run("determinism", "--a", a, "--b", slight, "--mode", "relaxed", "--thresholds", write("det-nulls.json", JSON.stringify(nulls))).code, 2);
 });
 
 test("anchors và pair: khuôn đủ bốn dòng người, mỗi dòng có neo; strict chờ người đánh dấu và tải", () => {
