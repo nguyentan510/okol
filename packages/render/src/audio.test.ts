@@ -8,7 +8,7 @@ import { ffmpeg, ffprobe } from "./ffmpeg.ts";
 import { frameHashes } from "./frames.ts";
 import { baseProfile, DEMO_DIR, SOURCE_CLIP, tempDir } from "./test-support.ts";
 
-// take c1.g01.t01 của fixtures: 45 khung, 72.000 mẫu 48 kHz.
+// take c1.g01.t01 của fixtures (đầu ra của buildVoice): 53 khung, 84.800 mẫu 48 kHz.
 const WAV = path.join(DEMO_DIR, "audio/c1.g01.t01.wav");
 
 test("ghép tiếng: luồng hình sao chép nguyên (cùng MD5 từng khung), tiếng 48 kHz, thời lượng khớp trong 2 khung", { timeout: 120_000 }, async () => {
@@ -16,11 +16,11 @@ test("ghép tiếng: luồng hình sao chép nguyên (cùng MD5 từng khung), t
   try {
     const silent = path.join(dir, "silent.mp4");
     const muxed = path.join(dir, "muxed.mp4");
-    await makeClip(SOURCE_CLIP, 0, 45, baseProfile(), silent);
+    await makeClip(SOURCE_CLIP, 0, 53, baseProfile(), silent);
     await muxAudio(silent, WAV, muxed);
     const before = await frameHashes(silent);
     const after = await frameHashes(muxed);
-    assert.equal(after.md5.length, 45);
+    assert.equal(after.md5.length, 53);
     assert.deepEqual(after.md5, before.md5);
     const probe = await ffprobe(muxed);
     const audio = probe.streams.find((s) => s.codec_type === "audio");

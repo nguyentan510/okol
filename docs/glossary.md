@@ -45,6 +45,8 @@ Khi `docs/design.md` hoặc `docs/plan.md` dùng một từ khác với bảng n
 | hệ hình | `tableau` | Một bộ vật thể duy nhất tiến hoá suốt một phân đoạn | tableau (trong văn xuôi) |
 | stage | `stage` | Trạng thái bố cục ứng với một beat: tiêu điểm, vật lùi, vật ở vùng nào | bước, pha hình |
 | tiêu điểm | `focus` | Vật duy nhất mắt phải nhìn trong một beat | trọng tâm |
+| vai trong stage | `role` | Vai của một diễn viên trong một stage: `focus` (tiêu điểm), `normal` (bình thường), `dim` (lùi xuống). Mỗi stage có đúng một `focus` | vai (trơn), mức nổi |
+| bảng gắn diễn viên với mốc lời | `cueBindings` | Danh sách trong bảng phác: diễn viên nào đổi trạng thái tại mốc lời nào, viết bằng cụm chữ hiện trong phụ đề (và `occurrence` khi cụm lặp), không bằng chỉ số từ đọc | bảng cue, timing table |
 | vùng | `zone` | Ô có tên trên lưới sân khấu; tác nhân chọn vùng, mã tính toạ độ. Tập đóng mười một vùng, xem `docs/conventions.md` §2 | vị trí, slot |
 | diễn viên | `actor` | Vật thể trong cảnh: hình, chữ hoặc số | đối tượng, element, layer |
 | tư thế | `pose` | Trạng thái tĩnh có tên của một diễn viên | dáng, state (trong văn xuôi) |

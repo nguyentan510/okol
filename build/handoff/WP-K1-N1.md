@@ -22,14 +22,9 @@
 
 ## Chưa chắc
 
-1. **`pnpm test` đỏ, nguyên nhân nằm ngoài `owns`.** Đổi `c1.s02` sang cảnh bằng mã và thay timeline/WAV bằng đầu ra `buildVoice` (đúng yêu cầu `done`) làm vỡ ca thử ở hai package không thuộc gói này. Chưa sửa vì ghi ngoài `owns` là việc phải hỏi:
-   - `packages/store/src/test-project.ts`: `SOURCES` chưa có `scenes/c1.s02/sc1.tsx` (trước đây là cảnh mẫu, không cần file). 2 suite đỏ: "vân tay phân đoạn", "file khoá" (`STORE_MISSING_INPUT`).
-   - `packages/render/src/audio.test.ts`: giả định take `c1.g01.t01` dài 45 khung; nay 53.
-   - `packages/render/src/segment.test.ts` (`resolveScenes`): lấy `c1.s02` làm ví dụ cảnh mẫu (`RENDER_SCENE_KIND`) và đòi `c1.s01` thiếu file cảnh; nay `c1.s02` là cảnh bằng mã và `resolveScenes` chưa đọc `frames`.
-   - Ngoài ra `bench/src/workspace.ts` dựng đặc tả không có `frames`, nên `bench` sẽ hỏng khi chạy thật; `render` (`resolveScenes`, `sceneFrames`) vẫn đọc `sceneFrames` ngoài đặc tả. Đây là việc của `WP-K1-N2`.
-   Cần Orchestrator quyết: mở rộng `owns` của gói này tới các file trên, hoặc gộp phần sửa vào `WP-K1-N2` và chấp nhận `main` đỏ giữa hai gói (không nên), hoặc giao gói sửa nối tiếp.
+1. **Ca thử ngoài `contracts` đã sửa sau khi Orchestrator mở rộng `owns` (PR #25).** Chỉ để khớp fixtures mới, không nới phép so, không bỏ ca: `packages/store/src/test-project.ts` ghi lại `c1.s02` thành cảnh mẫu trong dự án thử (ma trận cũ của `store` cần một phân đoạn cảnh mẫu; `stale-matrix.test.ts` không đổi); `packages/render/src/audio.test.ts` đổi 45 thành 53 khung (take `c1.g01.t01` của `buildVoice`); `packages/render/src/segment.test.ts` dựng đặc tả cảnh mẫu từ `c1.s02` cho ca `RENDER_SCENE_KIND`. Còn lại cho `WP-K1-N2`: `resolveScenes` vẫn đọc `sceneFrames` ngoài đặc tả; `bench/src/workspace.ts` dựng đặc tả không có `frames`.
 2. Khoá đệm clip: `frames` đã nằm trong đặc tả nên vào vân tay phân đoạn; chưa kiểm bằng ca thử của `store` vì `store` ngoài phạm vi.
-3. Glossary chưa có hàng cho "bảng gắn diễn viên với mốc lời" (`cueBindings`) và `docs/conventions.md` chưa có mục `export const Scene` (hai file ngoài `owns`); ADR 0013 giữ nội dung. Cần Orchestrator giao hoặc cho phép ghi.
+3. `docs/glossary.md` (vai trong stage, bảng gắn diễn viên với mốc lời) và `docs/conventions.md` (`export const Scene`, `zone`, `role`) đã cập nhật.
 4. `voice` nên import `normalizeWord`/`splitWords` từ `@okol/contracts` thay vì giữ bản sao (việc của `WP-K1-N4`). Nếu `WP-K1-N4` đổi đầu ra của `buildVoice`, phải chạy lại `fixtures/demo/generate.sh`.
 5. Nội dung bảng phác và mã cảnh của fixtures do Builder tự viết cho đủ hợp đồng; chưa ai xem hình dựng (cần xem là điểm chờ người, không tự phán).
 
@@ -46,7 +41,7 @@
 | `pnpm install --frozen-lockfile` | 0 | |
 | `pnpm typecheck` | 0 | |
 | `pnpm --filter @okol/contracts test` | 0 | 66 ca |
-| `pnpm test` | khác 0 | đỏ ở `@okol/store` (2 suite) và `@okol/render` (2 ca), xem "Chưa chắc" 1; `contracts`, `voice`, `verify`, `agents`, `kit` đạt |
+| `pnpm test` | 0 | |
 | `pnpm check:owns -- --package WP-K1-N1 --base origin/main` | xem báo cáo | |
 
 Sinh lại fixtures: `bash fixtures/demo/generate.sh` (cần `ffmpeg`), sau đó `git diff --stat fixtures/demo` phải rỗng.

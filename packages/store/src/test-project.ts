@@ -1,5 +1,5 @@
 // Dự án thử cho ca thử: bản sao của fixtures/demo trong thư mục tạm, thêm mã cảnh và một tài sản.
-// fixtures/demo không có file mã cảnh (hợp đồng không bắt), và gói này không được sửa fixtures.
+// Mã cảnh của c1.s01 và c2.s01 ở đây là mã giả cho ca thử vân tay, không phải mã cảnh của fixtures/demo.
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -66,7 +66,21 @@ export function createTestProject(): TestProject {
     cleanup: () => rmSync(dir, { recursive: true, force: true }),
   };
   for (const [relative, content] of Object.entries(SOURCES)) project.write(relative, content);
-  // c1.s02 là cảnh mẫu (không có mã); c2.s01 có thêm một tài sản riêng.
+  // fixtures/demo nay có mã cảnh cho c1.s02, nhưng ma trận cũ cần một phân đoạn cảnh mẫu (không có mã, đổi `props` là đổi đầu vào):
+  // dự án thử ghi lại c1.s02 thành cảnh mẫu, như trước khi fixtures đổi. Cảnh `frames` null vì phân đoạn một cảnh.
+  project.editJson("segments/c1.s02.json", (spec) => {
+    spec.scenes = [
+      {
+        id: "c1.s02.sc1",
+        kind: "template",
+        determinism: "exact",
+        entry: null,
+        template: { id: "so-sanh-ba-cot", props: [{ id: "count", value: 3 }, { id: "label", value: "độ rang" }] },
+        frames: null,
+      },
+    ];
+  });
+  // c2.s01 có thêm một tài sản riêng.
   project.editJson("segments/c2.s01.json", (spec) => {
     spec.assets = ["art/hat.svg", "art/ly-ca-phe.svg"];
   });
