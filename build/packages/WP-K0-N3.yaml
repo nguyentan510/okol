@@ -1,0 +1,51 @@
+id: WP-K0-N3
+goal: "Dựng phân đoạn dùng một gói webpack chung theo nội dung, có điểm móc đo pha, thay vì gói lại mỗi phân đoạn"
+milestone: K0
+lane: "A"
+depends: ["WP-K0-09"]
+owns: ["packages/render/", "bench/"]
+reads: ["packages/verify/", "packages/store/", "packages/kit/", "docs/k0-report.md", "docs/adr/0007-render-encode-profile-and-concat.md", "docs/adr/0009-hash-khung-giua-container-va-may-muc-tieu.md"]
+out_of_scope: ["đổi hợp đồng trong packages/contracts", "đổi EncodeProfile", "sửa packages/verify hay packages/kit", "fixtures", "kiểm bản cuối có tiếng (đề xuất 3 của báo cáo K0)"]
+adr: "0011"               # ADR của gói đặt tại docs/adr/0011-<slug>.md
+context:
+  - path: "docs/k0-report.md"
+    why: "mục 'Lỗi và đề xuất gói sửa', đề xuất 1 và 2: gói webpack chiếm 59–70% thời gian; bench sao chép các bước của renderSegment"
+  - path: "packages/render/src/segment.ts"
+    why: "renderSegment và buildSegmentClip hiện gói harness mỗi phân đoạn"
+  - path: "bench/src/phases.ts"
+    why: "bản sao các bước dựng để đặt đồng hồ; phải chuyển sang dùng onPhase"
+  - path: "packages/store/"
+    why: "khoá đệm và vân tay: gói chung phải cũ khi đổi kit, Remotion hay mã cảnh"
+  - path: "bench/reference/frame-hashes.json"
+    why: "hash khung chuẩn của lát cắt; sau khi sửa phải trùng"
+env:
+  - "máy mục tiêu: container cloud 4 lõi, 15 GB RAM, không GPU; ghi lscpu và free vào kết quả đo"
+  - "phép đo bench chạy dưới khoá máy bench/.lock, lần lượt"
+  - "concurrency dựng khung mặc định: 4 (HG-K0-2)"
+ask_before:
+  - "đổi chữ ký renderProbed hay bất kỳ file nào trong packages/verify"
+  - "đổi thành phần của khoá đệm clipCacheKey ngoài việc thêm hash gói"
+  - "số đo sau khi sửa không giảm thời gian lát cắt"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-N3 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/render test
+  - node bench/src/cli.ts slice 4
+  - node bench/src/cli.ts hashes
+  - node bench/src/cli.ts resume
+done:
+  - "một lần chạy lát cắt gói webpack đúng một lần cho mỗi hash mã cảnh; lần chạy thứ hai không gói lại (ca thử trong packages/render)"
+  - "đổi kit, phiên bản Remotion hoặc mã cảnh thì gói chung bị làm cũ (ca thử)"
+  - "renderSegment nhận onPhase(tên, ms) và không đổi hành vi khi không truyền; bench/src/phases.ts dùng onPhase thay vì sao chép các bước"
+  - "hashes thoát 0: hash khung trùng bench/reference/frame-hashes.json"
+  - "resume thoát 0: chạy tiếp sau SIGKILL không dựng lại phân đoạn đã xong"
+  - "ADR 0011 ghi số đo thời gian lát cắt trước và sau ở concurrency 4, đo dưới khoá máy"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: pending
