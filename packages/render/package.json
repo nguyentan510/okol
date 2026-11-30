@@ -1,0 +1,31 @@
+{
+  "name": "@okol/render",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=300000 --test-force-exit \"src/**/*.test.ts\"",
+    "experiment:concat": "node scripts/experiment-concat.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@okol/contracts": "workspace:*",
+    "@okol/kit": "workspace:*",
+    "@okol/store": "workspace:*",
+    "@okol/verify": "workspace:*",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
