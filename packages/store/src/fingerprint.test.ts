@@ -36,6 +36,24 @@ describe("vân tay phân đoạn", () => {
     assert.notEqual(before.fingerprint, after.fingerprint);
   });
 
+  test("frames của một cảnh đổi vân tay (thành phần spec) và khoá đệm của đúng phân đoạn chứa nó", () => {
+    const profile = project.context.encodeProfile;
+    const key = (id: string) => {
+      const inputs = loadProjectInputs(project.dir);
+      return clipCacheKey({ segmentFingerprint: fingerprintSegment(inputs, id).fingerprint, encodeProfile: profile, dockerDigest: project.context.dockerDigest });
+    };
+    const before = { c1: fingerprintSegment(loadProjectInputs(project.dir), "c1.s01"), keys: SEGMENT_IDS.map(key) };
+    project.editJson("segments/c1.s01.json", (spec) => {
+      spec.scenes[0].frames -= 1;
+      spec.scenes[1].frames += 1;
+    });
+    const after = fingerprintSegment(loadProjectInputs(project.dir), "c1.s01");
+    const changed = (Object.keys(before.c1.components) as (keyof typeof before.c1.components)[]).filter((k) => before.c1.components[k] !== after.components[k]);
+    assert.deepEqual(changed, ["spec"]);
+    const keys = SEGMENT_IDS.map(key);
+    assert.deepEqual(SEGMENT_IDS.filter((_, i) => keys[i] !== before.keys[i]), ["c1.s01"]);
+  });
+
   test("startFrame của phân đoạn trong timeline (tính từ đầu phim) không nằm trong vân tay", () => {
     const before = fingerprintSegment(loadProjectInputs(project.dir), "c2.s01");
     project.editJson("timeline.json", (t) => {
