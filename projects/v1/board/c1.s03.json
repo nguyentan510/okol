@@ -1,0 +1,59 @@
+{
+  "segment": "c1.s03",
+  "tableau": "Máy quay thu phóng ra từ con chip: bo mạch, giá máy chủ, trung tâm dữ liệu; rồi quay ngược về màn hình điện thoại với câu trả lời",
+  "actors": [
+    { "id": "con-chip", "label": "Con chip từ phân đoạn trước, nhỏ dần khi máy quay lùi ra" },
+    { "id": "bo-mach", "label": "Bo mạch xanh mang con chip" },
+    { "id": "gia-may-chu", "label": "Giá máy chủ nhiều ngăn, đèn nháy" },
+    { "id": "trung-tam-du-lieu", "label": "Toà nhà trung tâm dữ liệu với hàng giá dài; nền sống: ánh nắng, xe tải đi qua" },
+    { "id": "cap-quang", "label": "Sợi cáp quang; xung sáng chạy dọc sợi cáp" },
+    { "id": "man-hinh-tra-loi", "label": "Màn hình điện thoại hiện câu trả lời" },
+    { "id": "nhan-chuoi", "label": "Chữ thiết kế nêu chuỗi chip, bo mạch, giá máy chủ" },
+    { "id": "nhan-hanh-trinh", "label": "Chữ thiết kế chốt hành trình, kèm tiêu đề video" }
+  ],
+  "poses": [
+    { "id": "chip-giua-khung", "actor": "con-chip", "description": "Con chip nằm yên ở giữa khung, kích thước đầy đủ, ánh sáng đều" }
+  ],
+  "stages": [
+    {
+      "beatId": "c1.b07",
+      "placements": [
+        { "actor": "con-chip", "zone": "bottom-left", "role": "dim" },
+        { "actor": "bo-mach", "zone": "left", "role": "normal" },
+        { "actor": "gia-may-chu", "zone": "center", "role": "focus" },
+        { "actor": "trung-tam-du-lieu", "zone": "full", "role": "dim" },
+        { "actor": "nhan-chuoi", "zone": "top", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b08",
+      "placements": [
+        { "actor": "cap-quang", "zone": "bottom", "role": "focus" },
+        { "actor": "trung-tam-du-lieu", "zone": "center", "role": "normal" },
+        { "actor": "man-hinh-tra-loi", "zone": "top-right", "role": "dim" }
+      ]
+    },
+    {
+      "beatId": "c1.b09",
+      "placements": [
+        { "actor": "man-hinh-tra-loi", "zone": "center", "role": "focus" },
+        { "actor": "trung-tam-du-lieu", "zone": "full", "role": "dim" },
+        { "actor": "nhan-hanh-trinh", "zone": "bottom", "role": "normal" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "nhan-chuoi-b07", "actor": "nhan-chuoi", "beatId": "c1.b07", "text": "chip → bo mạch → giá máy chủ" },
+    { "id": "nhan-hanh-trinh-b09", "actor": "nhan-hanh-trinh", "beatId": "c1.b09", "text": "Hạt cát → câu trả lời" }
+  ],
+  "handoffIn": { "pose": "chip-giua-khung" },
+  "handoffOut": null,
+  "cueBindings": [
+    { "id": "chip-len-bo-mach", "actor": "bo-mach", "beatId": "c1.b07", "text": "bo mạch", "occurrence": null, "pose": null },
+    { "id": "xep-vao-gia", "actor": "gia-may-chu", "beatId": "c1.b07", "text": "giá máy chủ", "occurrence": null, "pose": null },
+    { "id": "mo-trung-tam", "actor": "trung-tam-du-lieu", "beatId": "c1.b07", "text": "trung tâm dữ liệu", "occurrence": null, "pose": null },
+    { "id": "xung-chay-cap", "actor": "cap-quang", "beatId": "c1.b08", "text": "cáp quang", "occurrence": null, "pose": null },
+    { "id": "ve-man-hinh", "actor": "man-hinh-tra-loi", "beatId": "c1.b08", "text": "màn hình", "occurrence": null, "pose": null },
+    { "id": "chot-cau-tra-loi", "actor": "man-hinh-tra-loi", "beatId": "c1.b09", "text": "câu trả lời của bạn", "occurrence": null, "pose": null }
+  ]
+}
