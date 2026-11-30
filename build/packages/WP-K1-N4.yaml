@@ -1,0 +1,43 @@
+id: WP-K1-N4
+goal: "Trả lời bằng phép thử: VieNeu-TTS đọc tiếng Việt được cho okol không, Whisper chấm độ khớp chữ được không, trên máy mục tiêu"
+milestone: K1
+lane: "B"
+depends: []
+owns: ["packages/voice/providers/", "packages/voice/spike/", "packages/voice/package.json"]
+reads: ["packages/voice/", "docs/design.md", "docs/adr/0004-voice-provider-and-aligner.md", "okol.thresholds.json"]
+out_of_scope: ["đổi giao diện provider hay Aligner trong packages/voice/src", "đọc lời của projects/v1 (việc của WP-K1-03)", "đưa model vào repo", "chạy model trong pnpm test hay CI"]
+adr: "0014"               # ADR của gói đặt tại docs/adr/0014-<slug>.md
+context:
+  - path: "docs/adr/0004-voice-provider-and-aligner.md"
+    why: "provider thật và Whisper đang 'cần kiểm chứng'; giao diện provider và Aligner phải giữ"
+  - path: "docs/design.md"
+    why: "mục 'Âm thanh': mỗi câu một take, 48 kHz, đệm tới bội khung, nhận dạng giọng chỉ để chấm độ khớp chữ"
+  - path: "build/human.md"
+    why: "chủ dự án chọn thử VieNeu-TTS trước (30/11/2026); dùng thật cần chủ dự án xác nhận giấy phép"
+env:
+  - "máy mục tiêu: container cloud 4 lõi, 15 GB RAM, không GPU; ghi lscpu và free vào kết quả đo"
+  - "cần mạng để tải model; model và đệm để ngoài repo (.cache/)"
+  - "phép đo chạy lần lượt dưới khoá máy"
+ask_before:
+  - "giấy phép VieNeu-TTS hoặc Whisper cấm dùng cho video đăng công khai, cấm thương mại, hoặc cấm chạy tự động"
+  - "model đòi GPU, hoặc RAM đỉnh trên 8 GB, hoặc tải về trên 10 GB"
+  - "mạng chặn việc tải model"
+  - "cần đổi giao diện provider trong packages/voice/src"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N4 --base origin/main
+extra_checks:
+  - "lệnh spike giọng do gói đặt (ghi trong handoff), chạy trên 10 câu tiếng Việt cố định"
+done:
+  - "provider VieNeu-TTS cài đặt giao diện provider hiện có; pnpm test vẫn chạy bằng provider giả, không cần model"
+  - "spike đọc 10 câu cố định: mỗi take 48 kHz, tổng mẫu là bội của 1.600 sau đệm, cùng seed cho cùng mẫu"
+  - "Whisper chép lại 10 take; ADR ghi tỷ lệ lỗi ký tự từng câu và trung bình"
+  - "ADR 0014 ghi giấy phép (tên, link, điều khoản liên quan), thời gian đọc trên mỗi giây âm thanh, RAM đỉnh, kích thước model, và kết luận đạt hoặc không đạt kèm đường lùi"
+  - "không file nào ngoài owns bị đổi"
+human_gate: "chủ dự án xác nhận giấy phép VieNeu-TTS và nghe thử 10 take trước khi WP-K1-03 dùng"
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned

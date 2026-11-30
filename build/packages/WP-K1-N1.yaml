@@ -1,0 +1,46 @@
+id: WP-K1-N1
+goal: "Hợp đồng bảng phác board.segment ra đời, segment.spec ghi số khung mỗi cảnh, và fixtures/demo dựng được bằng bộ dựng K0"
+milestone: K1
+lane: "sequential"
+depends: []
+owns: ["packages/contracts/", "fixtures/demo/"]
+reads: ["docs/design.md", "docs/conventions.md", "docs/glossary.md", "packages/voice/", "packages/render/", "packages/kit/", "docs/k0-report.md"]
+out_of_scope: ["sửa packages/store hay packages/render (việc của WP-K1-N2)", "sửa packages/kit", "nội dung lời hay bảng phác của projects/v1", "đổi EncodeProfile"]
+adr: "0013"               # ADR của gói đặt tại docs/adr/0013-<slug>.md
+context:
+  - path: "docs/design.md"
+    why: "mục 'Bảng phác' (tableau, stages, focus, dim, handoff, chữ thiết kế) và 'Beat và phân đoạn'"
+  - path: "docs/conventions.md"
+    why: "mục 4 Hợp đồng: tên, phiên bản, trường tuỳ chọn vẫn required, tăng số chính kèm hàm chuyển"
+  - path: "build/state.md"
+    why: "mục 'Việc hoãn từ review': bảng gắn diễn viên với mốc lời; sceneFrames thiếu trong segment.spec; cách viết mốc at của voice"
+  - path: "build/handoff/WP-K0-08.md"
+    why: "mục 'Chưa chắc' 1 và 2: sceneFrames và quy ước export const Scene"
+  - path: "docs/k0-report.md"
+    why: "đề xuất 4: fixtures không dựng được bằng K0, timeline fixtures lệch đầu ra của voice (270 so với 265 khung)"
+env:
+  - "CI 6 job song song (ADR 0012); không cần máy mục tiêu, không đo hiệu năng"
+ask_before:
+  - "thêm hay đổi giá trị trong tập đóng (enum) ngoài những gì board.segment cần"
+  - "đổi hợp đồng nào khác ngoài segment.spec và board.segment"
+  - "cách gắn diễn viên với mốc lời cần thông tin mà script.beat hay timeline hiện không có"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N1 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/contracts test
+done:
+  - "hợp đồng board.segment 1.0 có tableau, stages theo beat (focus, dim, vùng), handoff vào và ra, chữ thiết kế, bảng gắn diễn viên với mốc lời; có ca đạt và ca hỏng"
+  - "kiểm máy: mỗi stage đúng một focus; chữ thiết kế không trùng nguyên câu lời đọc của beat (ca hỏng cho cả hai)"
+  - "segment.spec ghi số khung mỗi cảnh; nếu file cũ không còn hợp lệ thì tăng số chính và có hàm chuyển kèm ca thử"
+  - "fixtures/demo có mã cảnh export const Scene cho mọi phân đoạn, không còn cảnh template mà K0 từ chối; timeline.json và WAV của fixtures sinh từ buildVoice qua generate.sh"
+  - "fixtures/demo qua kiểm hợp đồng với các hợp đồng mới"
+  - "ADR 0013 ghi lý do của từng trường mới và quy ước export const Scene"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned
