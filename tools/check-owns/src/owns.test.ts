@@ -153,7 +153,7 @@ test("git name-status output is parsed, deletions included", () => {
 });
 
 test("cli exits 1 and lists the planted violation", () => {
-  const result = runCli("--", "--package", "WP-K0-05", "--files", "packages/store/a.ts,packages/kit/b.ts");
+  const result = runCli("--", "--package", "WP-K0-05", "--local", "--files", "packages/store/a.ts,packages/kit/b.ts");
   assert.equal(result.status, 1);
   assert.match(result.stderr, /OWNS_VIOLATION/);
   assert.match(result.stderr, /packages\/kit\/b\.ts/);
@@ -161,7 +161,7 @@ test("cli exits 1 and lists the planted violation", () => {
 });
 
 test("cli exits 0 on a clean file list", () => {
-  const result = runCli("--package", "WP-K0-05", "--files", "packages/store/a.ts,build/handoff/WP-K0-05.md");
+  const result = runCli("--package", "WP-K0-05", "--local", "--files", "packages/store/a.ts,build/handoff/WP-K0-05.md");
   assert.equal(result.status, 0, result.stderr);
 });
 
@@ -169,5 +169,7 @@ test("cli exits 2 on bad usage", () => {
   assert.equal(runCli("--package", "WP-K9-99", "--files", "a.ts").status, 2);
   assert.equal(runCli("--package", "WP-K0-05").status, 2);
   assert.equal(runCli("--files", "a.ts").status, 2);
+  // Thiếu --base mà không nói rõ --local: không được thoát 0.
+  assert.equal(runCli("--package", "WP-K0-05", "--files", "packages/store/a.ts").status, 2);
   assert.equal(runCli("--package", "WP-K0-05", "--base", "no-such-ref-zz").status, 2);
 });

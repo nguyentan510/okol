@@ -10,9 +10,9 @@ import { listFrameFiles } from "./compare.ts";
 import { PROBE_PREFIX } from "./probe-protocol.ts";
 
 // Remotion từ chối concurrency lớn hơn số lõi, và khi từ chối nó để lại một máy chủ mở khiến tiến trình Node
-// không thoát (đã gặp trên runner CI 2 lõi). Nên ta kiểm trước khi gọi Remotion.
+// không thoát (đã gặp trên runner CI 2 lõi). os.cpus() đếm cả lõi bị taskset/cgroup chặn; availableParallelism() thì không. Nên ta kiểm trước khi gọi Remotion.
 export function maxConcurrency(): number {
-  return os.cpus().length;
+  return os.availableParallelism();
 }
 
 export function bundleEntry(entryPoint: string, rootDir: string): Promise<string> {

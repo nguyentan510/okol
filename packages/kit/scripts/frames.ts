@@ -1,5 +1,6 @@
 // Dựng PNG từng khung rồi băm; dùng chung cho phép thử tất định và spike API.
 import { createHash } from "node:crypto";
+import os from "node:os";
 import { mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +10,20 @@ import { renderFrames, selectComposition } from "@remotion/renderer";
 export const KIT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const REPO_ROOT = path.resolve(KIT_DIR, "..", "..");
 export const OUT_DIR = path.join(REPO_ROOT, "out", "kit");
+
+// Concurrency của phía so với concurrency 1: tối đa 3, nhưng không vượt số lõi được dùng
+// (Remotion từ chối concurrency lớn hơn số lõi). Dưới 2 lõi thì không so được: lỗi rõ, không bỏ qua im lặng.
+export class CompareConcurrencyError extends Error {}
+
+export function compareConcurrency(): number {
+  const n = Math.min(3, os.availableParallelism());
+  if (n < 2) {
+    throw new CompareConcurrencyError(
+      `KIT_CONCURRENCY_TOO_LOW: cần ít nhất 2 lõi để so concurrency 1 với N, máy này chỉ có ${String(os.availableParallelism())}`,
+    );
+  }
+  return n;
+}
 
 // Chỉ dùng khi máy không tải được Chrome Headless Shell của Remotion (ví dụ sau proxy).
 export const browserExecutable = process.env["OKOL_BROWSER_EXECUTABLE"] ?? null;

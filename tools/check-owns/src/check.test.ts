@@ -144,3 +144,24 @@ test("readFileAtRef reads the committed blob, not the working tree", () => {
     assert.throws(() => readFileAtRef(repo, "-x", "a"), /OWNS_BAD_ARGS/);
   });
 });
+
+test("missing --base is exit 2 unless --local is explicit", () => {
+  withRepo((repo) => {
+    write(repo, "build/packages/WP-K0-05.yaml", STORE_PACKAGE);
+    commitAll(repo, "init");
+    for (const argv of [
+      ["--package", "WP-K0-05"],
+      ["--package", "WP-K0-05", "--files", "packages/store/a.ts"],
+      ["--package", "WP-K0-05", "--local"],
+      ["--package", "WP-K0-05", "--local", "--base", "main", "--files", "a"],
+    ]) {
+      const result = runCheck(argv, repo);
+      assert.equal(result.code, 2, argv.join(" "));
+      assert.match(result.stderr.join("\n"), /^OWNS_BAD_ARGS/);
+    }
+    const ok = runCheck(["--package", "WP-K0-05", "--local", "--files", "packages/store/a.ts"], repo);
+    assert.equal(ok.code, 0);
+    const bad = runCheck(["--package", "WP-K0-05", "--local", "--files", "packages/other/a.ts"], repo);
+    assert.equal(bad.code, 1);
+  });
+});

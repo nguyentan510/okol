@@ -26,10 +26,27 @@ const API_RULES: readonly ApiRule[] = [
   { code: "LINT_CLOCK", pattern: /\bperformance\s*\.\s*now\b/g, message: "performance.now là đồng hồ thật; dùng số khung từ useCurrentFrame" },
   { code: "LINT_RANDOM", pattern: /\bMath\s*\.\s*random\b/g, message: "Math.random không có seed; dùng random(seed) của remotion" },
   { code: "LINT_RANDOM", pattern: /\bcrypto\s*\.\s*(?:randomUUID|getRandomValues)\b/g, message: "crypto ngẫu nhiên không có seed; dùng random(seed) của remotion" },
-  { code: "LINT_NETWORK", pattern: /(?<![.\w])fetch\s*\(/g, message: "fetch truy cập mạng; mọi tài nguyên phải nằm trong repo" },
+  // fetch bị bắt dưới mọi dạng: gọi trực tiếp, gán cho biến, hoặc qua đối tượng toàn cục.
+  // Khoá đối tượng `{ fetch: ... }` không bị bắt vì không truy cập mạng.
+  { code: "LINT_NETWORK", pattern: /(?<![.\w$])fetch\b(?!\s*:)/g, message: "fetch truy cập mạng; mọi tài nguyên phải nằm trong repo" },
+  { code: "LINT_NETWORK", pattern: /\b(?:globalThis|window|self)\s*\.\s*fetch\b/g, message: "fetch truy cập mạng; mọi tài nguyên phải nằm trong repo" },
   { code: "LINT_NETWORK", pattern: /\b(?:XMLHttpRequest|WebSocket|EventSource)\b/g, message: "API mạng bị cấm trong mã dựng" },
   { code: "LINT_NETWORK", pattern: /\bsendBeacon\b/g, message: "sendBeacon truy cập mạng" },
 ];
+
+// API cấm truy cập bằng dấu ngoặc vuông với khoá là chuỗi hằng: Math["random"], globalThis["fetch"].
+// Chuỗi đã bị thay bằng dấu mốc nên đối chiếu nội dung qua `strings`.
+const BRACKET_RULES: readonly { readonly object: string; readonly key: string; readonly code: LintCode; readonly message: string }[] = [
+  { object: "Math", key: "random", code: "LINT_RANDOM", message: "Math.random không có seed; dùng random(seed) của remotion" },
+  { object: "Date", key: "now", code: "LINT_CLOCK", message: "Date.now là đồng hồ thật; dùng số khung từ useCurrentFrame" },
+  { object: "performance", key: "now", code: "LINT_CLOCK", message: "performance.now là đồng hồ thật; dùng số khung từ useCurrentFrame" },
+  { object: "crypto", key: "randomUUID", code: "LINT_RANDOM", message: "crypto ngẫu nhiên không có seed; dùng random(seed) của remotion" },
+  { object: "crypto", key: "getRandomValues", code: "LINT_RANDOM", message: "crypto ngẫu nhiên không có seed; dùng random(seed) của remotion" },
+  { object: "globalThis", key: "fetch", code: "LINT_NETWORK", message: "fetch truy cập mạng; mọi tài nguyên phải nằm trong repo" },
+  { object: "window", key: "fetch", code: "LINT_NETWORK", message: "fetch truy cập mạng; mọi tài nguyên phải nằm trong repo" },
+  { object: "self", key: "fetch", code: "LINT_NETWORK", message: "fetch truy cập mạng; mọi tài nguyên phải nằm trong repo" },
+];
+const BRACKET_ACCESS = /\b(Math|Date|performance|crypto|globalThis|window|self)\s*\[\s*["'`]\u0001(\d+)\u0001["'`]\s*\]/g;
 
 const URL_SPECIFIER = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
 const URL_IN_CSS = /url\(\s*['"]?(?:https?:)?\/\//i;
@@ -51,6 +68,12 @@ export function lintSource(source: string, mode: LintMode): LintViolation[] {
 
   for (const rule of API_RULES) {
     for (const match of code.matchAll(rule.pattern)) add(rule.code, match.index, rule.message);
+  }
+
+  for (const match of code.matchAll(BRACKET_ACCESS)) {
+    const key = strings[Number(match[2])];
+    const rule = BRACKET_RULES.find((r) => r.object === match[1] && r.key === key);
+    if (rule !== undefined) add(rule.code, match.index, rule.message);
   }
 
   strings.forEach((text, n) => {

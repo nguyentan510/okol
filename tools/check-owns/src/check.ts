@@ -65,6 +65,7 @@ function check(argv: readonly string[], repoRoot: string): CheckResult {
       package: { type: "string" },
       base: { type: "string" },
       files: { type: "string", multiple: true },
+      local: { type: "boolean" },
     },
     strict: true,
     allowPositionals: false,
@@ -74,8 +75,20 @@ function check(argv: readonly string[], repoRoot: string): CheckResult {
   if (packageId === undefined || !PACKAGE_ID_PATTERN.test(packageId)) {
     throw new UsageError("OWNS_BAD_ARGS: cần --package <id>, ví dụ --package WP-K0-05");
   }
-  if (values.base === undefined && values.files === undefined) {
-    throw new UsageError("OWNS_BAD_ARGS: cần --base <git ref> hoặc --files <a,b,c>");
+  // Thiếu --base mà vẫn thoát 0 là lỗ hổng: owns sẽ đọc từ nhánh đang kiểm. Nên --base là bắt buộc,
+  // trừ khi người gọi nói rõ --local (chế độ thử tại máy, chỉ đi cùng --files).
+  if (values.base === undefined) {
+    if (values.local !== true) {
+      throw new UsageError(
+        "OWNS_BAD_ARGS: thiếu --base <git ref>; không có base thì owns không đọc được từ nguồn tin cậy. " +
+          "Chỉ khi thử tại máy mới dùng --local --files <a,b,c>",
+      );
+    }
+    if (values.files === undefined) {
+      throw new UsageError("OWNS_BAD_ARGS: --local cần --files <a,b,c>");
+    }
+  } else if (values.local === true) {
+    throw new UsageError("OWNS_BAD_ARGS: --local và --base không đi cùng nhau");
   }
 
   const owns = readOwns(repoRoot, packageId, values.base);

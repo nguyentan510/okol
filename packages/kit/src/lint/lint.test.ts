@@ -22,6 +22,13 @@ const PLANTED: readonly (readonly [string, string, LintCode])[] = [
   ["Math.random", "const r = Math.random();", "LINT_RANDOM"],
   ["crypto.randomUUID", "const r = crypto.randomUUID();", "LINT_RANDOM"],
   ["fetch", 'const r = await fetch("/x");', "LINT_NETWORK"],
+  ['Math["random"]', 'const r = Math["random"]();', "LINT_RANDOM"],
+  ["Math[`random`]", "const r = Math[`random`]();", "LINT_RANDOM"],
+  ['Date["now"]', 'const t = Date["now"]();', "LINT_CLOCK"],
+  ["globalThis.fetch", 'const r = await globalThis.fetch("/x");', "LINT_NETWORK"],
+  ['globalThis["fetch"]', 'const r = await globalThis["fetch"]("/x");', "LINT_NETWORK"],
+  ["const f = fetch", "const f = fetch;", "LINT_NETWORK"],
+  ["const { fetch } = globalThis", "const { fetch: f } = globalThis; const { fetch } = globalThis;", "LINT_NETWORK"],
   ["XMLHttpRequest", "const x = new XMLHttpRequest();", "LINT_NETWORK"],
   ["WebSocket", 'const s = new WebSocket("ws://x");', "LINT_NETWORK"],
   ["import URL", 'import x from "https://cdn.example.com/x.js";', "LINT_NETWORK"],
@@ -37,6 +44,11 @@ for (const [name, source, expected] of PLANTED) {
     }
   });
 }
+
+test("khoá đối tượng tên fetch hoặc khoá chuỗi vô hại không bị bắt", () => {
+  assert.deepEqual(codes("const o = { fetch: 1 };"), []);
+  assert.deepEqual(codes('const a = Math["floor"](1.5); const b = obj["fetch"];'), []);
+});
 
 test("new Date có tham số không bị bắt", () => {
   assert.deepEqual(codes("const d = new Date(1700000000000);"), []);

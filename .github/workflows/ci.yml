@@ -67,3 +67,10 @@ jobs:
 
       - name: Smoke render
         run: pnpm smoke:render
+
+      # Hai lệnh dưới dựng thật qua Chrome; lý do và số đo ở docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md.
+      - name: Kit determinism check
+        run: pnpm --filter @okol/kit run test:determinism
+
+      - name: Kit API spike
+        run: pnpm --filter @okol/kit run spike
