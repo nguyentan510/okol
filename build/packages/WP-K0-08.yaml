@@ -6,6 +6,7 @@ depends: ["WP-K0-03", "WP-K0-04", "WP-K0-05"]
 owns: ["packages/render/"]
 reads: ["packages/contracts/", "packages/kit/", "packages/store/", "fixtures/demo/"]
 out_of_scope: ["phối âm, nhạc (K2)"]
+adr: "0007"  # số ADR Orchestrator cấp; ADR của gói đặt tại docs/adr/0007-<slug>.md
 verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
   - pnpm install --frozen-lockfile
   - pnpm test
