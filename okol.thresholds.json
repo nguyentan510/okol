@@ -1,11 +1,11 @@
 {
   "_note": "Chu du an giu file nay. Tac nhan chi doc. Gia tri null = chua chot; xem docs/plan.md muc 'Nguong da viet lai'.",
   "video": { "width": 1920, "height": 1080, "fps": 30, "audioSampleRate": 48000 },
-  "build": { "maxReturnsPerPackage": 2, "ownerScoringRoundsCap": null },
+  "build": { "maxReturnsPerPackage": 2, "ownerScoringRoundsCap": 3 },
   "cue": { "maxFramesFromCue": 2, "shareOfCuesWithin": 0.95, "lateAllowed": false },
   "concat": { "maxFrameDrift": 0 },
   "edit": { "segmentsRerenderedPerBeatEdit": 1, "voiceGroupsRereadPerBeatEdit": 1 },
-  "audio": { "targetLufs": null, "truePeakDbtp": null, "voiceOverMusicDb": 12 },
+  "audio": { "targetLufs": -14, "truePeakDbtp": -1, "voiceOverMusicDb": 12 },
   "motion": { "maxIdleSeconds": null, "maxSimultaneousMovers": null, "minCarryRatio": null },
   "determinism": { "relaxedMinGridSsim": null, "relaxedMaxPixelDiff": null },
   "downgrade": { "milestoneMaxShare": null, "breakerMaxShare": null },
