@@ -4,7 +4,7 @@ export { FPS, SAMPLES_PER_FRAME } from "@okol/contracts";
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
-// Lề an toàn quanh sân khấu và dải phụ đề; xem docs/adr/0003-kit-san-khau-va-spike-api.md.
+// Lề an toàn quanh sân khấu và dải phụ đề; xem docs/adr/0005-kit-san-khau-va-spike-api.md.
 export const SAFE_MARGIN = 96;
 export const CAPTION_HEIGHT = 180;
 
