@@ -1,0 +1,23 @@
+{
+  "name": "@okol/agents",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "doctor": "node src/cli.ts doctor",
+    "smoke:contract": "node src/smoke-contract.ts"
+  },
+  "dependencies": {
+    "@okol/contracts": "workspace:*",
+    "@okol/store": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}
