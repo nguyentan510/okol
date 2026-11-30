@@ -127,7 +127,7 @@ Khi `docs/design.md` hoặc `docs/plan.md` dùng một từ khác với bảng n
 | lệnh kiểm | `verify` | Lệnh Builder và Reviewer chạy để chứng minh điều kiện xong | test (khi nói về cả bộ) |
 | trả lại | `return` | Reviewer không cho đạt, kèm danh sách lỗi | reject, bounce |
 | trần vòng | `maxReturns`, `ownerScoringRoundsCap` | Số lần trả lại hoặc số vòng chấm tối đa | giới hạn vòng |
-| điểm chờ người | `humanGate` | Chỗ đội dừng chờ chủ dự án, ghi ở `build/HUMAN.md` | cổng (ngoài ba cổng video), HG |
+| điểm chờ người | `humanGate` | Chỗ đội dừng chờ chủ dự án, ghi ở `build/human.md` | cổng (ngoài ba cổng video), HG |
 | ghi chú bàn giao | `handoff note` | `build/handoff/<id>.md` của Builder. Khác với `handoff` của phân đoạn | báo cáo gói |
 | cổng | `gate` | Ba điểm duyệt của một video: cổng 1, cổng 2, cổng 3 | checkpoint |
 | chủ dự án | `owner` | Người duyệt ở cổng và ở điểm chờ người | chủ kênh, user, khách |

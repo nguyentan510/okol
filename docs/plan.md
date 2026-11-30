@@ -18,13 +18,13 @@ K0, K1 và K2 được chia tới từng gói việc. K3–K6 chỉ chia tới t
 
 ## Đội xây dựng
 
-Ba vai có quyền tách bạch: Orchestrator chia và gộp nhưng không viết mã, Builder viết mã nhưng không gộp, Reviewer kiểm nhưng không sửa.
+Ba vai có quyền tách bạch: Orchestrator chia và gộp nhưng không viết mã, Builder viết mã nhưng không gộp, Reviewer kiểm nhưng không sửa. Cách làm chi tiết (định danh phiên, vòng đời, phiếu giao việc, báo cáo) nằm ở `docs/agents.md`.
 
 | Vai | Làm | Không được làm | Ngữ cảnh được nhận |
 | --- | --- | --- | --- |
 | Orchestrator | Chia mốc thành gói; giao gói; gộp khi Reviewer đạt và CI xanh; soạn điểm chờ người; ghi trạng thái | Viết mã sản phẩm; tự qua điểm chờ người; đổi ngưỡng | Bản thiết kế, kế hoạch, trạng thái, báo cáo của Reviewer |
-| Builder (2–3) | Một gói mỗi lúc, trong một worktree, nhánh `wp/<id>`; tự chạy `verify`; viết ghi chú bàn giao | Ghi ngoài `owns`; sửa hợp đồng, `package.json`, Dockerfile, lõi kit ngoài gói tuần tự; nới ca thử hoặc ngưỡng | File gói việc, các đường dẫn trong `reads`, phần thiết kế liên quan |
-| Reviewer | Đọc gói và diff bằng ngữ cảnh mới; tự chạy lại `verify`; kiểm điều kiện xong, phạm vi, và việc ca thử hay ngưỡng có bị nới | Sửa mã; gộp; đọc lập luận của Builder; chấm đẹp xấu | File gói việc, diff, kết quả `verify`, vật liệu duyệt hình |
+| Builder (2–3) | Một gói mỗi lúc, trong một worktree, nhánh `wp/<id viết thường>`; tự chạy `verify`; viết ghi chú bàn giao | Ghi ngoài `owns`; sửa hợp đồng, `package.json`, Dockerfile, lõi kit ngoài gói tuần tự; nới ca thử hoặc ngưỡng | File gói việc, các đường dẫn trong `reads`, phần thiết kế liên quan |
+| Reviewer | Đọc gói và diff bằng ngữ cảnh mới; tự chạy lại `verify`; kiểm điều kiện xong, phạm vi, và việc ca thử hay ngưỡng có bị nới | Sửa mã; gộp; đọc lập luận của Builder ngoài ghi chú bàn giao; chấm đẹp xấu | File gói việc, diff, ghi chú bàn giao, kết quả `verify`, vật liệu duyệt hình |
 
 Model: Orchestrator dùng Claude Opus 5.5 với effort medium; Builder và Reviewer dùng Claude Sonnet 5.5 với effort medium (quyết định của chủ dự án ngày 30/11/2026, bảng ở `CLAUDE.md`).
 
@@ -42,7 +42,7 @@ Reviewer duyệt gói hình bằng vật liệu do `verify` sinh ra: dải khung
 
 ## Gói việc
 
-Mỗi gói là một file YAML trong repo; Builder chỉ cần file này và các đường dẫn nó liệt kê để làm việc.
+Mỗi gói là một file YAML trong repo; Builder chỉ cần file này và các đường dẫn nó liệt kê để làm việc. Mẫu đầy đủ ở `build/packages/_template.yaml`, ý nghĩa từng khoá và vòng đời chi tiết ở `docs/agents.md`. Ví dụ rút gọn:
 
 ```yaml
 id: WP-K0-05
@@ -63,10 +63,10 @@ max_returns: 2
 Vòng đời một gói:
 
 1. Orchestrator giao gói khi mọi gói trong `depends` đã gộp.
-2. Builder làm trong worktree riêng, chạy `verify`, viết ghi chú bàn giao: đã làm gì, quyết định nào đã chọn, điều gì chưa chắc.
-3. Reviewer chạy lại `verify` từ đầu và trả một trong hai kết quả: đạt, hoặc trả lại kèm danh sách lỗi cụ thể.
+2. Builder làm trong worktree riêng, chạy `verify`, viết ghi chú bàn giao: đã làm gì, quyết định nào đã chọn, điều gì chưa chắc, số đo, cách kiểm lại.
+3. Reviewer chạy lại `verify` từ đầu, đọc CI trên cùng commit, và trả một trong hai kết quả: đạt (`pass`), hoặc trả lại (`returned`) kèm danh sách lỗi cụ thể.
 4. Bị trả lại quá `max_returns` thì Orchestrator chia lại gói hoặc mở điểm chờ người.
-5. Đạt và CI xanh thì Orchestrator gộp và cập nhật trạng thái.
+5. Đạt và CI xanh trên đúng head đang gộp thì Orchestrator gộp và cập nhật trạng thái. Nếu `main` đã đổi phần mã sau lần CI xanh, merge `main` vào nhánh và chờ CI chạy lại trước khi gộp.
 
 Điều kiện xong có hai lớp. Lớp máy (lệnh và mã thoát) quyết định việc gộp. Lớp người (xem, nghe, so cặp) chỉ quyết định việc qua mốc; không gói nào được viết điều kiện xong kiểu "điểm chấm không giảm".
 
@@ -74,16 +74,16 @@ File trạng thái trong repo, để đội chạy tiếp qua nhiều phiên:
 
 | File | Nội dung | Ai ghi |
 | --- | --- | --- |
-| `build/STATE.md` | Mốc hiện tại, gói đang chạy, gói đã gộp, việc kế tiếp | Chỉ Orchestrator |
+| `build/state.md` | Mốc hiện tại, gói đang chạy, gói đã gộp, việc kế tiếp | Chỉ Orchestrator |
 | `build/packages/*.yaml` | Định nghĩa gói việc | Chỉ Orchestrator |
 | `build/handoff/<id>.md` | Ghi chú bàn giao của Builder | Builder của gói |
 | `build/review/<id>.md` | Kết quả của Reviewer | Reviewer |
-| `build/HUMAN.md` | Điểm chờ người: vật phẩm đã chuẩn bị, câu hỏi đóng, gói bị chặn, gói vẫn chạy | Orchestrator; chủ dự án trả lời |
-| `build/log/` | Nhật ký, chỉ ghi thêm | Mọi vai |
-| `build/ledger.jsonl` | Token, thời gian, số vòng của từng gói | Mã |
+| `build/human.md` | Điểm chờ người: vật phẩm đã chuẩn bị, câu hỏi đóng, gói bị chặn, gói vẫn chạy | Orchestrator; chủ dự án trả lời |
+| `build/log/` | Nhật ký, chỉ ghi thêm | Chỉ Orchestrator |
+| `build/ledger.jsonl` | Chi phí, thời gian, số vòng của từng phiên | Chỉ Orchestrator, lúc lưu trữ phiên |
 | `docs/adr/` | Quyết định kiến trúc, mỗi quyết định một file | Builder, qua gói |
 
-Mỗi điểm chờ người trong `build/HUMAN.md` phải là một câu hỏi đóng kèm vật phẩm đã chuẩn bị sẵn (clip, file giọng, bảng so cặp), để chủ dự án trả lời trong một lần ngồi.
+Mỗi điểm chờ người trong `build/human.md` phải là một câu hỏi đóng kèm vật phẩm đã chuẩn bị sẵn (clip, file giọng, bảng so cặp), để chủ dự án trả lời trong một lần ngồi.
 
 ## Đầu vào của chủ dự án trước khi bắt đầu
 
@@ -203,7 +203,7 @@ Bốn mốc sau chỉ được chia tới tên gói; Orchestrator viết file g�
 
 Ba quy tắc cho Orchestrator khi mở một mốc:
 
-1. Đọc báo cáo mốc trước và sổ; ghi ước lượng của mốc mới vào `build/STATE.md` trước khi giao gói đầu tiên.
+1. Đọc báo cáo mốc trước và sổ; ghi ước lượng của mốc mới vào `build/state.md` trước khi giao gói đầu tiên.
 2. Mỗi gói của mốc mới phải có điều kiện xong máy kiểm được; gói nào không viết được như vậy thì tách thành một gói máy kiểm và một điểm chờ người.
 3. Nếu điều kiện thoát của một mốc không đạt sau khi đã dùng hết trần vòng, mốc sau không mở; Orchestrator viết báo cáo nêu tiền đề nào đã không đứng và chờ chủ dự án.
 
