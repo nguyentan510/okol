@@ -1,0 +1,48 @@
+id: WP-K0-N4
+goal: "CI chạy song song theo nhiều job, rút thời gian chạy từ khoảng 4–5,5 phút xuống khoảng 2 phút mà không bỏ lệnh kiểm nào; trên main mỗi commit đều có kết quả CI"
+milestone: K0
+lane: "sequential"
+depends: []
+owns: [".github/workflows/ci.yml", "packages/kit/scripts/spike.ts"]
+reads: [".github/workflows/ci.yml", "package.json", "packages/kit/scripts/", "packages/render/package.json", "packages/verify/package.json", "tools/check-owns/", "docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md"]
+out_of_scope: ["bỏ, hoãn hay lọc theo đường dẫn bất kỳ lệnh kiểm nào đang có trong CI (phương án B chưa được duyệt)", "bỏ lần dựng c1 thứ hai của spike hay đổi phép so", "sửa ca thử của render, verify, kit", "đổi package.json gốc", "chạy CI trong ảnh Docker", "cache apt bằng action bên thứ ba"]
+adr: "0012"               # ADR của gói đặt tại docs/adr/0012-<slug>.md
+context:
+  - path: ".github/workflows/ci.yml"
+    why: "một job duy nhất, mọi bước chạy nối nhau; đây là file cần chia"
+  - path: "docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md"
+    why: "lý do test:determinism và spike nằm trong CI; ADR mới phải giữ nguyên quyết định đó"
+  - path: "packages/kit/scripts/spike.ts"
+    why: "lặp qua hai cảnh spike-gsap, spike-motion-blur; cần một tham số chọn cảnh để chia matrix, mặc định chạy cả hai như cũ"
+  - path: "https://github.com/nguyentan510/okol/actions/runs/46388570739"
+    why: "lần chạy mẫu 5 phút 25 giây: Test 98 s (render 63 s, verify 28 s), Smoke 23 s, Determinism 23 s, Spike 145 s, apt 11 s"
+env:
+  - "runner GitHub ubuntu-24.04 của repo public: os.availableParallelism() ≥ 3 (determinism in 'Concurrency so sánh: 1 và 3'); repo public nên phút chạy song song không tính phí"
+  - "chưa có branch protection hay check bắt buộc trên main"
+  - "số đo thời gian lấy từ chính các lần chạy CI trên GitHub (gh api .../actions/runs/<id>/jobs), không đo trong container"
+ask_before:
+  - "bất kỳ thay đổi nào làm một lệnh kiểm đang có không còn chạy trên pull request hoặc trên main"
+  - "thêm action bên thứ ba mới (mọi action phải ghim theo SHA như hiện tại)"
+  - "thời gian chạy sau khi chia không giảm, hoặc tổng thời gian vượt timeout"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-N4 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/kit run spike
+  - "pnpm --filter @okol/kit run spike -- <tham số chọn spike-gsap>"
+done:
+  - "ci.yml có các job chạy song song, tối thiểu: tĩnh (check:owns khi là nhánh wp/, typecheck, test các package không dựng qua Chrome), test của @okol/render, test của @okol/verify, smoke render cùng test:determinism, spike chia matrix theo hai cảnh"
+  - "mọi lệnh có trong ci.yml trước gói vẫn chạy trên cả pull_request và push lên main; mỗi package có script test được chạy đúng một lần"
+  - "chỉ job dựng qua Chrome mới cài thư viện hệ thống bằng apt; mỗi job có timeout-minutes"
+  - "concurrency: cancel-in-progress chỉ đúng với pull_request; push lên main không huỷ lần chạy trước"
+  - "spike.ts nhận tham số chọn một cảnh; không truyền thì chạy cả hai cảnh và in đúng định dạng cũ; cảnh không tồn tại thì thoát khác 0 có mã lỗi"
+  - "CI xanh trên pull request; thời gian từ lúc bắt đầu tới lúc xong của lần chạy đó (run_started_at tới updated_at) dưới 3 phút, đọc từ GitHub"
+  - "ADR 0012 ghi bảng thời gian trước (ít nhất 3 lần chạy main hoặc PR trước gói) và sau (ít nhất 2 lần chạy trên PR của gói), thời gian từng job, và tổng phút chạy"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned
