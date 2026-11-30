@@ -2,10 +2,10 @@
 
 Chỉ Orchestrator ghi file này.
 
-- **Mốc hiện tại:** K0 đã qua (HG-K0-2, 30/11/2026) và các gói sửa sau K0 đã gộp. K1 chưa mở. `concurrency` dựng khung mặc định: 4.
-- **Gói đang chạy:** không có.
+- **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
+- **Gói đang chạy:** đợt 1 K1: `WP-K1-N1` (tuần tự, hợp đồng v1.1 và fixtures, ADR 0013), `WP-K1-N3` (tuần tự kit, siết lint), `WP-K1-N4` (làn B, thử giọng thật, ADR 0014).
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** mở K1: lập ước lượng K1 từ `build/ledger.jsonl`, chi tiết hoá gói K1, mở đầu bằng gói tuần tự đưa `sceneFrames` vào `segment.spec` và mã cảnh vào `fixtures/demo`. Chạy `hashes` và `kit-hashes` trên máy local trước video phát hành đầu tiên. Gói tích hợp K1 đo lại `concurrency` với hai cảnh vàng.
+- **Việc kế tiếp:** sau `WP-K1-N1` gộp: giao song song `WP-K1-N2`, `WP-K1-01`, `WP-K1-02`. Chạy `hashes` và `kit-hashes` trên máy local trước video phát hành đầu tiên.
 
 ## Quyền và cách thực thi
 
@@ -15,6 +15,17 @@ Chỉ Orchestrator ghi file này.
 - **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; phiên con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`). Các phiên con tạo trước quyết định này chạy Opus 5.5 và được để chạy tới hết gói.
 - **Vòng đời phiên con:** tối đa 3 phiên Builder và 1 phiên Reviewer mỗi gói chạy cùng lúc. Lưu trữ (archive) phiên Reviewer ngay khi gói gộp; phiên Builder khi gói gộp và làn của nó không còn gói kế tiếp ngay. Chi phí của mỗi phiên ghi vào `build/ledger.jsonl` lúc lưu trữ. (Chủ dự án đồng ý 30/11/2026.)
 - **Máy mục tiêu:** container cloud (4 lõi, 15 GB RAM, không GPU, Docker có nhưng phải tự chạy `dockerd`), theo chọn của chủ dự án; máy local của chủ dự án (4 lõi, 16 GB) là dự phòng. Mỗi lần đo ghi `lscpu` và `free`; hai lần đo lệch đáng kể thì chuyển sang máy local.
+
+## K1: thứ tự giao
+
+1. Đợt 1, song song: `WP-K1-N1` (hợp đồng `board.segment`, `sceneFrames`, fixtures), `WP-K1-N3` (lint kit), `WP-K1-N4` (thử VieNeu-TTS và Whisper).
+2. Sau N1: `WP-K1-N2` (nối `sceneFrames` vào vân tay và bộ dựng, làn A), `WP-K1-01` (bảng chấm và số đo, làn A), `WP-K1-02` (lời và bảng phác, làn B).
+3. HG-K1-1 duyệt lời và bảng phác; trong lúc chờ: `WP-K1-06` (hai cảnh vàng, sau 01 và N3).
+4. Sau HG-K1-1 và N4 (cùng xác nhận giấy phép giọng): `WP-K1-03` (giọng), `WP-K1-04` (minh hoạ).
+5. HG-K1-2 nghe giọng; trong lúc chờ: 04.
+6. `WP-K1-05` (đoạn chuẩn bằng mã, sau 01, 03, 04, N2, N3, HG-K1-2), kèm đo lại `concurrency` với hai cảnh vàng nếu gói không quá lớn.
+7. `WP-K1-07` (bộ lỗi phát triển), `WP-K1-08` (bộ lỗi giữ kín, trong repo private riêng chỉ Reviewer được thêm).
+8. HG-K1-3 so cặp đoạn chuẩn, tối đa 3 vòng.
 
 ## K0: thứ tự giao
 
@@ -50,4 +61,8 @@ Chỉ Orchestrator ghi file này.
 
 ## Ước lượng
 
-Chưa có. Thời gian thực của từng gói K0 được ghi vào `build/ledger.jsonl`; Orchestrator lập ước lượng cho K1 trở đi sau khi K0 xong.
+K1 (lập 30/11/2026, từ `build/ledger.jsonl` và thời gian gộp K0; mọi số là ước lượng):
+
+- Cơ sở K0: 13 gói gộp trong khoảng 06:00–09:50 UTC, tối đa 3 làn song song; Builder cộng Reviewer 0,3–5 USD mỗi gói, trung bình khoảng 2,3 USD; từ giao tới gộp 15–40 phút (đo ở `WP-K0-09`, `WP-K0-N3`, `WP-K0-N4`).
+- K1: 12 gói, thời gian máy 5–7 giờ, 30–45 USD cho Builder và Reviewer, chưa tính Orchestrator và vòng sửa sau HG-K1-3. Gói lớn nhất: `WP-K1-05`, 90–180 phút, 5–10 USD.
+- Đường găng: N1 → 02 → HG-K1-1 → 03 → HG-K1-2 → 05 → 07 → HG-K1-3. Thời gian thực phụ thuộc chủ yếu vào ba điểm chờ người (cam kết 48 giờ mỗi điểm).

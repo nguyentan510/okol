@@ -1,0 +1,39 @@
+id: WP-K1-N3
+goal: "Lint của kit bắt được các cách lách đồng hồ, ngẫu nhiên và mạng đã biết, và spike thoát khác 0 khi kết quả lệch"
+milestone: K1
+lane: "sequential"
+depends: []
+owns: ["packages/kit/src/lint/", "packages/kit/scripts/"]
+reads: ["packages/kit/", "build/review/WP-K0-03.md", "build/review/WP-K0-N2.md", "docs/adr/0005-kit-san-khau-va-spike-api.md", "docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md", "docs/adr/0012-ci-chay-song-song.md"]
+out_of_scope: ["đổi API của kit cho cảnh (Stage, Caption, useCue, hằng số)", "sửa .github/workflows/ci.yml", "viết cảnh thật"]
+adr: null
+context:
+  - path: "build/state.md"
+    why: "mục 'Việc hoãn từ review': lint chưa bắt Math[\"random\"](), globalThis.fetch(...), const f = fetch, const g = globalThis; g.fetch(); spike thoát 0 cả khi lệch"
+  - path: "packages/kit/src/lint/"
+    why: "lint hiện dựa trên mẫu chữ và lexer"
+  - path: "packages/kit/scripts/spike.ts"
+    why: "mã thoát của spike; CI chạy spike theo matrix --scene (ADR 0012)"
+env:
+  - "CI 6 job song song; job spike chạy theo từng cảnh"
+ask_before:
+  - "cần thêm phụ thuộc mới (ví dụ bộ phân tích cú pháp TypeScript) vào packages/kit/package.json"
+  - "một ca lách không bắt được nếu không đổi cách lint làm việc (từ mẫu chữ sang cây cú pháp)"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N3 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/kit test
+  - pnpm --filter @okol/kit run spike
+done:
+  - "lint báo lỗi cho Math[\"random\"](), globalThis.fetch(...), const f = fetch; f(...), const g = globalThis; g.fetch(...) và Date.now qua bí danh; mỗi cách một ca hỏng"
+  - "không báo sai trên mã cảnh hợp lệ hiện có (fixtures, harness, spike)"
+  - "spike thoát khác 0 khi hai lần dựng lệch; có ca thử cho đường lệch"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned

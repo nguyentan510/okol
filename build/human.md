@@ -49,6 +49,22 @@ Vật phẩm: `docs/k0-report.md` (số đo đầy đủ), `docs/adr/0009-hash-k
 - [x] **Đo lại với cảnh vàng.** Đo lại `concurrency` với hai cảnh vàng K1 trước khi chốt chính thức? Đề xuất: có, làm trong gói tích hợp K1: có.
 - [x] **Xem video lát cắt.** Cần xem trước khi duyệt không? Cảnh không có thẩm mỹ cần chấm: không cần xem.
 
+## Mở K1: quyết định của chủ dự án (30/11/2026)
+
+Chủ dự án duyệt danh sách gói K1 và ước lượng trong `build/state.md`, và đồng ý bốn đề xuất:
+
+- [x] **Đề tài video một:** giữ "Hành trình của một con chip AI: từ hạt cát tới trung tâm dữ liệu".
+- [x] **Provider giọng:** thử VieNeu-TTS trước (`WP-K1-N4`). Dùng thật ở `WP-K1-03` chỉ sau khi chủ dự án xác nhận giấy phép (mục HG-K1-0 dưới đây).
+- [x] **Clip neo:** repo chỉ lưu link, mốc thời gian và hash; clip nằm ngoài repo (`.cache/` hoặc máy chủ dự án).
+- [x] **Bộ lỗi giữ kín:** để trong một repo private riêng chỉ Reviewer được thêm vào.
+
+## HG-K1-0: giấy phép và nghe thử giọng VieNeu-TTS
+
+Mở khi `WP-K1-N4` gộp. Chặn `WP-K1-03`. Vật phẩm: ADR 0014 (giấy phép, số đo) và 10 take thử.
+
+- [ ] Giấy phép VieNeu-TTS cho phép dùng cho video của chủ dự án:
+- [ ] Giọng 10 take thử dùng được làm giọng nháp cho đoạn chuẩn:
+
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 
 | Điểm | Mốc | Chủ dự án nhận | Câu hỏi |
