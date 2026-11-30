@@ -119,6 +119,7 @@ Thêm một giá trị vào tập đóng là thay đổi hợp đồng: chỉ qu
 | `projects/<id>/sources/<src>.json` | Bản chụp nội dung nguồn và hash |
 | `projects/<id>/bible.json` | Bible |
 | `projects/<id>/board/<phân đoạn>.json` | Bảng phác |
+| `projects/<id>/segments/<phân đoạn>.json` | Đặc tả phân đoạn (`segment.spec`) |
 | `projects/<id>/audio/<take>.wav` | Take giọng |
 | `projects/<id>/timeline.json` | Mốc lời theo khung |
 | `projects/<id>/art/<slug>.svg` | Minh hoạ |
