@@ -10,7 +10,8 @@ export type VoiceErrorCode =
   | "VOICE_CUE_AMBIGUOUS"
   | "VOICE_CUE_OUT_OF_RANGE"
   | "VOICE_ALIGNER_FAILED"
-  | "VOICE_CACHE_CORRUPT";
+  | "VOICE_CACHE_CORRUPT"
+  | "VOICE_PROVIDER_FAILED";
 
 export class VoiceError extends Error {
   readonly code: VoiceErrorCode;

@@ -3,7 +3,7 @@ goal: "Dọn đường cho đoạn chuẩn: hợp đồng ngưỡng có khoá ch
 milestone: K1
 lane: "sequential"
 depends: ["WP-K1-01"]
-owns: ["packages/contracts/", "fixtures/demo/", "packages/verify/metrics/", "package.json", "okol.thresholds.json"]
+owns: ["packages/contracts/", "fixtures/demo/", "packages/verify/metrics/", "package.json", "okol.thresholds.json", "docs/rubric.md"]  # mở rộng 30/11/2026: rubric.md còn nói anchors --strict đòi hash, trái quyết định HG-K1-4
 reads: ["docs/adr/0013-board-segment-so-khung-canh-va-export-scene.md", "docs/adr/0016-*", "docs/rubric.md", "build/human.md", "build/handoff/WP-K1-02.md", "build/review/WP-K1-01.md", "projects/v1/"]
 out_of_scope: ["đổi giá trị ngưỡng đã chốt (motion.*, determinism.*, cue.*, audio.*)", "sửa projects/v1", "sửa packages/kit, packages/render, packages/store"]
 adr: "0017"               # ADR của gói đặt tại docs/adr/0017-<slug>.md
@@ -35,10 +35,10 @@ done:
   - "bảng phác fixtures/demo c1.s01 khớp mã cảnh; dòng Khớp lời thoát 0 trên c1.s01"
   - "pairs.json: năm neo có startFrame 900, endFrame 2100; anchors --strict thoát 0 mà không đòi contentHash"
   - "cli.test.ts có ca hỏng mức lệnh cho curve và focus"
-  - "ADR 0017 ghi khoá mới và quyết định HG-K1-4"
+  - "ADR 0017 ghi khoá mới và quyết định HG-K1-4; docs/rubric.md khớp: anchors --strict không đòi contentHash"
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
-round: 1
-prior_review: null
-status: pending
+round: 2
+prior_review: "build/review/WP-K1-N5.md"
+status: returned

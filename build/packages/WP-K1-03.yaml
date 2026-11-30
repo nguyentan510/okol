@@ -38,4 +38,4 @@ human_gate: "HG-K1-2: chủ dự án nghe giọng đoạn chuẩn"
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged

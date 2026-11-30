@@ -1,0 +1,52 @@
+id: WP-K1-05
+goal: "Có đoạn chuẩn 40 giây của video một viết bằng mã trên kit theo bảng phác đã duyệt, dựng được và qua mọi dòng máy của bảng chấm"
+milestone: K1
+lane: "A"
+depends: ["WP-K1-01", "WP-K1-03", "WP-K1-04", "WP-K1-N2", "WP-K1-N3", "WP-K1-N5"]
+owns: ["projects/v1/scenes/", "projects/v1/segments/", "projects/v1/project.lock.json", "projects/v1/review/k1-05.md"]
+reads: ["projects/v1/script.json", "projects/v1/board/", "projects/v1/timeline.json", "projects/v1/audio/", "projects/v1/art/", "packages/kit/", "packages/render/", "packages/verify/", "packages/contracts/", "docs/design.md", "docs/rubric.md", "docs/conventions.md", "build/human.md", "goldens/"]
+out_of_scope: ["sửa lời, bảng phác, giọng hay minh hoạ (đã duyệt hoặc đã gộp)", "sửa packages/kit, packages/render, packages/verify", "đổi ngưỡng", "chấm đẹp xấu (HG-K1-3)"]
+adr: null
+context:
+  - path: "projects/v1/board/"
+    why: "bảng phác đã duyệt ở HG-K1-1: tableau, stages, focus, handoff, chữ thiết kế, nền sống ở mọi beat"
+  - path: "projects/v1/timeline.json"
+    why: "mốc lời theo khung từ giọng đã duyệt ở HG-K1-2 (1.132 khung)"
+  - path: "projects/v1/art/"
+    why: "13 SVG có bộ phận đặt tên để chuyển động"
+  - path: "docs/design.md"
+    why: "mục 'Cảnh bằng mã (K1–K2)': năm ràng buộc máy kiểm"
+  - path: "docs/rubric.md"
+    why: "mọi dòng máy và lệnh; ngưỡng trong okol.thresholds.json"
+  - path: "build/human.md"
+    why: "điều chủ dự án thích ở bảng tham chiếu: chuyển cảnh hành trình bằng thu phóng, keyframe và đường cong, nền sống, highlight"
+env:
+  - "dựng chức năng trong container của Builder; concurrency dựng khung mặc định 4"
+  - "không đo hiệu năng trong gói này"
+ask_before:
+  - "một beat của bảng phác không viết được bằng API hiện có của kit"
+  - "một mốc lời không thể tới đúng hạn mà không đổi bảng phác"
+  - "một dòng máy không thể sạch nếu không đổi ngưỡng"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-05 --base origin/main
+extra_checks:
+  - "pnpm okol:project-check -- --project projects/v1"
+  - "lệnh dựng ba phân đoạn của projects/v1 và chạy mọi dòng máy của docs/rubric.md trên boxes.jsonl (ghi đúng lệnh trong handoff)"
+  - "lint cảnh của kit trên projects/v1/scenes/"
+done:
+  - "mỗi phân đoạn của projects/v1 có đặc tả segment.spec 2.0 và mã cảnh export const Scene theo bảng phác; chỉ import từ kit, react, remotion"
+  - "project-check thoát 0 trên projects/v1, không còn mục chưa có"
+  - "mọi dòng máy của docs/rubric.md thoát 0 trên cả ba phân đoạn"
+  - "không mốc nào muộn: mọi chuyển động gắn mốc lời tới sớm hoặc đúng khung theo cue.maxFramesFromCue"
+  - "khung đầu và khung cuối mỗi ranh giới khớp handoff khai trong bảng phác"
+  - "hai lần dựng trùng hash khung; dựng lần hai trúng đệm"
+  - "projects/v1/review/k1-05.md liệt kê lệnh để tái tạo bản dựng 40 giây cho HG-K1-3"
+  - "không file nào ngoài owns bị đổi"
+human_gate: "HG-K1-3: so cặp đoạn chuẩn (sau WP-K1-07)"
+max_returns: 2
+round: 1
+prior_review: null
+status: pending
