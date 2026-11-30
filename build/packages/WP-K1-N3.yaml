@@ -36,4 +36,4 @@ human_gate: null
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged

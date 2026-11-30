@@ -1,0 +1,42 @@
+id: WP-K1-01
+goal: "Mỗi dòng máy của bảng chấm thành một lệnh có mã thoát, và mỗi dòng người có khuôn so cặp kèm clip neo tham chiếu"
+milestone: K1
+lane: "A"
+depends: ["WP-K1-N1"]
+owns: ["packages/verify/metrics/", "docs/rubric.md"]
+reads: ["docs/design.md", "packages/verify/", "packages/contracts/", "fixtures/demo/", "okol.thresholds.json", "build/human.md"]
+out_of_scope: ["sửa okol.thresholds.json (chỉ chủ dự án)", "sửa packages/verify/src ngoài metrics", "tải hay commit clip video có bản quyền", "chấm đẹp xấu"]
+adr: "0016"               # ADR của gói đặt tại docs/adr/0016-<slug>.md
+context:
+  - path: "docs/design.md"
+    why: "mục 'Chấm chất lượng': các dòng máy và dòng người của bảng chấm"
+  - path: "okol.thresholds.json"
+    why: "motion.* và determinism.* đang null; gói đề xuất giá trị kèm số đo, chủ dự án quyết"
+  - path: "build/human.md"
+    why: "bảng tham chiếu 5 video; quyết định 30/11/2026: repo chỉ lưu link, mốc thời gian và hash, clip nằm ngoài repo"
+  - path: "board.segment (packages/contracts)"
+    why: "focus, dim, vùng theo beat: số đo bố cục đối chiếu với bảng phác"
+env:
+  - "CI 6 job song song; số đo chạy trên boxes.jsonl, không cần máy mục tiêu"
+ask_before:
+  - "một dòng máy không viết được thành lệnh có mã thoát"
+  - "cần tải video tham chiếu về máy để đo"
+  - "số đo cần ngưỡng mà okol.thresholds.json chưa có khoá"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-01 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/verify test
+done:
+  - "docs/rubric.md liệt kê mọi dòng bảng chấm, mỗi dòng ghi máy hay người và lệnh tương ứng"
+  - "mỗi dòng máy có một lệnh thoát 0 khi đạt, khác 0 khi hỏng; có ca đạt và ca hỏng trên fixtures"
+  - "mỗi dòng người có khuôn so cặp và ít nhất một clip neo: link, mốc bắt đầu và kết thúc, hash nội dung khi tải; không file video nào trong repo"
+  - "ADR 0016 đề xuất giá trị cho motion.* và determinism.* kèm số đo trên fixtures; okol.thresholds.json không bị sửa"
+  - "không file nào ngoài owns bị đổi"
+human_gate: "chủ dự án chọn giá trị ngưỡng motion.* và determinism.* từ đề xuất trong ADR 0016"
+max_returns: 2
+round: 1
+prior_review: null
+status: pending
