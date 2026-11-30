@@ -29,6 +29,31 @@ const PLANTED: readonly (readonly [string, string, LintCode])[] = [
   ['globalThis["fetch"]', 'const r = await globalThis["fetch"]("/x");', "LINT_NETWORK"],
   ["const f = fetch", "const f = fetch;", "LINT_NETWORK"],
   ["const { fetch } = globalThis", "const { fetch: f } = globalThis; const { fetch } = globalThis;", "LINT_NETWORK"],
+  ["Math?.random", "const r = Math?.random();", "LINT_RANDOM"],
+  ['Math?.["random"]', 'const r = Math?.["random"]();', "LINT_RANDOM"],
+  ["globalThis?.fetch", 'const r = await globalThis?.fetch("/x");', "LINT_NETWORK"],
+  ["const f = fetch; f(...)", 'const f = fetch;\nconst r = await f("/x");', "LINT_NETWORK"],
+  ["const g = globalThis; g.fetch", 'const g = globalThis;\nconst r = await g.fetch("/x");', "LINT_NETWORK"],
+  ['const g = globalThis; g["fetch"]', 'const g = globalThis;\nconst r = await g["fetch"]("/x");', "LINT_NETWORK"],
+  ["const w = window as any; w.fetch", "const w = window as any;\nconst r = await w.fetch('/x');", "LINT_NETWORK"],
+  ["bí danh chuỗi g2 = g", "const g = globalThis;\nconst g2 = g;\nconst r = await g2.fetch('/x');", "LINT_NETWORK"],
+  ["const D = Date; D.now()", "const D = Date;\nconst t = D.now();", "LINT_CLOCK"],
+  ['const D = Date; D["now"]()', 'const D = Date;\nconst t = D["now"]();', "LINT_CLOCK"],
+  ["const D = Date; new D()", "const D = Date;\nconst d = new D();", "LINT_CLOCK"],
+  ["const { now } = Date", "const { now } = Date;\nconst t = now();", "LINT_CLOCK"],
+  ["const { now: n } = performance", "const { now: n } = performance;", "LINT_CLOCK"],
+  ["const M = Math; M.random()", "const M = Math;\nconst r = M.random();", "LINT_RANDOM"],
+  ["const { random } = Math", "const { random } = Math;\nconst r = random();", "LINT_RANDOM"],
+  ["const { random: r } = Math", "const { random: r } = Math;", "LINT_RANDOM"],
+  ["const g = globalThis; g.Date.now()", "const g = globalThis;\nconst t = g.Date.now();", "LINT_CLOCK"],
+  ['globalThis["Date"].now()', 'const t = globalThis["Date"].now();', "LINT_CLOCK"],
+  ['globalThis["Math"]["random"]()', 'const r = globalThis["Math"]["random"]();', "LINT_RANDOM"],
+  ['const D = globalThis["Date"]; D.now()', 'const D = globalThis["Date"];\nconst t = D.now();', "LINT_CLOCK"],
+  ["const { Date: D } = globalThis; D.now()", "const { Date: D } = globalThis;\nconst t = D.now();", "LINT_CLOCK"],
+  ["const { fetch: f } = globalThis", "const { fetch: f } = globalThis;\nawait f('/x');", "LINT_NETWORK"],
+  ["const { fetch: f } = g (g = globalThis)", "const g = globalThis;\nconst { fetch: f } = g;", "LINT_NETWORK"],
+  ["const P = performance; P.now()", "const P = performance;\nconst t = P.now();", "LINT_CLOCK"],
+  ["const c = crypto; c.randomUUID()", "const c = crypto;\nconst id = c.randomUUID();", "LINT_RANDOM"],
   ["XMLHttpRequest", "const x = new XMLHttpRequest();", "LINT_NETWORK"],
   ["WebSocket", 'const s = new WebSocket("ws://x");', "LINT_NETWORK"],
   ["import URL", 'import x from "https://cdn.example.com/x.js";', "LINT_NETWORK"],
@@ -48,6 +73,29 @@ for (const [name, source, expected] of PLANTED) {
 test("khoá đối tượng tên fetch hoặc khoá chuỗi vô hại không bị bắt", () => {
   assert.deepEqual(codes("const o = { fetch: 1 };"), []);
   assert.deepEqual(codes('const a = Math["floor"](1.5); const b = obj["fetch"];'), []);
+});
+
+test("bí danh vô hại và khoá khác không bị bắt", () => {
+  const source = [
+    "const M = Math;",
+    "const a = M.floor(1.5) + M.max(1, 2);",
+    "const g = globalThis;",
+    "const h = g.innerWidth;",
+    'const i = g["devicePixelRatio"];',
+    "const { floor, max } = Math;",
+    "const { PI: pi } = Math;",
+    "const D = Date;",
+    "const e = new D(1700000000000);",
+    "const o = { fetch: 1, now: 2, random: 3 };",
+    "const { now, random } = o;",
+    "const p = o.now + o.random;",
+  ].join("\n");
+  assert.deepEqual(codes(source), []);
+});
+
+test("số dòng của vi phạm qua bí danh đúng", () => {
+  const found = lintSource("const g = globalThis;\n\nconst r = g.fetch('/x');\n", "kit");
+  assert.deepEqual(found.map((v) => [v.code, v.line]), [["LINT_NETWORK", 3]]);
 });
 
 test("new Date có tham số không bị bắt", () => {
