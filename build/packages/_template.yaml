@@ -1,0 +1,32 @@
+# Mẫu file gói việc. Ý nghĩa từng khoá: docs/agents.md, mục 4.
+# Chép thành build/packages/<id>.yaml, điền đủ rồi commit lên main trước khi giao.
+id: WP-K<milestone>-<nn>
+goal: "<một câu: gói xong thì hệ có thêm gì>"
+milestone: K<n>
+lane: "<A|B|C|sequential|integration>"
+depends: []
+owns: []
+reads: []
+out_of_scope: []
+adr: null                 # số ADR Orchestrator cấp, ví dụ "0011"
+context:
+  - path: "<đường dẫn | link pull request>"
+    why: "<một dòng: vì sao cần đọc>"
+env:
+  - "<điều kiện môi trường: số lõi CI, máy mục tiêu, khoá máy>"
+ask_before:
+  - "<việc phải hỏi Orchestrator trước khi làm>"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package <id> --base origin/main
+extra_checks: []
+done:
+  - "<điều kiện đo được bằng lệnh và mã thoát>"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: pending           # pending|assigned|submitted|in-review|returned|passed|merged|blocked|needs-decision
