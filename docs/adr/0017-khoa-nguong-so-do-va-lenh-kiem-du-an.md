@@ -36,7 +36,7 @@ Sửa bảng phác, không sửa cảnh: `ly-ca-phe` gắn mốc đầu beat `c1
 
 ## Hệ quả
 
-- `docs/rubric.md` (ngoài `owns` của gói) còn câu cũ về hash ở dòng `anchors` và bảng trường `contentHash`; Orchestrator cần sửa ở gói có quyền ghi.
+- `docs/rubric.md` đã sửa cùng gói (owns mở rộng): bỏ hash ở dòng `anchors` và bảng trường neo.
 - `ProjectArtifacts` giữ nguyên; thêm `PartialProjectArtifacts`. Mọi nơi gọi `checkProject` với dữ liệu đủ vẫn chạy.
 
 ## Đường lùi

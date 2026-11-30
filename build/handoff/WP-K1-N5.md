@@ -20,7 +20,7 @@
 
 ## 3. Chưa chắc
 
-- `docs/rubric.md` (ngoài `owns`) còn nói `--strict` đòi hash và bảng trường `contentHash` (dòng 43, 71–77). Cần Orchestrator sửa ở gói có quyền.
+- `docs/rubric.md` đã sửa ở lượt này (Orchestrator mở rộng `owns`): bỏ hash ở dòng `anchors` và bảng trường neo, ghi mốc 900–2100 theo HG-K1-4.
 - `docs/adr/0016-*` còn nói bảng phác `c1.s01` lệch; ADR 0017 ghi đã khớp (0016 là lịch sử, không sửa).
 - Dòng Liên tục trên `c1.s01` vẫn 0 / 1 (không vật mang sang qua ranh cảnh); gói không xử lý, vẫn là phát hiện mở của ADR 0016.
 - Khoá mới vẫn là ước lượng, chưa đo trên đoạn chuẩn; hiệu chỉnh lại khi `WP-K1-05` xong.
