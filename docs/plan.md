@@ -26,6 +26,8 @@ Ba vai có quyền tách bạch: Orchestrator chia và gộp nhưng không viế
 | Builder (2–3) | Một gói mỗi lúc, trong một worktree, nhánh `wp/<id>`; tự chạy `verify`; viết ghi chú bàn giao | Ghi ngoài `owns`; sửa hợp đồng, `package.json`, Dockerfile, lõi kit ngoài gói tuần tự; nới ca thử hoặc ngưỡng | File gói việc, các đường dẫn trong `reads`, phần thiết kế liên quan |
 | Reviewer | Đọc gói và diff bằng ngữ cảnh mới; tự chạy lại `verify`; kiểm điều kiện xong, phạm vi, và việc ca thử hay ngưỡng có bị nới | Sửa mã; gộp; đọc lập luận của Builder; chấm đẹp xấu | File gói việc, diff, kết quả `verify`, vật liệu duyệt hình |
 
+Model: Orchestrator dùng Claude Opus 5.5 với effort medium; Builder và Reviewer dùng Claude Sonnet 5.5 với effort medium (quyết định của chủ dự án ngày 30/11/2026, bảng ở `CLAUDE.md`).
+
 Quy tắc song song:
 
 - Mỗi mốc mở bằng các gói tuần tự (hợp đồng, khung chung) và đóng bằng một gói tích hợp làm ra sản phẩm thật. Ở giữa, các làn A, B, C chạy song song trên fixtures.

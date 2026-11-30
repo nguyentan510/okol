@@ -8,6 +8,16 @@
 - **Builder**: làm một gói mỗi lúc, trong một worktree, trên nhánh `wp/k<mốc>-<nn>` (ví dụ `wp/k0-05`). Chỉ ghi trong các đường dẫn `owns` của gói. Tự chạy mọi lệnh trong `verify`, rồi viết `build/handoff/<id>.md`.
 - **Reviewer**: đọc file gói và diff bằng ngữ cảnh mới, tự chạy lại `verify`, ghi `build/review/<id>.md`. Không sửa mã, không gộp, không đọc lập luận của Builder.
 
+## Model cho từng vai
+
+| Vai | Model | Mức effort |
+| --- | --- | --- |
+| Orchestrator | Claude Opus 5.5 (`claude-opus-5-5`) | medium |
+| Builder | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | medium |
+| Reviewer | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | medium |
+
+Orchestrator truyền đúng model và effort khi tạo phiên con Builder hoặc Reviewer. Đổi bảng này là quyết định của chủ dự án.
+
 ## Quy tắc cứng
 
 1. Không ghi ngoài `owns`. `packages/contracts`, `fixtures/`, lõi `packages/kit`, Dockerfile và `EncodeProfile` chỉ đổi qua gói tuần tự.
