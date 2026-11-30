@@ -1,0 +1,88 @@
+{
+  "project": "v0",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Hạt",
+      "beats": [
+        {
+          "id": "c1.b01",
+          "text": "Mỗi sáng, một ly cà phê bắt đầu từ một hạt.",
+          "say": null,
+          "tokens": [],
+          "intent": "intro",
+          "energy": 2,
+          "visual": { "idea": "Một hạt cà phê rơi vào giữa khung rồi nở thành ly", "motif": "ly-ca-phe", "onScreenText": [] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b02",
+          "text": "Hạt được rang ở khoảng 200 độ.",
+          "say": "Hạt được rang ở khoảng hai trăm độ.",
+          "tokens": [{ "text": "200", "say": ["hai", "trăm"] }],
+          "intent": "process",
+          "energy": 3,
+          "visual": { "idea": "Nhiệt kế dâng lên cạnh hạt đổi màu", "motif": "ly-ca-phe", "onScreenText": ["200°C"] },
+          "claimIds": ["f001"],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b03",
+          "text": "Rang càng lâu, hạt càng sẫm và càng đắng.",
+          "say": null,
+          "tokens": [],
+          "intent": "compare",
+          "energy": 3,
+          "visual": { "idea": "Ba hạt xếp hàng từ nhạt tới sẫm", "motif": null, "onScreenText": [] },
+          "claimIds": ["f002"],
+          "voiceGroup": "c1.g02"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ly",
+      "beats": [
+        {
+          "id": "c2.b01",
+          "text": "Rồi hạt được xay và pha.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 2,
+          "visual": { "idea": "Hạt vỡ thành bột chảy vào ly", "motif": "ly-ca-phe", "onScreenText": [] },
+          "claimIds": [],
+          "voiceGroup": "c2.g01"
+        },
+        {
+          "id": "c2.b02",
+          "text": "Một ly espresso chỉ cần khoảng 7 gam bột.",
+          "say": "Một ly espresso chỉ cần khoảng bảy gam bột.",
+          "tokens": [{ "text": "7", "say": ["bảy"] }],
+          "intent": "data",
+          "energy": 4,
+          "visual": { "idea": "Cân điện tử hiện số 7", "motif": null, "onScreenText": ["7 g"] },
+          "claimIds": ["f003"],
+          "voiceGroup": "c2.g02"
+        },
+        {
+          "id": "c2.b03",
+          "text": "Và thế là bạn có ly cà phê của mình.",
+          "say": null,
+          "tokens": [],
+          "intent": "emphasis",
+          "energy": 5,
+          "visual": { "idea": "Ly cà phê phóng to chiếm trọn khung", "motif": "ly-ca-phe", "onScreenText": [] },
+          "claimIds": [],
+          "voiceGroup": "c2.g02"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    { "id": "f001", "text": "Cà phê thường được rang ở khoảng 200 độ C.", "sourceIds": ["src01"], "verdict": "partly" },
+    { "id": "f002", "text": "Rang lâu hơn cho hạt sẫm màu và vị đắng hơn.", "sourceIds": ["src01"], "verdict": "unverified" },
+    { "id": "f003", "text": "Một shot espresso dùng khoảng 7 gam cà phê bột.", "sourceIds": [], "verdict": "unverified" }
+  ]
+}
