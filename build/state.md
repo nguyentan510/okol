@@ -3,13 +3,13 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/human.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
-- **Gói đang chạy:** `WP-K0-09` (tích hợp, nhánh `wp/k0-09`, một phiên con Builder mới; giữ khoá máy: không phiên con nào khác chạy trong lúc đo). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
-- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** duyệt và gộp `WP-K0-09`; sau đó điểm chờ người: chủ dự án duyệt `docs/k0-report.md`.
+- **Gói đang chạy:** không có. K0 chờ điểm chờ người HG-K0-2.
+- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên); đều Reviewer đạt, CI xanh, 30/11/2026.
+- **Việc kế tiếp:** chủ dự án trả lời HG-K0-2 trong `build/human.md` (duyệt `docs/k0-report.md`). Sau đó: gói sửa bundle dùng chung nếu được duyệt, rồi mở K1 và lập ước lượng K1 từ `build/ledger.jsonl`.
 
 ## Quyền và cách thực thi
 
-- **Giao thức tác nhân:** `docs/agents.md` (chủ dự án duyệt 30/11/2026). Áp dụng từ gói đầu tiên giao sau `WP-K0-09`; `WP-K0-09` chạy tiếp theo cách cũ.
+- **Giao thức tác nhân:** `docs/agents.md` (chủ dự án duyệt 30/11/2026). Áp dụng từ gói đầu tiên giao sau `WP-K0-09`. Từ 30/11/2026, phiên Orchestrator chính là phiên "Agent protocol analysis"; phiên Orchestrator cũ đã lưu trữ.
 - **Gộp:** chủ dự án cho phép Orchestrator tự gộp pull request của gói việc vào `main` khi Reviewer cho đạt và CI xanh (30/11/2026). Thiếu một trong hai điều kiện thì không gộp.
 - **Thực thi song song:** phiên chính là Orchestrator. Builder và Reviewer chạy trong phiên con riêng trên môi trường "okol", mỗi gói một nhánh `wp/k<mốc>-<nn>` và một pull request; Reviewer là phiên con mới cho mỗi pull request. Gói tuần tự có thể chạy trong phiên chính.
 - **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; phiên con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`). Các phiên con tạo trước quyết định này chạy Opus 5.5 và được để chạy tới hết gói.
@@ -26,6 +26,8 @@ Chỉ Orchestrator ghi file này.
 
 ## Quy tắc Orchestrator rút ra
 
+- Mỗi gói đúng một phiên Reviewer mỗi lượt. Trước khi tạo Reviewer, liệt kê phiên có tag của gói để tránh trùng.
+- File thêm vào nhánh gói phải đúng mẫu tên (`build/review/<id>[.r<n>].md`); chạy `check:owns` trước khi quyết giữ file lạ.
 - Không thu hẹp `owns` của một gói khi nhánh của nó đang mở: `check:owns` đọc `owns` từ `main`, nên nhánh đó sẽ bị báo vi phạm. Chỉ sửa file gói khi gói chưa giao hoặc đã gộp.
 
 ## Việc hoãn từ review
@@ -41,6 +43,8 @@ Chỉ Orchestrator ghi file này.
 - Segment spec v0 không ghi số khung mỗi cảnh: bộ dựng đòi `sceneFrames` cho phân đoạn nhiều cảnh, và `sceneFrames` chưa vào khoá đệm `clipKey`. Phải đưa vào hợp đồng và vân tay bằng gói tuần tự trước khi dựng phân đoạn thật đầu tiên (review `WP-K0-08`).
 - Quy ước `export const Scene` cho file cảnh do `WP-K0-08` đặt; ghi vào `docs/conventions.md` trước khi viết cảnh thật. Digest Docker trong khoá đệm là ảnh nền, chốt ở `WP-K0-09` (review `WP-K0-08`).
 - Spike của kit thoát 0 cả khi lệch; lint dựa mẫu chữ, lọt `const g = globalThis; g.fetch()` (review `WP-K0-N2`).
+
+- `docs/k0-report.md` ghi "giảm" ở chuỗi 49,0 → 51,4 → 43,6 s, đúng là tăng rồi giảm (Reviewer thứ hai, `WP-K0-09`).
 
 ## Ước lượng
 

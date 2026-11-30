@@ -18,3 +18,7 @@
 {"date":"2026-11-30","session":"reviewer-WP-K0-08","package":"WP-K0-08","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.34,"result":"đạt"}
 {"date":"2026-11-30","session":"builder-WP-K0-N2","package":"WP-K0-N2","role":"builder","model":"claude-sonnet-5-5","cost_usd":0.97,"result":"gộp #12"}
 {"date":"2026-11-30","session":"reviewer-WP-K0-N2-r2","package":"WP-K0-N2","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.28,"result":"đạt"}
+{"date":"2026-11-30","session":"okol/builder/WP-K0-09","package":"WP-K0-09","role":"builder","model":"claude-sonnet-5-5","cost_usd":2.68,"result":"gộp #15"}
+{"date":"2026-11-30","session":"okol/reviewer/WP-K0-09/r1","package":"WP-K0-09","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.38,"result":"đạt"}
+{"date":"2026-11-30","session":"okol/reviewer/WP-K0-09/r1b","package":"WP-K0-09","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.65,"result":"đạt (trùng, do Orchestrator cũ tạo)"}
+{"date":"2026-11-30","session":"okol/orchestrator/old","package":"-","role":"orchestrator","model":"claude-opus-5-5","cost_usd":105.05,"result":"lưu trữ, chuyển điều phối"}

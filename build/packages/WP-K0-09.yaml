@@ -19,4 +19,4 @@ done:
   - "không file nào ngoài owns bị đổi"
 human_gate: "chủ dự án duyệt docs/k0-report.md"
 max_returns: 2
-status: assigned
+status: merged
