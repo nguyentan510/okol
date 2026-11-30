@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { Caption, Stage, Zone, boxProps, useCue } from "@okol/kit";
 
-// Beat c1.b01: hạt rơi vào giữa khung rồi nở thành ly (tư thế ly-nho-giua-khung ở mốc đầu beat).
+// Beat c1.b01: hạt rơi vào giữa khung. Ly chỉ vào ở cảnh 2 (mốc đầu beat c1.b02, tư thế ly-giua-khung).
 export const Scene: FC = () => {
   const cue = useCue("c1.b01", 0, { lead: 2 });
   return (

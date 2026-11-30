@@ -40,7 +40,7 @@ Ngoài tám dòng, hai lệnh phụ trợ dùng cùng giao thức mã thoát:
 | Lệnh | Việc | Ngưỡng |
 | --- | --- | --- |
 | `determinism --a DIR --b DIR --mode exact\|relaxed` | So hai thư mục khung PNG: `exact` so hash, `relaxed` so SSIM theo ô và sai khác điểm ảnh | `determinism.relaxedMinGridSsim`, `determinism.relaxedMaxPixelDiff` |
-| `anchors [--strict true]` | Kiểm khuôn so cặp và clip neo; `--strict` đòi mọi neo đã có mốc và hash | không |
+| `anchors [--strict true]` | Kiểm khuôn so cặp và clip neo; `--strict` đòi mọi neo đã có mốc bắt đầu và kết thúc | không |
 
 Khai báo đầu vào:
 
@@ -68,17 +68,14 @@ Mã thoát: 0 khi mọi dòng thắng hoặc hoà; 1 khi có dòng thua; 2 khi c
 
 ### Clip neo
 
-Repo chỉ lưu link, mốc khung và hash; không có file video nào trong repo (quyết định 30/11/2026, `build/human.md`). Mỗi neo trong `pairs.json` có:
+Repo chỉ lưu link và mốc khung; không tải clip, không có hash, không có file video nào trong repo (HG-K1-4, 30/11/2026, `build/human.md`). Mỗi neo trong `pairs.json` có:
 
 | Khoá | Nghĩa |
 | --- | --- |
 | `link` | Link YouTube của video tham chiếu |
-| `startFrame`, `endFrame` | Mốc bắt đầu và kết thúc đoạn neo, số khung nguyên ở 30 khung/giây tính từ đầu video tham chiếu; `null` tới khi chủ dự án xem và đánh dấu |
-| `contentHash` | sha256 của file đã tải, chủ dự án ghi khi tải; `null` tới lúc đó |
+| `startFrame`, `endFrame` | Mốc bắt đầu và kết thúc đoạn neo, số khung nguyên ở 30 khung/giây tính từ đầu video tham chiếu; `null` là chưa đánh dấu |
 
-Năm neo đầu là năm video tham chiếu của chủ dự án (`build/human.md`, điểm chờ 0). Mốc và hash còn `null` vì cần xem video và tải về ngoài repo (việc của chủ dự án, hoặc gói sau khi chủ dự án cấp cookies); `anchors --strict true` thoát 1 cho tới khi điền xong. Neo hỏng là bộ lỗi phát triển của `WP-K1-07`, chưa có ở gói này.
-
-Cách ghi hash khi tải: `sha256sum <file> | cut -d' ' -f1`, dán vào `contentHash`, giữ file ở `.cache/` hoặc máy chủ dự án.
+Năm neo là năm video tham chiếu của chủ dự án (`build/human.md`, điểm chờ 0). Cả năm dùng mốc mặc định 0:30–1:10, tức khung 900–2100 (HG-K1-4, phương án C2); so cặp xem trực tuyến (phương án D1). `anchors --strict true` thoát 0 khi đủ mốc. Neo hỏng là bộ lỗi phát triển của `WP-K1-07`, chưa có ở gói này.
 
 ## 4. Điều chưa đo được
 

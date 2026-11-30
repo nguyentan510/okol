@@ -47,7 +47,7 @@
         "name": "board.segment",
         "version": "1.0"
       },
-      "fingerprint": "bf5615eac940ec42912fbed64e1dc36baa137d776eaff96fc32f29907cce7787"
+      "fingerprint": "b1f51ab97aaae9a8c523c7ee688f999a3cab0a3a950570330c02d26f5aae63af"
     },
     {
       "path": "board/c1.s02.json",
@@ -81,7 +81,7 @@
     {
       "path": "scenes/c1.s01/sc1.tsx",
       "contract": null,
-      "fingerprint": "16c9f3625372685f5ae5790a6a9f68ff694b9c72bab2276f2979d9737e815312"
+      "fingerprint": "4f2f04aab07a9f063642444d29ce96864d330705bb23bc40c9b7b7f8a339602a"
     },
     {
       "path": "scenes/c1.s01/sc2.tsx",

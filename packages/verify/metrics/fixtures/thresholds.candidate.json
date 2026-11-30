@@ -30,7 +30,12 @@
   "motion": {
     "maxIdleSeconds": 2,
     "maxSimultaneousMovers": 5,
-    "minCarryRatio": 0.75
+    "minCarryRatio": 0.75,
+    "staggerMinSpreadFrames": 1,
+    "curveMinRunFrames": 4,
+    "curveMinSpeedVariation": 0.1,
+    "textBaseFrames": 15,
+    "textFramesPerWord": 8
   },
   "determinism": {
     "relaxedMinGridSsim": 0.98,

@@ -18,12 +18,16 @@ export interface ProjectArtifacts {
   lock: Lock;
 }
 
+// Dự án đang dựng dở: timeline (chưa dựng giọng) hoặc file khoá (chưa khoá) có thể chưa có (null).
+// Các kiểm cần phần thiếu được bỏ qua, không báo hỏng.
+export type PartialProjectArtifacts = Omit<ProjectArtifacts, "timeline" | "lock"> & { timeline: Timeline | null; lock: Lock | null };
+
 export interface ProjectIssue {
   code: string;
   message: string;
 }
 
-export function checkProject(project: ProjectArtifacts): ProjectIssue[] {
+export function checkProject(project: PartialProjectArtifacts): ProjectIssue[] {
   const issues: ProjectIssue[] = [];
   const report = (code: string, message: string): void => {
     issues.push({ code, message });
@@ -31,10 +35,10 @@ export function checkProject(project: ProjectArtifacts): ProjectIssue[] {
   const projectId = project.brief.project;
   for (const [name, id] of [
     ["script.json", project.script.project],
-    ["timeline.json", project.timeline.project],
-    ["project.lock.json", project.lock.project],
+    ["timeline.json", project.timeline?.project],
+    ["project.lock.json", project.lock?.project],
   ] as const) {
-    if (id !== projectId) report("CONTRACTS_PROJECT_MISMATCH", `${name} thuộc dự án ${id}, không phải ${projectId}`);
+    if (id !== undefined && id !== projectId) report("CONTRACTS_PROJECT_MISMATCH", `${name} thuộc dự án ${id}, không phải ${projectId}`);
   }
 
   const scriptBeats = project.script.chapters.flatMap((chapter) => chapter.beats);
@@ -82,30 +86,33 @@ export function checkProject(project: ProjectArtifacts): ProjectIssue[] {
     }
   });
 
-  // timeline có đúng các phân đoạn của đặc tả, cùng thứ tự; mọi take và mốc lời thuộc beat của phân đoạn đó.
-  const specIds = project.segments.map((segment) => segment.id).join(",");
-  const timelineIds = project.timeline.segments.map((segment) => segment.id).join(",");
-  if (specIds !== timelineIds) {
-    report("CONTRACTS_TIMELINE_SEGMENTS", `timeline có phân đoạn ${timelineIds}, đặc tả có ${specIds}`);
-  }
-  for (const segment of project.timeline.segments) {
-    const spec = project.segments.find((candidate) => candidate.id === segment.id);
-    if (spec === undefined) continue;
-    const beats = new Set(spec.beats);
-    for (const take of segment.takes) {
-      if (!beats.has(take.beatId)) report("CONTRACTS_TIMELINE_BEAT", `take ${take.id} đọc beat ${take.beatId} ngoài ${segment.id}`);
-      const group = groupOfBeat.get(take.beatId);
-      if (group !== undefined && !take.id.startsWith(`${group}.`)) {
-        report("CONTRACTS_TIMELINE_BEAT", `take ${take.id} không thuộc nhóm giọng ${group} của beat ${take.beatId}`);
+  const timeline = project.timeline;
+  if (timeline !== null) {
+    // timeline có đúng các phân đoạn của đặc tả, cùng thứ tự; mọi take và mốc lời thuộc beat của phân đoạn đó.
+    const specIds = project.segments.map((segment) => segment.id).join(",");
+    const timelineIds = timeline.segments.map((segment) => segment.id).join(",");
+    if (specIds !== timelineIds) {
+      report("CONTRACTS_TIMELINE_SEGMENTS", `timeline có phân đoạn ${timelineIds}, đặc tả có ${specIds}`);
+    }
+    for (const segment of timeline.segments) {
+      const spec = project.segments.find((candidate) => candidate.id === segment.id);
+      if (spec === undefined) continue;
+      const beats = new Set(spec.beats);
+      for (const take of segment.takes) {
+        if (!beats.has(take.beatId)) report("CONTRACTS_TIMELINE_BEAT", `take ${take.id} đọc beat ${take.beatId} ngoài ${segment.id}`);
+        const group = groupOfBeat.get(take.beatId);
+        if (group !== undefined && !take.id.startsWith(`${group}.`)) {
+          report("CONTRACTS_TIMELINE_BEAT", `take ${take.id} không thuộc nhóm giọng ${group} của beat ${take.beatId}`);
+        }
+      }
+      for (const beat of spec.beats) {
+        if (!segment.takes.some((take) => take.beatId === beat)) {
+          report("CONTRACTS_TIMELINE_BEAT", `beat ${beat} không có take trong ${segment.id}`);
+        }
       }
     }
-    for (const beat of spec.beats) {
-      if (!segment.takes.some((take) => take.beatId === beat)) {
-        report("CONTRACTS_TIMELINE_BEAT", `beat ${beat} không có take trong ${segment.id}`);
-      }
-    }
+    checkSceneFrames(project, timeline, report);
   }
-  checkSceneFrames(project, report);
   checkBoards(project, report);
   return issues;
 }
@@ -113,9 +120,9 @@ export function checkProject(project: ProjectArtifacts): ProjectIssue[] {
 type Report = (code: string, message: string) => void;
 
 // Số khung các cảnh cộng đúng thời lượng phân đoạn trong timeline.
-function checkSceneFrames(project: ProjectArtifacts, report: Report): void {
+function checkSceneFrames(project: PartialProjectArtifacts, timeline: Timeline, report: Report): void {
   for (const spec of project.segments) {
-    const segment = project.timeline.segments.find((candidate) => candidate.id === spec.id);
+    const segment = timeline.segments.find((candidate) => candidate.id === spec.id);
     if (segment === undefined) continue;
     const explicit = spec.scenes.flatMap((scene) => (scene.frames === null ? [] : [scene.frames]));
     if (explicit.length === 0) continue;
@@ -127,7 +134,7 @@ function checkSceneFrames(project: ProjectArtifacts, report: Report): void {
 }
 
 // Kiểm bảng phác với đặc tả phân đoạn và kịch bản: thứ mà bảng phác một mình không thấy được.
-function checkBoards(project: ProjectArtifacts, report: Report): void {
+function checkBoards(project: PartialProjectArtifacts, report: Report): void {
   const beats = new Map(project.script.chapters.flatMap((chapter) => chapter.beats).map((beat) => [beat.id, beat]));
   const boardIds = project.boards.map((board) => board.segment).join(",");
   const specIds = project.segments.map((spec) => spec.id).join(",");
