@@ -164,7 +164,7 @@ Mã cảnh chỉ import từ `@okol/kit`, `react` và `remotion`. **[lint]**
 | Ghi chú bàn giao | `build/handoff/<id>.md` | `build/handoff/WP-K0-05.md` |
 | Báo cáo Reviewer | `build/review/<id>.md`; lần trả lại thứ n thêm `.r<n>` | `build/review/WP-K0-05.r1.md` |
 | Nhật ký | `build/log/<ISO ngày>.md` | `build/log/2026-12-03.md` |
-| ADR | `docs/adr/<NNNN>-<slug>.md` | `docs/adr/0001-concat-b-frames.md` |
+| ADR | `docs/adr/<NNNN>-<slug>.md`; số do Orchestrator cấp trong trường `adr` của gói việc | `docs/adr/0001-concat-b-frames.md` |
 | Báo cáo mốc | `docs/k<mốc>-report.md` | `docs/k0-report.md` |
 | Điểm chờ người | `HG-K<mốc>-<N>`; riêng đầu vào ban đầu là `HG-0` | `HG-K1-3` |
 | Nhánh không thuộc gói việc | `docs/<slug>`, `fix/<slug>` | `docs/glossary-naming` |

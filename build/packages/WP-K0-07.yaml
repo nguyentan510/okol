@@ -6,6 +6,7 @@ depends: ["WP-K0-02"]
 owns: ["packages/agents/"]
 reads: ["packages/contracts/"]
 out_of_scope: ["tự chuyển đường", "provider thứ hai"]
+adr: "0008"  # số ADR Orchestrator cấp; ADR của gói đặt tại docs/adr/0008-<slug>.md
 verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
   - pnpm install --frozen-lockfile
   - pnpm test

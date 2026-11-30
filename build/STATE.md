@@ -12,6 +12,7 @@ Chỉ Orchestrator ghi file này.
 - **Gộp:** chủ dự án cho phép Orchestrator tự gộp pull request của gói việc vào `main` khi Reviewer cho đạt và CI xanh (30/11/2026). Thiếu một trong hai điều kiện thì không gộp.
 - **Thực thi song song:** phiên chính là Orchestrator. Builder và Reviewer chạy trong phiên con riêng trên môi trường "okol", mỗi gói một nhánh `wp/k<mốc>-<nn>` và một pull request; Reviewer là phiên con mới cho mỗi pull request. Gói tuần tự có thể chạy trong phiên chính.
 - **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; phiên con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`). Các phiên con tạo trước quyết định này chạy Opus 5.5 và được để chạy tới hết gói.
+- **Vòng đời phiên con:** tối đa 3 phiên Builder và 1 phiên Reviewer mỗi gói chạy cùng lúc. Lưu trữ (archive) phiên Reviewer ngay khi gói gộp; phiên Builder khi gói gộp và làn của nó không còn gói kế tiếp ngay. Chi phí của mỗi phiên ghi vào `build/ledger.jsonl` lúc lưu trữ. (Chủ dự án đồng ý 30/11/2026.)
 - **Máy mục tiêu:** phiên con không phải máy mục tiêu; phép đo hiệu năng và bản dựng nghiệm thu chờ máy của chủ dự án.
 
 ## K0: thứ tự giao
@@ -32,6 +33,7 @@ Chỉ Orchestrator ghi file này.
 - Bộ quét import của `@okol/store` đọc bằng văn bản; digest Docker mặc định là hash `Dockerfile`, `WP-K0-08` truyền digest thật (review `WP-K0-05`).
 - Cách viết mốc `at` do `@okol/voice` tự đặt; gói định nghĩa đặc tả phân đoạn phải khớp (review `WP-K0-06`). Giọng tiếng Việt thật, Whisper: cần kiểm chứng.
 - Lint của kit chưa bắt `Math["random"]()`, `globalThis.fetch(...)`, `const f = fetch` (review `WP-K0-03`). `test:determinism` của kit chưa vào CI. Giấy phép GSAP: HG-K0-1.
+- Bảng gắn diễn viên với mốc lời chưa có hợp đồng; vào hợp đồng bảng phác ở K1. Ngưỡng `determinism.*`, `motion.*` còn null; ca thử của `@okol/verify` dùng giá trị riêng (review `WP-K0-04`).
 - `ROOT_OWNED_DIRS` cài cứng `tools/`; CI chưa chạy trong ảnh Docker; ADR 0001 ghi sai số ca thử (review `WP-K0-01`).
 
 ## Ước lượng

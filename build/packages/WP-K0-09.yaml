@@ -6,6 +6,7 @@ depends: ["WP-K0-06", "WP-K0-07", "WP-K0-08"]
 owns: ["bench/", "docs/k0-report.md"]
 reads: ["mọi packages/"]
 out_of_scope: ["sửa module; lỗi tìm thấy thành gói sửa riêng"]
+adr: "0009"  # số ADR Orchestrator cấp; ADR của gói đặt tại docs/adr/0009-<slug>.md
 verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
   - pnpm install --frozen-lockfile
   - pnpm test

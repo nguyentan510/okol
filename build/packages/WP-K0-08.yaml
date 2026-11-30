@@ -6,6 +6,7 @@ depends: ["WP-K0-03", "WP-K0-04", "WP-K0-05"]
 owns: ["packages/render/"]
 reads: ["packages/contracts/", "packages/kit/", "packages/store/", "fixtures/demo/"]
 out_of_scope: ["phối âm, nhạc (K2)"]
+adr: "0007"  # số ADR Orchestrator cấp; ADR của gói đặt tại docs/adr/0007-<slug>.md
 verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
   - pnpm install --frozen-lockfile
   - pnpm test
@@ -16,6 +17,7 @@ done:
   - "framemd5 bản nối bằng các clip ghép lại, lệch 0 khung"
   - "chạy lần hai trúng đệm hoàn toàn"
   - "clip lệch EncodeProfile bị từ chối"
+  - "cảnh dựng qua harness được bọc withBoxProbe của @okol/verify để xuất boxes.jsonl; kit không cần đổi"
   - "giá trị EncodeProfile thật (gồm có hay không khung B) được chọn từ phép thử nối, ghi ở packages/render/encode-profile.json, kiểm bằng hợp đồng encode.profile, và có ADR giải thích"
   - "không file nào ngoài owns bị đổi"
 human_gate: null

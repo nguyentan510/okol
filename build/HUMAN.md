@@ -9,8 +9,7 @@ Chặn: mọi gói việc. Không gói nào được giao trước khi đủ sá
 - [x] **Máy mục tiêu.** Linux, 4 lõi, 16 GB, ít nhất 50 GB đĩa trống. Có GPU không: không có GPU. Chủ dự án chọn chạy trên container cloud (30/11/2026); cấu hình đo được: Linux, 4 lõi Intel Xeon 2,1 GHz, 15 GB RAM, khoảng 60 GB đĩa trống, không GPU, có Docker 29.9.3 (daemon phải tự khởi động bằng `dockerd`). Máy dự phòng: máy local của chủ dự án, Linux, 4 lõi, 16 GB RAM, 500 GB đĩa.
   - *Ghi chú của phiên hỗ trợ, Orchestrator cần cân nhắc:* RAM cloud 15 GB, thấp hơn mức 16 GB của thiết kế. Container cloud bị thu hồi sau mỗi phiên và phần cứng có thể khác giữa các phiên, nên số đo hiệu năng có thể không lặp lại được. Đề xuất: ghi `lscpu` và `free` vào mỗi lần đo; nếu hai lần đo cùng phép lệch nhau đáng kể thì chuyển phép đo sang máy local.
 - [x] **Tài khoản model.** Gói subscription đã đăng nhập trên máy, hoặc khoá API. Dùng đường nào: gói subscription. Provider đầu tiên: Claude. Có thêm ChatGPT Codex (gói subscription); theo thiết kế, provider thứ hai hoãn tới K5 (Rà soát trên model khác).
-- [ ] **Xác nhận điều khoản.** Tôi đã đọc điều khoản của provider về chạy tự động bằng gói subscription. Kết luận (được phép / dùng API thay thế): chủ dự án trả lời "xác nhận theo đề xuất", tức theo `docs/plan.md`: dùng gói subscription nếu điều khoản cho phép chạy tự động, nếu không thì dùng API.
-  - *Ghi chú của phiên hỗ trợ:* câu trả lời này chưa nói chủ dự án đã đọc điều khoản và điều khoản có cho phép hay không, nên mục để trống. Chặn `WP-K0-07` và `WP-K0-09`. Chủ dự án cần ghi một trong hai: "đã đọc, được phép", hoặc "dùng API" kèm khoá API (khoá giữ ngoài repo).
+- [x] **Xác nhận điều khoản.** Tôi đã đọc điều khoản của provider về chạy tự động bằng gói subscription. Kết luận (được phép / dùng API thay thế): đã đọc, được phép chạy bằng gói subscription (chủ dự án, 30/11/2026).
 - [x] **Bảng tham chiếu.** 3–5 video animation coi là đạt, mỗi video một câu nói rõ thích điều gì:
   1. https://www.youtube.com/watch?v=En0cxooTY_E (On Hand BI, "Skill, CLI, MCP server, Plugin: khác nhau ở đâu?")
   2. https://www.youtube.com/watch?v=nP32w13OE4Y (Mọt Công Nghệ, "Nếu ngay bây giờ Nvidia 'sập' thì ai được hưởng lợi nhiều nhất?")
@@ -35,7 +34,7 @@ Chặn: mọi gói việc. Không gói nào được giao trước khi đủ sá
 
 Không chặn gói nào đang chạy; chặn việc dùng GSAP trong video phát hành.
 
-- [ ] Kit dùng `gsap` qua `@remotion/gsap` (thử ở `WP-K0-03`, đạt). Giấy phép GSAP ghi là dùng "no charge" theo điều khoản riêng của nhà phát hành. Chủ dự án đọc điều khoản hiện hành và xác nhận được dùng cho video của mình. Kết luận (được dùng / không, thay bằng `spring()` và `interpolate()`):
+- [x] Kit dùng `gsap` qua `@remotion/gsap` (thử ở `WP-K0-03`, đạt). Giấy phép GSAP ghi là dùng "no charge" theo điều khoản riêng của nhà phát hành. Chủ dự án đọc điều khoản hiện hành và xác nhận được dùng cho video của mình. Kết luận (được dùng / không, thay bằng `spring()` và `interpolate()`): được dùng (chủ dự án, 30/11/2026).
 
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 
