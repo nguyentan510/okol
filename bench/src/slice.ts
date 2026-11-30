@@ -100,7 +100,6 @@ export async function runSlice(options: SliceOptions): Promise<SliceResult> {
       dockerfile: DOCKERFILE,
       kitDir: KIT_DIR,
       cache,
-      sceneFrames: project.sceneFrames[segment.id] ?? [segment.durationFrames],
       concurrency: options.concurrency,
       bundleDir: bundleDirFor(options.cacheDir),
       renderClip: async (o: RenderSegmentOptions) => {

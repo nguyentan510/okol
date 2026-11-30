@@ -40,9 +40,9 @@ export interface SceneFiles {
   readonly sceneFrames: readonly number[];
 }
 
-// Chỉ cảnh bằng mã dựng được ở K0; mốc K3 thêm cảnh ngữ pháp và cảnh mẫu. Đặc tả v0 không nói mỗi cảnh dài bao nhiêu khung,
-// nên phân đoạn nhiều cảnh phải được người gọi chia khung rõ ràng.
-export function resolveScenes(projectDir: string, spec: SegmentSpec, durationFrames: number, sceneFrames?: readonly number[]): SceneFiles {
+// Chỉ cảnh bằng mã dựng được ở K0; mốc K3 thêm cảnh ngữ pháp và cảnh mẫu. Số khung mỗi cảnh lấy từ segment.spec 2.0 (docs/adr/0013):
+// `frames` null chỉ hợp lệ khi phân đoạn có đúng một cảnh, khi đó cảnh dài bằng cả phân đoạn.
+export function resolveScenes(projectDir: string, spec: SegmentSpec, durationFrames: number): SceneFiles {
   const entries = spec.scenes.map((scene) => {
     if (scene.kind !== "code" || scene.entry === null) {
       throw new RenderError("RENDER_SCENE_KIND", `cảnh ${scene.id} thuộc loại ${scene.kind}; K0 chỉ dựng cảnh bằng mã`);
@@ -51,15 +51,16 @@ export function resolveScenes(projectDir: string, spec: SegmentSpec, durationFra
     if (!existsSync(file)) throw new RenderError("RENDER_SCENE_MISSING", `thiếu file mã của cảnh ${scene.id}: ${scene.entry}`);
     return file;
   });
-  if (sceneFrames === undefined) {
-    if (entries.length !== 1) {
-      throw new RenderError("RENDER_SCENE_SPLIT", `${spec.id} có ${entries.length} cảnh nhưng đặc tả v0 không ghi số khung mỗi cảnh; truyền sceneFrames`);
+  const sceneFrames = spec.scenes.map((scene) => {
+    if (scene.frames !== null) return scene.frames;
+    if (spec.scenes.length !== 1) {
+      throw new RenderError("RENDER_SCENE_SPLIT", `${spec.id} có ${spec.scenes.length} cảnh nhưng cảnh ${scene.id} không ghi frames`);
     }
-    return { entries, sceneFrames: [durationFrames] };
-  }
+    return durationFrames;
+  });
   const total = sceneFrames.reduce((sum, n) => sum + n, 0);
-  if (sceneFrames.length !== entries.length || sceneFrames.some((n) => !Number.isInteger(n) || n < 1) || total !== durationFrames) {
-    throw new RenderError("RENDER_SCENE_SPLIT", `sceneFrames phải có ${entries.length} số nguyên dương cộng đúng ${durationFrames}, nhận [${sceneFrames.join(", ")}]`);
+  if (total !== durationFrames) {
+    throw new RenderError("RENDER_SCENE_SPLIT", `${spec.id}: frames của các cảnh [${sceneFrames.join(", ")}] cộng ${total}, timeline ghi ${durationFrames}`);
   }
   return { entries, sceneFrames };
 }
@@ -72,7 +73,6 @@ export interface RenderSegmentOptions {
   readonly outputFile: string;
   // Thư mục làm việc (khung PNG, mô-đun sinh); xoá khi xong.
   readonly workDir: string;
-  readonly sceneFrames?: readonly number[];
   readonly concurrency?: number;
   // Hạn chót cho riêng bước dựng khung bằng Remotion.
   readonly timeoutMs?: number;
@@ -98,7 +98,7 @@ const DEFAULT_RENDER_TIMEOUT_MS = 600_000;
 // Dựng một phân đoạn thành mp4 không tiếng theo hồ sơ, và boxes.jsonl của nó.
 export async function renderSegment(options: RenderSegmentOptions): Promise<RenderedSegment> {
   const { spec, timeline, profile, workDir } = options;
-  const scenes = resolveScenes(options.projectDir, spec, timeline.durationFrames, options.sceneFrames);
+  const scenes = resolveScenes(options.projectDir, spec, timeline.durationFrames);
   const concurrency = resolveConcurrency(options.concurrency);
   rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
