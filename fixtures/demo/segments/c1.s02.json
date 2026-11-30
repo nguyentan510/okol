@@ -1,0 +1,23 @@
+{
+  "id": "c1.s02",
+  "beats": ["c1.b03"],
+  "tableau": "Ba hạt xếp hàng theo độ rang",
+  "scenes": [
+    {
+      "id": "c1.s02.sc1",
+      "kind": "template",
+      "determinism": "exact",
+      "entry": null,
+      "template": {
+        "id": "so-sanh-ba-cot",
+        "props": [
+          { "id": "count", "value": 3 },
+          { "id": "label", "value": "độ rang" }
+        ]
+      }
+    }
+  ],
+  "handoffIn": { "pose": "ly-giua-khung" },
+  "handoffOut": { "pose": "ly-thu-nho-goc-trai" },
+  "assets": ["art/ly-ca-phe.svg"]
+}

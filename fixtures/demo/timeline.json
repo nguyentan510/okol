@@ -1,0 +1,47 @@
+{
+  "project": "v0",
+  "fps": 30,
+  "sampleRate": 48000,
+  "durationFrames": 270,
+  "segments": [
+    {
+      "id": "c1.s01",
+      "startFrame": 0,
+      "durationFrames": 90,
+      "takes": [
+        { "id": "c1.g01.t01", "beatId": "c1.b01", "file": "audio/c1.g01.t01.wav", "startFrame": 0, "durationFrames": 45, "samples": 72000 },
+        { "id": "c1.g01.t02", "beatId": "c1.b02", "file": "audio/c1.g01.t02.wav", "startFrame": 45, "durationFrames": 45, "samples": 72000 }
+      ],
+      "cues": [
+        { "beatId": "c1.b01", "wordIndex": 0, "frame": 0 },
+        { "beatId": "c1.b02", "wordIndex": 0, "frame": 45 },
+        { "beatId": "c1.b02", "wordIndex": 6, "frame": 66 }
+      ]
+    },
+    {
+      "id": "c1.s02",
+      "startFrame": 90,
+      "durationFrames": 60,
+      "takes": [
+        { "id": "c1.g02.t01", "beatId": "c1.b03", "file": "audio/c1.g02.t01.wav", "startFrame": 0, "durationFrames": 60, "samples": 96000 }
+      ],
+      "cues": [{ "beatId": "c1.b03", "wordIndex": 0, "frame": 0 }]
+    },
+    {
+      "id": "c2.s01",
+      "startFrame": 150,
+      "durationFrames": 120,
+      "takes": [
+        { "id": "c2.g01.t01", "beatId": "c2.b01", "file": "audio/c2.g01.t01.wav", "startFrame": 0, "durationFrames": 30, "samples": 48000 },
+        { "id": "c2.g02.t01", "beatId": "c2.b02", "file": "audio/c2.g02.t01.wav", "startFrame": 30, "durationFrames": 45, "samples": 72000 },
+        { "id": "c2.g02.t02", "beatId": "c2.b03", "file": "audio/c2.g02.t02.wav", "startFrame": 75, "durationFrames": 45, "samples": 72000 }
+      ],
+      "cues": [
+        { "beatId": "c2.b01", "wordIndex": 0, "frame": 0 },
+        { "beatId": "c2.b02", "wordIndex": 0, "frame": 30 },
+        { "beatId": "c2.b02", "wordIndex": 6, "frame": 52 },
+        { "beatId": "c2.b03", "wordIndex": 0, "frame": 75 }
+      ]
+    }
+  ]
+}

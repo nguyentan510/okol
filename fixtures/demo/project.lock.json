@@ -1,0 +1,108 @@
+{
+  "project": "v0",
+  "artifacts": [
+    {
+      "path": "brief.json",
+      "contract": {
+        "name": "project.brief",
+        "version": "1.0"
+      },
+      "fingerprint": "511a42790807ae3001d55bf3bc4e1a1d051cc2f32942609c60ae4400e0a863d3"
+    },
+    {
+      "path": "script.json",
+      "contract": {
+        "name": "script",
+        "version": "1.0"
+      },
+      "fingerprint": "18d88884f6e5643de479bc469b2d3714bb8fc2300f79e6cb8c87060f3225560b"
+    },
+    {
+      "path": "segments/c1.s01.json",
+      "contract": {
+        "name": "segment.spec",
+        "version": "1.0"
+      },
+      "fingerprint": "7f690844f4ae336e50662b81546ff20c968dc861c6d094e2157d6fbc3ec9ce1a"
+    },
+    {
+      "path": "segments/c1.s02.json",
+      "contract": {
+        "name": "segment.spec",
+        "version": "1.0"
+      },
+      "fingerprint": "54bf37539963f2b9884c32531ffa1dcad97984d9947dbe5d35f1227cd78fe8e7"
+    },
+    {
+      "path": "segments/c2.s01.json",
+      "contract": {
+        "name": "segment.spec",
+        "version": "1.0"
+      },
+      "fingerprint": "d50c152ea11fc95ff50a46c3311408d593636af4a5049b02cc4846a6c341662e"
+    },
+    {
+      "path": "timeline.json",
+      "contract": {
+        "name": "timeline",
+        "version": "1.0"
+      },
+      "fingerprint": "663ed74d5de2248c6435ad3883d305266d683ef03d75592b6f3be0d658b0ce6f"
+    },
+    {
+      "path": "art/ly-ca-phe.svg",
+      "contract": null,
+      "fingerprint": "38a9fad423525ba46e63a9cf8d3c4bde94799376427683c46dd6d749189e8da7"
+    },
+    {
+      "path": "audio/c1.g01.t01.wav",
+      "contract": null,
+      "fingerprint": "4fdb5da9308b4cfa65517efdde6817c169fdda8e8d52d2556c5625ac86823e71"
+    },
+    {
+      "path": "audio/c1.g01.t02.wav",
+      "contract": null,
+      "fingerprint": "e81e14802e3c5f914888457691de7148cccabea54ea15f4fdcbeb77cceb8d6c3"
+    },
+    {
+      "path": "audio/c1.g02.t01.wav",
+      "contract": null,
+      "fingerprint": "ce7e460ef2a45dada1383d203e85d998a5da8b7f14463ac922321ddffda87a42"
+    },
+    {
+      "path": "audio/c2.g01.t01.wav",
+      "contract": null,
+      "fingerprint": "ee50c31e058163c0b9d4a5ba5473edfd3bb5232fdd9bb221d52974f029cb76e3"
+    },
+    {
+      "path": "audio/c2.g02.t01.wav",
+      "contract": null,
+      "fingerprint": "6b9bb429b19895bcbd9dac21b231720b6f2b76c9484b4a864499ca73998136bc"
+    },
+    {
+      "path": "audio/c2.g02.t02.wav",
+      "contract": null,
+      "fingerprint": "f243bebad09dc91f6a57db8f5f6f8418c9938702475dd0b2791e7d77b55ab1e0"
+    }
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "approved": [
+        {
+          "path": "brief.json",
+          "fingerprint": "511a42790807ae3001d55bf3bc4e1a1d051cc2f32942609c60ae4400e0a863d3"
+        }
+      ]
+    },
+    {
+      "gate": 2,
+      "approved": [
+        {
+          "path": "script.json",
+          "fingerprint": "18d88884f6e5643de479bc469b2d3714bb8fc2300f79e6cb8c87060f3225560b"
+        }
+      ]
+    }
+  ]
+}
