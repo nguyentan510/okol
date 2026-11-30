@@ -8,14 +8,17 @@ on:
 permissions:
   contents: read
 
+# Push lên main: mỗi commit có một lần chạy riêng, không huỷ nhau. Pull request: lần đẩy mới huỷ lần cũ.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Các job chạy song song; mỗi lệnh kiểm chạy đúng một lần. Lý do và số đo ở docs/adr/0012-ci-chay-song-song.md.
 jobs:
-  ci:
+  static:
+    name: Static checks and non-Chrome tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     env:
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
@@ -36,16 +39,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      # Cùng danh sách thư viện với Dockerfile. Chạy CI trong chính ảnh Docker được hoãn
-      # (xem build/handoff/WP-K0-01.md).
-      - name: Install Chrome Headless Shell system libraries
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends \
-            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
-            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
-            libpango-1.0-0 libcairo2 libcups2
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -62,15 +55,165 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      # Mọi package có script test trừ hai package dựng qua Chrome (có job riêng bên dưới).
+      - name: Test (packages without Chrome)
+        run: >-
+          pnpm --recursive --workspace-concurrency=1 --if-present
+          --filter '!@okol/render' --filter '!@okol/verify'
+          run test
+
+  test-render:
+    name: Test @okol/render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # Cùng danh sách thư viện với Dockerfile. Chạy CI trong chính ảnh Docker được hoãn
+      # (xem build/handoff/WP-K0-01.md). Chỉ job dựng qua Chrome mới cần.
+      - name: Install Chrome Headless Shell system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Test
-        run: pnpm test
+        run: pnpm --filter @okol/render run test
+
+  test-verify:
+    name: Test @okol/verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # Cùng danh sách thư viện với Dockerfile. Chạy CI trong chính ảnh Docker được hoãn
+      # (xem build/handoff/WP-K0-01.md). Chỉ job dựng qua Chrome mới cần.
+      - name: Install Chrome Headless Shell system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm --filter @okol/verify run test
+
+  smoke-determinism:
+    name: Smoke render and kit determinism
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # Cùng danh sách thư viện với Dockerfile. Chạy CI trong chính ảnh Docker được hoãn
+      # (xem build/handoff/WP-K0-01.md). Chỉ job dựng qua Chrome mới cần.
+      - name: Install Chrome Headless Shell system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Smoke render
         run: pnpm smoke:render
 
-      # Hai lệnh dưới dựng thật qua Chrome; lý do và số đo ở docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md.
+      # Dựng thật qua Chrome; lý do và số đo ở docs/adr/0010-ci-timeout-va-kiem-tat-dinh.md.
       - name: Kit determinism check
         run: pnpm --filter @okol/kit run test:determinism
 
+  spike:
+    name: Kit API spike (${{ matrix.scene }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [spike-gsap, spike-motion-blur]
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: UTC
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # Cùng danh sách thư viện với Dockerfile. Chạy CI trong chính ảnh Docker được hoãn
+      # (xem build/handoff/WP-K0-01.md). Chỉ job dựng qua Chrome mới cần.
+      - name: Install Chrome Headless Shell system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Kit API spike
-        run: pnpm --filter @okol/kit run spike
+        run: pnpm --filter @okol/kit run spike -- --scene ${{ matrix.scene }}
