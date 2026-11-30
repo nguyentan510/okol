@@ -1,7 +1,7 @@
 id: WP-K0-02
 goal: "Hợp đồng v0 và fixtures/demo"
 milestone: K0
-lane: "tuần tự"
+lane: "sequential"
 depends: ["WP-K0-01"]
 owns: ["packages/contracts/", "fixtures/demo/"]
 reads: ["docs/design.md (mục Hợp đồng dữ liệu, Kiến trúc)"]

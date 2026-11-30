@@ -1,7 +1,7 @@
 id: WP-K0-01
 goal: "Khung repo, ảnh Docker ghim digest, CI một job, lệnh kiểm owns"
 milestone: K0
-lane: "tuần tự"
+lane: "sequential"
 depends: []
 owns: ["./ (gốc repo)", "build/", ".github/"]
 reads: ["docs/design.md", "docs/plan.md"]
