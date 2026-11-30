@@ -5,7 +5,7 @@ Chỉ Orchestrator ghi file này.
 - **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
 - **Gói đang chạy:** đợt 2 K1: `WP-K1-N2`, `WP-K1-01`, `WP-K1-02` (giao 12:47 UTC). Đợt 1 đã gộp: `WP-K1-N1` (#24), `WP-K1-N3` (#23), `WP-K1-N4` (#26).
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** giao `WP-K1-03` (giọng) và `WP-K1-04` (minh hoạ) ngay; sau `WP-K1-01` gộp: `WP-K1-06` (hai cảnh vàng) và `WP-K1-N5` (dọn đường). `WP-K1-05` sau 01, 03, 04, N2, N3, N5 và HG-K1-2.
+- **Việc kế tiếp:** `WP-K1-05` khi `WP-K1-N5` gộp; `WP-K1-N6` (đo hộp sau khi font nạp, ADR 0019) khi `WP-K1-06` gộp; `WP-K1-N6` phải gộp trước `WP-K1-05`. Sau đó `WP-K1-07`, `WP-K1-08`, HG-K1-3.
 
 ## Quyền và cách thực thi
 
@@ -13,6 +13,7 @@ Chỉ Orchestrator ghi file này.
 - **Gộp:** chủ dự án cho phép Orchestrator tự gộp pull request của gói việc vào `main` khi Reviewer cho đạt và CI xanh (30/11/2026). Thiếu một trong hai điều kiện thì không gộp.
 - **Thực thi song song:** phiên chính là Orchestrator. Builder và Reviewer chạy trong phiên con riêng trên môi trường "okol", mỗi gói một nhánh `wp/k<mốc>-<nn>` và một pull request; Reviewer là phiên con mới cho mỗi pull request. Gói tuần tự có thể chạy trong phiên chính.
 - **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; phiên con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`). Các phiên con tạo trước quyết định này chạy Opus 5.5 và được để chạy tới hết gói.
+- **Giới hạn đồng thời:** từ 30/11/2026, tối đa 2 phiên Builder chạy cùng lúc (chủ dự án quyết, vì hạn mức 7 ngày của tài khoản ở mức cảnh báo). Builder đã nộp và đang chờ duyệt không tính.
 - **Vòng đời phiên con:** tối đa 3 phiên Builder và 1 phiên Reviewer mỗi gói chạy cùng lúc. Lưu trữ (archive) phiên Reviewer ngay khi gói gộp; phiên Builder khi gói gộp và làn của nó không còn gói kế tiếp ngay. Chi phí của mỗi phiên ghi vào `build/ledger.jsonl` lúc lưu trữ. (Chủ dự án đồng ý 30/11/2026.)
 - **Máy mục tiêu:** container cloud (4 lõi, 15 GB RAM, không GPU, Docker có nhưng phải tự chạy `dockerd`), theo chọn của chủ dự án; máy local của chủ dự án (4 lõi, 16 GB) là dự phòng. Mỗi lần đo ghi `lscpu` và `free`; hai lần đo lệch đáng kể thì chuyển sang máy local.
 
@@ -62,6 +63,8 @@ Chỉ Orchestrator ghi file này.
 - Repo chưa có lệnh kiểm cả dự án (`project-check`); `WP-K1-02` kiểm bằng script tạm. Làm ở `WP-K1-N5`.
 - Ngưỡng so le, đường cong, chữ chưa có khoá trong `okol.thresholds.json`; thêm khoá là đổi hợp đồng `thresholds` (gói tuần tự). Bảng phác `fixtures/demo` c1.s01 lệch mã cảnh (`ly-ca-phe` gắn mốc đầu beat nhưng chỉ vẽ ở cảnh 2), dòng Khớp lời bắt được (review `WP-K1-01`).
 - Bảng phác không khai bộ phận của diễn viên; `WP-K1-04` khai ở `packages/verify/art/parts.v1.json`. Đưa bộ phận vào hợp đồng `board.segment` ở gói hợp đồng sau (review `WP-K1-04`).
+- Voice: khoá Python chưa có hash; `packages/voice/providers/vieneu/__pycache__/` chưa được `.gitignore` chặn; 12/21 mốc lời là xấp xỉ, độ lệch chưa đo; khoảng nghỉ giữa câu chưa quyết (review `WP-K1-03`).
+- `goldens/` chưa nằm trong `pnpm typecheck` (handoff `WP-K1-06`). Liên tục `fixtures/demo` c1.s01 vẫn 0/1 (handoff `WP-K1-N5`).
 - Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
 
 ## Ước lượng

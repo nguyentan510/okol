@@ -1,0 +1,38 @@
+id: WP-K1-N6
+goal: "boxes.jsonl giống hệt nhau ở mọi concurrency: hộp đo chỉ sau khi font cục bộ đã nạp xong"
+milestone: K1
+lane: "sequential"
+depends: ["WP-K1-06"]
+owns: ["packages/kit/src/", "packages/verify/src/"]
+reads: ["packages/kit/", "packages/verify/", "packages/render/", "goldens/", "fixtures/demo/", "build/handoff/WP-K1-06.md", "docs/adr/0005-kit-san-khau-va-spike-api.md", "docs/adr/0006-verify-boxes-and-frame-compare.md"]
+out_of_scope: ["đổi API của kit cho cảnh (Stage, Caption, useCue, hằng số)", "đổi định dạng boxes.jsonl", "sửa goldens hay projects/v1"]
+adr: "0019"               # ADR của gói đặt tại docs/adr/0019-<slug>.md
+context:
+  - path: "build/handoff/WP-K1-06.md"
+    why: "phát hiện: boxes.jsonl ở khung 0–3 khác nhau giữa concurrency 4 và 1; ở 4 hộp chữ đầu phân đoạn đo bằng font thay thế; hash khung vẫn trùng. Nghi BoxProbe đo trước khi useKitFonts nạp xong (chưa kiểm)"
+  - path: "docs/adr/0006-verify-boxes-and-frame-compare.md"
+    why: "cách BoxProbe đo hộp theo khung"
+env:
+  - "dựng chức năng trong container; so concurrency 1 và 4"
+ask_before:
+  - "nguyên nhân không phải thứ tự nạp font (phải kiểm bằng phép thử trước khi sửa)"
+  - "cách sửa đổi API của kit cho cảnh hoặc làm chậm dựng khung quá 10%"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N6 --base origin/main
+extra_checks:
+  - "dựng goldens/qua-trinh và goldens/so-sanh ở concurrency 1 và 4, so boxes.jsonl từng dòng (lệnh ghi trong handoff)"
+  - pnpm --filter @okol/kit run test:determinism
+done:
+  - "ADR 0019 ghi phép thử xác nhận nguyên nhân (trước khi sửa: boxes.jsonl khác ở khung đầu; ghi số khung lệch)"
+  - "sau khi sửa: boxes.jsonl của hai cảnh vàng và ba phân đoạn fixtures giống hệt nhau ở concurrency 1 và 4"
+  - "ca thử trong packages/verify hoặc packages/kit: font nạp chậm vẫn cho hộp đo bằng font đúng"
+  - "hash khung không đổi so với trước khi sửa"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: pending
