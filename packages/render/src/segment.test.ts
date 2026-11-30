@@ -58,7 +58,9 @@ test("dựng thật một phân đoạn: ffprobe đúng số khung và hồ sơ,
   const spec = project.inputs.segments.find((s) => s.id === "c2.s01");
   assert.ok(timeline && spec);
   const out = path.join(work, "c2.s01.mp4");
-  const result = await renderSegment({ projectDir: project.dir, spec, timeline, profile, outputFile: out, workDir: path.join(work, "w1"), timeoutMs: 240_000 });
+  const phases: string[] = [];
+  const result = await renderSegment({ projectDir: project.dir, spec, timeline, profile, outputFile: out, workDir: path.join(work, "w1"), timeoutMs: 240_000, bundleDir: path.join(work, "bundles"), onPhase: (name, ms) => { assert.ok(ms >= 0); phases.push(name); } });
+  assert.deepEqual(phases, ["bundle", "render", "encode"], "onPhase báo đủ ba pha theo thứ tự");
   assert.equal(result.frameCount, 30);
   assert.equal(await assertClip(out, profile), 30);
   const video = (await ffprobe(out)).streams.find((s) => s.codec_type === "video");

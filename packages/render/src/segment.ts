@@ -1,15 +1,14 @@
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import type { EncodeProfile, SegmentSpec, TimelineSegment } from "@okol/contracts";
-import { bundle } from "@remotion/bundler";
 import { renderProbed, writeBoxesJsonl } from "@okol/verify";
+import { ensureSceneBundle, sceneKey } from "./bundle.ts";
+import type { SceneBundle } from "./bundle.ts";
 import { RenderError } from "./errors.ts";
 import { ffmpeg } from "./ffmpeg.ts";
 import { assertClip, encodeArgs } from "./profile.ts";
 
-const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SEGMENT_COMPOSITION_ID = "segment";
 
 // Số lõi dùng được cho dựng song song. Remotion từ chối concurrency lớn hơn số lõi và để lại máy chủ mở (docs/adr/0006).
@@ -77,6 +76,15 @@ export interface RenderSegmentOptions {
   readonly concurrency?: number;
   // Hạn chót cho riêng bước dựng khung bằng Remotion.
   readonly timeoutMs?: number;
+  // Gói webpack chung đã có (buildSegmentClip gói một lần cho cả dự án). Bỏ trống thì gói riêng cho các cảnh của phân đoạn này,
+  // vẫn qua bộ nhớ đệm theo hash nên lần gọi sau không gói lại.
+  readonly sceneBundle?: SceneBundle | (() => Promise<SceneBundle>);
+  // Nơi giữ các gói khi renderSegment tự lấy gói; xem ensureSceneBundle.
+  readonly bundleDir?: string;
+  // Đồng hồ theo pha: "bundle" (lấy gói), "render" (mở Chrome + dựng khung PNG, không tách được vì renderProbed là API của verify), "encode" (FFmpeg + kiểm clip).
+  readonly onPhase?: (name: string, ms: number) => void;
+  // Gọi sau pha render, trước pha encode, khi khung PNG còn nguyên (bench băm khung ở đây; thời gian của hàm này không tính vào pha nào).
+  readonly onFrames?: (framesDir: string) => void | Promise<void>;
 }
 
 export interface RenderedSegment {
@@ -95,37 +103,31 @@ export async function renderSegment(options: RenderSegmentOptions): Promise<Rend
   rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
   try {
-    // Mô-đun ảo "okol-scenes": import tuyệt đối từng file cảnh. Mã cảnh tìm kia, react, remotion qua node_modules của gói này.
-    const genFile = path.join(workDir, "scenes.generated.ts");
-    writeFileSync(
-      genFile,
-      `${scenes.entries.map((file, i) => `import { Scene as Scene${i} } from ${JSON.stringify(file)};`).join("\n")}\nexport const SCENES = [${scenes.entries.map((_, i) => `Scene${i}`).join(", ")}];\n`,
-    );
-    const serveUrl = await bundle({
-      entryPoint: path.join(PACKAGE_DIR, "harness", "index.ts"),
-      rootDir: PACKAGE_DIR,
-      enableCaching: false,
-      webpackOverride: (config) => ({
-        ...config,
-        resolve: {
-          ...config.resolve,
-          alias: { ...(config.resolve?.alias as Record<string, string> | undefined), "okol-scenes": genFile },
-          modules: [path.join(PACKAGE_DIR, "node_modules"), ...(config.resolve?.modules ?? ["node_modules"])],
-        },
-      }),
-    });
+    const bundleStart = performance.now();
+    const sceneBundle =
+      (typeof options.sceneBundle === "function" ? await options.sceneBundle() : options.sceneBundle) ??
+      (await ensureSceneBundle({ entries: scenes.entries, projectDir: options.projectDir, ...(options.bundleDir === undefined ? {} : { bundleDir: options.bundleDir }) }));
+    options.onPhase?.("bundle", Math.round(performance.now() - bundleStart));
+    const serveUrl = sceneBundle.serveUrl;
+    const sceneKeys = scenes.entries.map((file) => sceneKey(options.projectDir, file));
+    const missing = sceneKeys.filter((key) => !sceneBundle.keys.includes(key));
+    if (missing.length > 0) throw new RenderError("RENDER_SCENE_MISSING", `gói chung không chứa cảnh ${missing.join(", ")}`);
     const framesDir = path.join(workDir, "frames");
+    const renderStart = performance.now();
     const rendered = await withTimeout(
       renderProbed({
         serveUrl,
         compositionId: SEGMENT_COMPOSITION_ID,
-        inputProps: { durationFrames: timeline.durationFrames, cues: timeline.cues, sceneFrames: scenes.sceneFrames },
+        inputProps: { durationFrames: timeline.durationFrames, cues: timeline.cues, sceneFrames: scenes.sceneFrames, scenes: sceneKeys },
         outputDir: framesDir,
         concurrency,
       }),
       options.timeoutMs ?? DEFAULT_RENDER_TIMEOUT_MS,
       `dựng khung phân đoạn ${spec.id}`,
     );
+    options.onPhase?.("render", Math.round(performance.now() - renderStart));
+    await options.onFrames?.(framesDir);
+    const encodeStart = performance.now();
     const boxesFile = `${options.outputFile.replace(/\.mp4$/, "")}.boxes.jsonl`;
     writeBoxesJsonl(boxesFile, rendered.boxes);
     // Remotion đặt tên element-<khung>.png, đệm số 0 theo số chữ số của khung cuối.
@@ -145,6 +147,7 @@ export async function renderSegment(options: RenderSegmentOptions): Promise<Rend
     if (frameCount !== timeline.durationFrames) {
       throw new RenderError("RENDER_CONCAT_COUNT", `clip ${spec.id} có ${frameCount} khung, timeline ghi ${timeline.durationFrames}`);
     }
+    options.onPhase?.("encode", Math.round(performance.now() - encodeStart));
     return { clipFile: options.outputFile, boxesFile, frameCount };
   } finally {
     rmSync(workDir, { recursive: true, force: true });
