@@ -2,11 +2,11 @@ id: WP-K1-05
 goal: "Có đoạn chuẩn 40 giây của video một viết bằng mã trên kit theo bảng phác đã duyệt, dựng được và qua mọi dòng máy của bảng chấm"
 milestone: K1
 lane: "A"
-depends: ["WP-K1-01", "WP-K1-03", "WP-K1-04", "WP-K1-N2", "WP-K1-N3", "WP-K1-N5"]
+depends: ["WP-K1-01", "WP-K1-03", "WP-K1-04", "WP-K1-N2", "WP-K1-N3", "WP-K1-N5", "WP-K1-N6", "WP-K1-N7"]
 owns: ["projects/v1/scenes/", "projects/v1/segments/", "projects/v1/project.lock.json", "projects/v1/review/k1-05.md"]
 reads: ["projects/v1/script.json", "projects/v1/board/", "projects/v1/timeline.json", "projects/v1/audio/", "projects/v1/art/", "packages/kit/", "packages/render/", "packages/verify/", "packages/contracts/", "docs/design.md", "docs/rubric.md", "docs/conventions.md", "build/human.md", "goldens/"]
 out_of_scope: ["sửa lời, bảng phác, giọng hay minh hoạ (đã duyệt hoặc đã gộp)", "sửa packages/kit, packages/render, packages/verify", "đổi ngưỡng", "chấm đẹp xấu (HG-K1-3)"]
-adr: null
+adr: "0020"               # cấp 30/11/2026 theo needs-decision: ghi phát hiện filter CSS trên lớp lớn làm lệch hash; ADR tại docs/adr/0020-<slug>.md
 context:
   - path: "projects/v1/board/"
     why: "bảng phác đã duyệt ở HG-K1-1: tableau, stages, focus, handoff, chữ thiết kế, nền sống ở mọi beat"
@@ -44,9 +44,10 @@ done:
   - "khung đầu và khung cuối mỗi ranh giới khớp handoff khai trong bảng phác"
   - "hai lần dựng trùng hash khung; dựng lần hai trúng đệm"
   - "projects/v1/review/k1-05.md liệt kê lệnh để tái tạo bản dựng 40 giây cho HG-K1-3"
+  - "ADR 0020 ghi phép thử: filter CSS trên lớp lớn làm lệch hash giữa hai lần dựng, lớp phủ trong SVG thì không"
   - "không file nào ngoài owns bị đổi"
 human_gate: "HG-K1-3: so cặp đoạn chuẩn (sau WP-K1-07)"
 max_returns: 2
 round: 1
 prior_review: null
-status: pending
+status: assigned

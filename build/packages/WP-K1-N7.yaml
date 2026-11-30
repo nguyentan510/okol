@@ -1,0 +1,36 @@
+id: WP-K1-N7
+goal: "Dòng cue của bảng chấm đo đúng mốc lời ở khung 0 của phân đoạn: vật đã hiện ở khung đầu được tính là đã tới"
+milestone: K1
+lane: "sequential"
+depends: []
+owns: ["packages/verify/metrics/", "docs/rubric.md"]
+reads: ["packages/verify/", "projects/v1/", "build/handoff/WP-K1-05.md", "docs/design.md", "okol.thresholds.json"]
+out_of_scope: ["đổi ngưỡng cue.*", "sửa projects/v1 hay bảng phác", "sửa packages/verify/src (WP-K1-N6)"]
+adr: null
+context:
+  - path: "build/handoff/WP-K1-05.md"
+    why: "mục 'Chưa chắc': moverFrames chỉ xét từ khung first + 1 nên mốc lời ở khung 0 luôn có lateBy >= 1; c1.s01 (man-hinh-hoi) muộn 1 khung, c1.s02 (hat-cat, giữ yên 4 khung cho handoff) muộn 5 khung, dù vật đã hiện ở khung 0"
+  - path: "docs/design.md"
+    why: "quy tắc: hình được tới sớm, không được tới muộn; vật đứng yên tại ranh giới để khớp handoff"
+env:
+  - "CI 6 job song song; không cần máy mục tiêu"
+ask_before:
+  - "cách sửa làm một ca hỏng hiện có của dòng cue thôi bắt được lỗi tới muộn"
+  - "cần đổi định dạng boxes.jsonl hay hợp đồng"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N7 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/verify test
+done:
+  - "vật đã hiện (có hộp) ở khung đầu phân đoạn được tính là đã tới cho mốc lời ở khung 0; ca đạt mới cho trường hợp này, kể cả vật giữ yên vài khung cho handoff"
+  - "mọi ca hỏng hiện có của dòng cue vẫn thoát 1; thêm ca hỏng: vật chưa hiện ở khung 0 mà mốc ở khung 0 thì vẫn báo muộn"
+  - "docs/rubric.md mô tả quy tắc mốc ở khung 0"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: assigned

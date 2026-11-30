@@ -41,4 +41,4 @@ human_gate: null
 max_returns: 2
 round: 2
 prior_review: "build/review/WP-K1-N5.md"
-status: returned
+status: merged
