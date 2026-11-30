@@ -5,7 +5,7 @@ Chỉ Orchestrator ghi file này.
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
 - **Gói đang chạy:** làn A `WP-K0-04` (nhánh `wp/k0-04`, cùng phiên con Builder làn A); làn B trống; làn C trống (chờ điểm chờ 0 cho `WP-K0-07`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** duyệt và gộp từng gói của ba làn; giao `WP-K0-04` khi làn A xong `WP-K0-03`. `WP-K0-07` chặn bởi điểm chờ 0 (tài khoản model, điều khoản). `WP-K0-08` sau 03, 04, 05.
+- **Việc kế tiếp:** duyệt và gộp từng gói của ba làn; giao `WP-K0-04` khi làn A xong `WP-K0-03`. `WP-K0-07` chặn bởi mục "Xác nhận điều khoản" của điểm chờ 0 (các mục khác đã điền qua pull request #8). `WP-K0-08` sau 03, 04, 05.
 
 ## Quyền và cách thực thi
 
@@ -13,7 +13,7 @@ Chỉ Orchestrator ghi file này.
 - **Thực thi song song:** phiên chính là Orchestrator. Builder và Reviewer chạy trong phiên con riêng trên môi trường "okol", mỗi gói một nhánh `wp/k<mốc>-<nn>` và một pull request; Reviewer là phiên con mới cho mỗi pull request. Gói tuần tự có thể chạy trong phiên chính.
 - **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; phiên con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`). Các phiên con tạo trước quyết định này chạy Opus 5.5 và được để chạy tới hết gói.
 - **Vòng đời phiên con:** tối đa 3 phiên Builder và 1 phiên Reviewer mỗi gói chạy cùng lúc. Lưu trữ (archive) phiên Reviewer ngay khi gói gộp; phiên Builder khi gói gộp và làn của nó không còn gói kế tiếp ngay. Chi phí của mỗi phiên ghi vào `build/ledger.jsonl` lúc lưu trữ. (Chủ dự án đồng ý 30/11/2026.)
-- **Máy mục tiêu:** phiên con không phải máy mục tiêu; phép đo hiệu năng và bản dựng nghiệm thu chờ máy của chủ dự án.
+- **Máy mục tiêu:** container cloud (4 lõi, 15 GB RAM, không GPU, Docker có nhưng phải tự chạy `dockerd`), theo chọn của chủ dự án; máy local của chủ dự án (4 lõi, 16 GB) là dự phòng. Mỗi lần đo ghi `lscpu` và `free`; hai lần đo lệch đáng kể thì chuyển sang máy local.
 
 ## K0: thứ tự giao
 
