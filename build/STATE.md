@@ -33,6 +33,7 @@ Chỉ Orchestrator ghi file này.
 - Bộ quét import của `@okol/store` đọc bằng văn bản; digest Docker mặc định là hash `Dockerfile`, `WP-K0-08` truyền digest thật (review `WP-K0-05`).
 - Cách viết mốc `at` do `@okol/voice` tự đặt; gói định nghĩa đặc tả phân đoạn phải khớp (review `WP-K0-06`). Giọng tiếng Việt thật, Whisper: cần kiểm chứng.
 - Lint của kit chưa bắt `Math["random"]()`, `globalThis.fetch(...)`, `const f = fetch` (review `WP-K0-03`). `test:determinism` của kit chưa vào CI. Giấy phép GSAP: HG-K0-1.
+- Bảng gắn diễn viên với mốc lời chưa có hợp đồng; vào hợp đồng bảng phác ở K1. Ngưỡng `determinism.*`, `motion.*` còn null; ca thử của `@okol/verify` dùng giá trị riêng (review `WP-K0-04`).
 - `ROOT_OWNED_DIRS` cài cứng `tools/`; CI chưa chạy trong ảnh Docker; ADR 0001 ghi sai số ca thử (review `WP-K0-01`).
 
 ## Ước lượng
