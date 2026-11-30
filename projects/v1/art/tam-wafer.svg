@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs><linearGradient id="anh-wafer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6c4e0"/><stop offset="1" stop-color="#6d7fa8"/></linearGradient></defs>
+  <g id="tam-wafer">
+    <circle id="dia-wafer" cx="120" cy="120" r="108" fill="url(#anh-wafer)"/>
+    <circle id="vien-wafer" cx="120" cy="120" r="108" fill="none" stroke="#e9eefb" stroke-width="3"/>
+    <rect id="khia-dinh-huong" x="108" y="222" width="24" height="6" rx="3" fill="#0000" stroke="#e9eefb" stroke-width="1"/>
+    <path id="vet-sang" d="M50 70 q30 -40 90 -42" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "actors": [
+    { "id": "man-hinh-hoi", "parts": ["khung-may", "man-hinh", "bong-hoi", "bong-tra-loi", "nut-gui"] },
+    { "id": "bai-bien", "parts": ["bau-troi", "nang", "may", "may-1", "may-2", "chim", "chim-1", "chim-2", "bien", "song", "song-1", "song-2", "cat-bai"] },
+    { "id": "hat-cat", "parts": ["than-hat", "mat-sang", "mat-toi", "dom-sang"] },
+    { "id": "tam-wafer", "parts": ["dia-wafer", "vien-wafer", "vet-sang"] },
+    { "id": "mach-khac", "parts": ["nen-mach", "lop-1", "lop-2", "lop-3"] },
+    { "id": "phong-sach", "parts": ["tuong", "san", "den-vang", "nguoi-do-trang", "nguoi-1", "nguoi-2"] },
+    { "id": "cong-tac", "parts": ["nen-luoi", "o-bat", "o-tat"] },
+    { "id": "con-chip", "parts": ["chan-chip", "vo-chip", "loi-chip"] },
+    { "id": "bo-mach", "parts": ["tam-mach", "duong-mach", "o-chip", "tu-dien"] },
+    { "id": "gia-may-chu", "parts": ["khung-gia", "ngan-may", "ngan-1", "ngan-2", "ngan-3", "ngan-4", "ngan-5", "den-nhay"] },
+    { "id": "trung-tam-du-lieu", "parts": ["bau-troi", "nang", "mat-dat", "toa-nha", "hang-gia", "xe-tai", "thung-xe", "dau-xe", "banh-sau", "banh-truoc"] },
+    { "id": "cap-quang", "parts": ["soi-cap", "loi-sang", "xung-sang"] },
+    { "id": "man-hinh-tra-loi", "parts": ["khung-may", "man-hinh", "bong-tra-loi", "dau-hieu-xong"] }
+  ]
+}

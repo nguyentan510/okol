@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 80" width="640" height="80">
+  <g id="cap-quang">
+    <path id="soi-cap" d="M0 40 C120 10 200 70 320 40 S520 10 640 40" fill="none" stroke="#5a6478" stroke-width="10" stroke-linecap="round"/>
+    <path id="loi-sang" d="M0 40 C120 10 200 70 320 40 S520 10 640 40" fill="none" stroke="#bfe6ff" stroke-width="3" stroke-linecap="round"/>
+    <circle id="xung-sang" cx="120" cy="30" r="8" fill="#ffffff"/>
+  </g>
+</svg>
