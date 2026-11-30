@@ -6,6 +6,7 @@ depends: ["WP-K0-02"]
 owns: ["packages/verify/"]
 reads: ["packages/contracts/", "fixtures/demo/"]
 out_of_scope: ["bảng chấm đầy đủ (K1)"]
+adr: "0006"  # số ADR Orchestrator cấp; ADR của gói đặt tại docs/adr/0006-<slug>.md
 verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
   - pnpm install --frozen-lockfile
   - pnpm test

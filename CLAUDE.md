@@ -27,6 +27,7 @@ Orchestrator truyền đúng model và effort khi tạo phiên con Builder hoặ
 5. Phép đo hiệu năng và bản dựng nghiệm thu chỉ chạy trên máy mục tiêu, lần lượt, qua khoá máy.
 6. Bị trả lại quá `max_returns` thì dừng; Orchestrator chia lại gói hoặc mở điểm chờ người.
 7. Mọi thứ ghi "cần kiểm chứng" trong thiết kế phải được trả lời bằng phép thử, không bằng suy đoán. Kết quả ghi vào `docs/adr/`.
+8. Số ADR do Orchestrator cấp trong trường `adr` của file gói. Builder chỉ dùng đúng số đó; gói cần thêm ADR thì xin số mới, không tự chọn.
 
 ## Dừng và hỏi chủ dự án khi
 
