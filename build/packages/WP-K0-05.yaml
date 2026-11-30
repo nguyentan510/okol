@@ -6,7 +6,11 @@ depends: ["WP-K0-02"]
 owns: ["packages/store/"]
 reads: ["packages/contracts/", "fixtures/demo/", "docs/design.md (mục Vân tay phân đoạn)"]
 out_of_scope: ["hợp đồng", "CLI", "dựng hình"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-05 --base main
 done:
   - "đổi từng loại đầu vào thì đúng tập phân đoạn bị đánh dấu cũ"
   - "ngắt tiến trình giữa lúc ghi không để lại file hỏng"

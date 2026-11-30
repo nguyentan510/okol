@@ -6,7 +6,11 @@ depends: ["WP-K0-06", "WP-K0-07", "WP-K0-08"]
 owns: ["bench/", "docs/k0-report.md"]
 reads: ["mọi packages/"]
 out_of_scope: ["sửa module; lỗi tìm thấy thành gói sửa riêng"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-09 --base main
 done:
   - "báo cáo có khung/giây, RAM đỉnh theo thời gian, chi phí cố định mỗi phân đoạn với concurrency 2, 3, 4, ghi dưới khoá máy"
   - "ngắt tiến trình rồi chạy tiếp không dựng lại phân đoạn đã xong"

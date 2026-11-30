@@ -6,7 +6,11 @@ depends: ["WP-K0-02"]
 owns: ["packages/agents/"]
 reads: ["packages/contracts/"]
 out_of_scope: ["tự chuyển đường", "provider thứ hai"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-07 --base main
 done:
   - "providers.json không chứa khoá hay token"
   - "một lời gọi theo hợp đồng mẫu trả ok"

@@ -6,7 +6,11 @@ depends: ["WP-K0-02"]
 owns: ["packages/verify/"]
 reads: ["packages/contracts/", "fixtures/demo/"]
 out_of_scope: ["bảng chấm đầy đủ (K1)"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-04 --base main
 done:
   - "bắt đủ các khung lỗi cài sẵn trên fixtures"
   - "không báo sai trên fixtures sạch"

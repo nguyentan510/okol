@@ -6,7 +6,11 @@ depends: ["WP-K0-02"]
 owns: ["packages/voice/"]
 reads: ["packages/contracts/", "fixtures/demo/"]
 out_of_scope: ["căn chỉnh cưỡng bức"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-06 --base main
 done:
   - "mọi mốc có số khung nguyên"
   - "tổng mẫu bằng tổng khung nhân 1600"

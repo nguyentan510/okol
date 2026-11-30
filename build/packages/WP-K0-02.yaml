@@ -6,7 +6,11 @@ depends: ["WP-K0-01"]
 owns: ["packages/contracts/", "fixtures/demo/"]
 reads: ["docs/design.md (mục Hợp đồng dữ liệu, Kiến trúc)"]
 out_of_scope: ["hiện thực module nào khác"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-02 --base main
 done:
   - "mỗi hợp đồng có một ca đạt và một ca hỏng"
   - "fixtures/demo qua kiểm"

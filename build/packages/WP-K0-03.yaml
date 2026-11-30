@@ -6,7 +6,11 @@ depends: ["WP-K0-02"]
 owns: ["packages/kit/"]
 reads: ["packages/contracts/", "fixtures/demo/"]
 out_of_scope: ["cảnh của dự án video"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @okol/<tên> test
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-03 --base main
 done:
   - "cảnh thường cho cùng hash PNG ở concurrency 1 và 3"
   - "mỗi API thử (@remotion/gsap, nhoè chuyển động) có kết quả đạt/hỏng trong docs/adr kèm đường lùi"

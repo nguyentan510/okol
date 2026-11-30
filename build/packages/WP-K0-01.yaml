@@ -6,7 +6,12 @@ depends: []
 owns: ["./ (gốc repo)", "build/", ".github/"]
 reads: ["docs/design.md", "docs/plan.md"]
 out_of_scope: ["hợp đồng", "mã sản phẩm"]
-verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm smoke:render
+  - pnpm check:owns -- --package WP-K0-01 --base main
 done:
   - "CI dựng một composition trống đúng số khung"
   - "lệnh kiểm 'diff nằm trong owns' bắt được ca vi phạm cài sẵn"
