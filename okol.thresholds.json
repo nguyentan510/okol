@@ -5,8 +5,8 @@
   "concat": { "maxFrameDrift": 0 },
   "edit": { "segmentsRerenderedPerBeatEdit": 1, "voiceGroupsRereadPerBeatEdit": 1 },
   "audio": { "targetLufs": -14, "truePeakDbtp": -1, "voiceOverMusicDb": 12 },
-  "motion": { "maxIdleSeconds": null, "maxSimultaneousMovers": null, "minCarryRatio": null },
-  "determinism": { "relaxedMinGridSsim": null, "relaxedMaxPixelDiff": null },
+  "motion": { "maxIdleSeconds": 2, "maxSimultaneousMovers": 5, "minCarryRatio": 0.75 },
+  "determinism": { "relaxedMinGridSsim": 0.98, "relaxedMaxPixelDiff": 16 },
   "downgrade": { "milestoneMaxShare": null, "breakerMaxShare": null },
   "product": { "maxReturnsPerSegment": 2 }
 }

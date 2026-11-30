@@ -1,0 +1,44 @@
+id: WP-K1-06
+goal: "Có hai cảnh vàng độc lập với đề tài, quá trình và so sánh, viết bằng mã trên kit, qua mọi dòng máy của bảng chấm"
+milestone: K1
+lane: "C"
+depends: ["WP-K1-01", "WP-K1-N3", "WP-K1-N2"]
+owns: ["goldens/qua-trinh/", "goldens/so-sanh/"]
+reads: ["packages/kit/", "packages/verify/", "packages/render/", "packages/contracts/", "fixtures/demo/", "docs/design.md", "docs/rubric.md", "docs/conventions.md"]
+out_of_scope: ["sửa packages/kit, packages/verify, packages/render", "nội dung đề tài chip AI của projects/v1", "chấm đẹp xấu"]
+adr: null
+context:
+  - path: "docs/design.md"
+    why: "mục 'Cảnh bằng mã (K1–K2)': năm ràng buộc máy kiểm; sáu cảnh vàng làm vốn cho ngữ pháp"
+  - path: "docs/rubric.md"
+    why: "các dòng máy và lệnh node packages/verify/metrics/cli.ts <dòng>; dòng nào cần ngưỡng còn null thì ghi rõ"
+  - path: "fixtures/demo/"
+    why: "mẫu đặc tả phân đoạn 2.0, bảng phác board.segment và file cảnh export const Scene"
+  - path: "docs/adr/0005-kit-san-khau-va-spike-api.md"
+    why: "API kit và lưu ý HtmlInCanvasMotionBlur: useCurrentFrame trong phần tử con"
+env:
+  - "dựng chức năng trong container của Builder; không đo hiệu năng"
+  - "concurrency dựng khung mặc định 4"
+ask_before:
+  - "cần một API mới trong kit"
+  - "một dòng máy không chạy được trên cảnh vàng vì thiếu dữ liệu hợp đồng"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-06 --base origin/main
+extra_checks:
+  - "lệnh dựng hai cảnh vàng và chạy mọi dòng máy của docs/rubric.md trên boxes.jsonl của chúng (ghi đúng lệnh trong handoff)"
+  - "pnpm --filter @okol/kit run lint-scenes trên goldens/ (hoặc lệnh lint cảnh tương đương, ghi trong handoff)"
+done:
+  - "mỗi cảnh vàng có đặc tả phân đoạn 2.0, bảng phác board.segment, timeline giả và mã cảnh export const Scene; chỉ import từ kit, react, remotion"
+  - "lint cảnh của kit thoát 0 trên cả hai cảnh"
+  - "mọi dòng máy có ngưỡng thoát 0 trên cả hai cảnh; dòng còn ngưỡng null ghi số đo thô trong handoff"
+  - "phép thử slide bản máy: khung cuối của mỗi cảnh không chứa mọi hộp data-box xuất hiện trong cảnh (kiểm bằng boxes.jsonl)"
+  - "hai lần dựng trùng hash khung"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: pending
