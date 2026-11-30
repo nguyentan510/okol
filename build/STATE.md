@@ -3,9 +3,9 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
-- **Gói đang chạy:** `WP-K0-02` (phiên con Builder, nhánh `wp/k0-02`); `WP-K0-N1` (phiên con Builder, nhánh `wp/k0-n1`), song song vì không chung `owns`.
-- **Gói đã gộp:** `WP-K0-01` (pull request #2, 30/11/2026; Reviewer đạt, CI xanh).
-- **Việc kế tiếp:** Reviewer duyệt `WP-K0-02` và `WP-K0-N1`; gộp; mở ba làn K0. Song song: chủ dự án hoàn tất điểm chờ 0.
+- **Gói đang chạy:** `WP-K0-02` (phiên con Builder, nhánh `wp/k0-02`).
+- **Gói đã gộp:** `WP-K0-01` (pull request #2), `WP-K0-N1` (pull request #3); cả hai Reviewer đạt, CI xanh, 30/11/2026.
+- **Việc kế tiếp:** Reviewer duyệt `WP-K0-02`; gộp; mở ba làn K0. Song song: chủ dự án hoàn tất điểm chờ 0.
 
 ## Quyền và cách thực thi
 
@@ -20,6 +20,15 @@ Chỉ Orchestrator ghi file này.
 3. `WP-K0-08` (làn A, sau 03, 04, 05).
 4. `WP-K0-09` (tích hợp, máy mục tiêu, sau 06, 07, 08).
 5. Điểm chờ người: chủ dự án duyệt `docs/k0-report.md`.
+
+## Quy tắc Orchestrator rút ra
+
+- Không thu hẹp `owns` của một gói khi nhánh của nó đang mở: `check:owns` đọc `owns` từ `main`, nên nhánh đó sẽ bị báo vi phạm. Chỉ sửa file gói khi gói chưa giao hoặc đã gộp.
+
+## Việc hoãn từ review
+
+- `check:owns` nên bắt buộc hoặc cảnh báo khi thiếu `--base` (review `WP-K0-N1`).
+- `ROOT_OWNED_DIRS` cài cứng `tools/`; CI chưa chạy trong ảnh Docker; ADR 0001 ghi sai số ca thử (review `WP-K0-01`).
 
 ## Ước lượng
 
