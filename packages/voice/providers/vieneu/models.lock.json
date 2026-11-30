@@ -1,0 +1,8 @@
+{
+  "_ghi_chu": "Revision Hugging Face đã ghim cho VieNeu-TTS v3 Turbo và các thành phần đi kèm (docs/adr/0014-*.md). Đổi revision là đổi giọng: đo lại và tăng version provider.",
+  "models": [
+    { "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo", "revision": "61b85e3d937fbbacb387714180e8182823512523", "role": "tts" },
+    { "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae", "role": "codec" },
+    { "repo": "Systran/faster-whisper-medium", "revision": "08e178d48790749d25932bbc082711ddcfdfbc4f", "role": "whisper" }
+  ]
+}
