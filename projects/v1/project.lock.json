@@ -1,0 +1,179 @@
+{
+  "artifacts": [
+    {
+      "contract": null,
+      "fingerprint": "ca145f007e1fd880b6aa7fd7a2287bccceae61341a1ee032c927dd24914ddcf5",
+      "path": "art/bai-bien.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "254dc3f6701ce78ef78e5408420455d02459802c942f5e573a0bd0c5210b3a13",
+      "path": "art/bo-mach.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "786724b527b97878af5f81feccda05df941d52fe10e94d767cb76013ec470c7e",
+      "path": "art/cap-quang.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "fb2b0bf1c7a9887d47108c8bccfcbc3978e9b4065c8992a8f78766f17f601d35",
+      "path": "art/con-chip.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "1b84bdbc0d819a9ee950d6e7fb0e57f4b42f2ccbaf375b62b199aaa68a437619",
+      "path": "art/cong-tac.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "ec8edd5019ab186924ca9ffa79e674decd4ab6d824cb12efb2d69304d34d25ef",
+      "path": "art/gia-may-chu.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "b4200b6617e96409cf6bc5201920aeba91c7f38893a6a9cebcd204831f76abc0",
+      "path": "art/hat-cat.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "39fc4efae58aced21b52d0d52e51943f541b10caf8e39bfc41695e17f06e7ea8",
+      "path": "art/mach-khac.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "ae6e0cd96381e08071b22caddfa6bf2bab49466cfd2fd0d2b50823ddd1096b38",
+      "path": "art/man-hinh-hoi.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "799cc62e815ea1e30045d24ff0332d26c0107eba0b1ac953472016d084baca07",
+      "path": "art/man-hinh-tra-loi.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "80a763340612bcdd86eaf67ef9f84534756e496f711975d7db578eb030a0987b",
+      "path": "art/phong-sach.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "7906c887a66289cde8e553fa314f612194e5821b542f19ca8a3e493540b91f0b",
+      "path": "art/tam-wafer.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "b4cd302fdda6fe8123b5ca7bd043ccf89239ef0a5c3b8789eb40d4e2b6b66a09",
+      "path": "art/trung-tam-du-lieu.svg"
+    },
+    {
+      "contract": null,
+      "fingerprint": "13aa15b97818e6f610efba52bce065d58bdc22802f99aa8ec8e2e0b4aa980b32",
+      "path": "audio/c1.g01.t01.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "f9394e99fba2f9f049dc5c48cd98762e6fdc173d9d8706ab782c41ac2e169977",
+      "path": "audio/c1.g01.t02.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "c5add35ddaf37c9b9e7259fe2c6fc20f1150b683d9c5daecb16ba8784104d05a",
+      "path": "audio/c1.g02.t01.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "b6d80f837209c1896b1c7890b92dc629139834aba3731432faf710cc6beec0d0",
+      "path": "audio/c1.g02.t02.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "281d3869e9eb3f47940f300cc57230eecaec69886924704abc912c41ff993543",
+      "path": "audio/c1.g03.t01.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "7d6d8ebadcfb87653cd46c952f8c450882169ae3b2095e71a97e22c9d3e75c7d",
+      "path": "audio/c1.g03.t02.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "a77356854a41476e92fed823c32c96d52aa8e14e561db8505daaa8d548ed4d0b",
+      "path": "audio/c1.g04.t01.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "1947d86b900d2cfe527f51bccd6bcbecfd572cb2714d30647534ffff6e4cae8f",
+      "path": "audio/c1.g04.t02.wav"
+    },
+    {
+      "contract": null,
+      "fingerprint": "71b72a0f305f6f10fc3e2aa1392dfd8328daba15932dc9b126781870f56acefd",
+      "path": "audio/c1.g05.t01.wav"
+    },
+    {
+      "contract": {
+        "name": "project.brief",
+        "version": "1.0"
+      },
+      "fingerprint": "7a1a0e405e35d0fd58f89f3a51980e27e31bbceae11b4d1359efb67445961483",
+      "path": "brief.json"
+    },
+    {
+      "contract": null,
+      "fingerprint": "7f8f9373f71e8fdbb793912e242a7bb9aaee4a5c8230eef728c82c59f6fe693a",
+      "path": "clips/c1.s01.mp4"
+    },
+    {
+      "contract": null,
+      "fingerprint": "e71a6b14227ed02764416637fbb0c89543fffd14ba0adb07913f0bbe68491187",
+      "path": "clips/c1.s02.mp4"
+    },
+    {
+      "contract": null,
+      "fingerprint": "82986e66fad4e77ee2e93ce29f55943e1ee0037a3a0102f4c4f1a35f9267e437",
+      "path": "clips/c1.s03.mp4"
+    },
+    {
+      "contract": {
+        "name": "script",
+        "version": "1.0"
+      },
+      "fingerprint": "c2fee883e86fa59a319d9bc4782aac620fde61c2dea19caa1a8fa02e9e327037",
+      "path": "script.json"
+    },
+    {
+      "contract": {
+        "name": "segment.spec",
+        "version": "2.0"
+      },
+      "fingerprint": "3e1132f432d88dd49b8106ddfdf4ba780a3ed945649f840bcc900e533abd1db9",
+      "path": "segments/c1.s01.json"
+    },
+    {
+      "contract": {
+        "name": "segment.spec",
+        "version": "2.0"
+      },
+      "fingerprint": "09b228dbd550c87ef6ef975c099634070f36fe492c89c907b8227e92e7831b3c",
+      "path": "segments/c1.s02.json"
+    },
+    {
+      "contract": {
+        "name": "segment.spec",
+        "version": "2.0"
+      },
+      "fingerprint": "a95110fa92aab5b8f1396364c396bc3ad0043931f357a35a5c54df050a929d8f",
+      "path": "segments/c1.s03.json"
+    },
+    {
+      "contract": {
+        "name": "timeline",
+        "version": "1.0"
+      },
+      "fingerprint": "e7affcdaf60014e78e4d310c8c80558d5ca49531b6cc1590f1f3d99ce295d992",
+      "path": "timeline.json"
+    }
+  ],
+  "gates": [],
+  "project": "v1"
+}

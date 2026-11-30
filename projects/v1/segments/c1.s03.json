@@ -1,0 +1,31 @@
+{
+  "id": "c1.s03",
+  "beats": [
+    "c1.b07",
+    "c1.b08",
+    "c1.b09"
+  ],
+  "tableau": "Máy quay thu phóng ra từ con chip: bo mạch, giá máy chủ, trung tâm dữ liệu; rồi quay ngược về màn hình điện thoại với câu trả lời",
+  "scenes": [
+    {
+      "id": "c1.s03.sc1",
+      "kind": "code",
+      "determinism": "exact",
+      "entry": "scenes/c1.s03/sc1.tsx",
+      "template": null,
+      "frames": null
+    }
+  ],
+  "handoffIn": {
+    "pose": "chip-giua-khung"
+  },
+  "handoffOut": null,
+  "assets": [
+    "art/con-chip.svg",
+    "art/bo-mach.svg",
+    "art/gia-may-chu.svg",
+    "art/trung-tam-du-lieu.svg",
+    "art/cap-quang.svg",
+    "art/man-hinh-tra-loi.svg"
+  ]
+}
