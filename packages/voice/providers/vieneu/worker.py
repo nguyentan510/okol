@@ -6,16 +6,31 @@ Dòng đầu tiên worker gửi là `{"ready": true, ...}` sau khi nạp model.
 Model và đệm tải về nằm ngoài repo: biến môi trường HF_HOME do bên gọi đặt.
 """
 import json
+import os
 import sys
 import time
 
 import numpy as np
+
+from fetch_models import pinned, ref_file
+
+
+def check_pinned_revisions() -> None:
+    """Từ chối chạy khi model trong đệm không phải revision đã ghim (models.lock.json); sau đó chạy offline."""
+    for m in pinned(["tts", "codec"]):
+        ref = ref_file(m["repo"])
+        got = ref.read_text().strip() if ref.exists() else None
+        if got != m["revision"]:
+            raise SystemExit(f'revision {m["repo"]} là {got}, cần {m["revision"]}: chạy fetch_models.py')
+    os.environ["HF_HUB_OFFLINE"] = "1"
 
 
 def main() -> None:
     voice = sys.argv[1] if len(sys.argv) > 1 else "Minh Quân"
     precision = sys.argv[2] if len(sys.argv) > 2 else "fp32"
     from importlib.metadata import version
+
+    check_pinned_revisions()
 
     from vieneu import Vieneu
 
