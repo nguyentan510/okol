@@ -3,9 +3,9 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
-- **Gói đang chạy:** làn A `WP-K0-08` (nhánh `wp/k0-08`, cùng phiên con Builder làn A); gói tuần tự `WP-K0-N2` (siết CI, nhánh `wp/k0-n2`, phiên con Builder mới) chạy song song vì không chung `owns`; làn B trống; làn C trống (chờ điểm chờ 0 cho `WP-K0-07`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
-- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** duyệt và gộp từng gói của ba làn; giao `WP-K0-04` khi làn A xong `WP-K0-03`. `WP-K0-07` đã mở khoá (điểm chờ 0 đủ bảy mục, chủ dự án xác nhận được chạy tự động bằng gói subscription); giao cho phiên con Builder làn C. `WP-K0-08` sau 03, 04, 05.
+- **Gói đang chạy:** gói tuần tự `WP-K0-N2` (siết CI, nhánh `wp/k0-n2`; Reviewer lần 2 đạt, chờ CI). Làn A, B, C trống. Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
+- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007); đều Reviewer đạt, CI xanh, 30/11/2026.
+- **Việc kế tiếp:** gộp `WP-K0-N2` khi CI xanh; rồi giao `WP-K0-09` (lát cắt dọc trên máy mục tiêu, ADR 0009) cho một phiên con Builder mới.
 
 ## Quyền và cách thực thi
 
@@ -36,6 +36,10 @@ Chỉ Orchestrator ghi file này.
 - Bảng gắn diễn viên với mốc lời chưa có hợp đồng; vào hợp đồng bảng phác ở K1. Ngưỡng `determinism.*`, `motion.*` còn null; ca thử của `@okol/verify` dùng giá trị riêng (review `WP-K0-04`).
 - Kết quả dò Claude qua gói subscription (ADR 0008): văn bản, schema, ảnh, web đạt; video, âm thanh không. Đường API chưa chạy thật. Số lần chạm giới hạn chưa có trong hợp đồng `ledger.entry` (review `WP-K0-07`).
 - `ROOT_OWNED_DIRS` cài cứng `tools/`; CI chưa chạy trong ảnh Docker; ADR 0001 ghi sai số ca thử (review `WP-K0-01`).
+
+- Segment spec v0 không ghi số khung mỗi cảnh: bộ dựng đòi `sceneFrames` cho phân đoạn nhiều cảnh, và `sceneFrames` chưa vào khoá đệm `clipKey`. Phải đưa vào hợp đồng và vân tay bằng gói tuần tự trước khi dựng phân đoạn thật đầu tiên (review `WP-K0-08`).
+- Quy ước `export const Scene` cho file cảnh do `WP-K0-08` đặt; ghi vào `docs/conventions.md` trước khi viết cảnh thật. Digest Docker trong khoá đệm là ảnh nền, chốt ở `WP-K0-09` (review `WP-K0-08`).
+- Spike của kit thoát 0 cả khi lệch; lint dựa mẫu chữ, lọt `const g = globalThis; g.fetch()` (review `WP-K0-N2`).
 
 ## Ước lượng
 

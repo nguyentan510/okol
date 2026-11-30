@@ -13,3 +13,6 @@
 {"date": "2026-11-30", "package": "WP-K0-07", "role": "builder", "model": "claude-sonnet-5-5", "costUsd": 2.0391, "contextTokens": 212689, "source": "child-session usage at archive"}
 {"date": "2026-11-30", "package": "WP-K0-04", "role": "reviewer", "model": "claude-sonnet-5-5", "costUsd": 0.3763, "contextTokens": 111896, "source": "child-session usage at archive"}
 {"date": "2026-11-30", "package": "WP-K0-04", "role": "reviewer-r2", "model": "claude-sonnet-5-5", "costUsd": 0.3454, "contextTokens": 93784, "source": "child-session usage at archive"}
+{"date":"2026-11-30","session":"reviewer-WP-K0-N2-r1","package":"WP-K0-N2","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.30,"result":"đạt (trước khi CI đỏ; cần duyệt lại phần sửa)"}
+{"date":"2026-11-30","session":"builder-lane-A","package":"WP-K0-03,WP-K0-04,WP-K0-08","role":"builder","model":"claude-sonnet-5-5","cost_usd":8.67,"result":"lưu trữ sau khi gộp WP-K0-08"}
+{"date":"2026-11-30","session":"reviewer-WP-K0-08","package":"WP-K0-08","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.34,"result":"đạt"}

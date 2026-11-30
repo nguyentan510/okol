@@ -1,0 +1,18 @@
+{
+  "id": "h264-high-cfr30",
+  "profileVersion": 1,
+  "container": "mp4",
+  "codec": "h264",
+  "codecProfile": "high",
+  "pixelFormat": "yuv420p",
+  "colorSpace": "bt709",
+  "colorRange": "tv",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 23,
+  "preset": "medium",
+  "bFrames": 0,
+  "gopFrames": 30,
+  "audio": false
+}
