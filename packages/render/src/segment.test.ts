@@ -54,9 +54,13 @@ test("resolveScenes: cảnh không phải mã, thiếu file, nhiều cảnh khô
   assert.ok(spec && template && multi);
   assert.deepEqual(resolveScenes(project.dir, spec, 30).sceneFrames, [30]);
   assert.throws(() => resolveScenes(project.dir, template, 60), /RENDER_SCENE_KIND/);
-  assert.throws(() => resolveScenes(project.dir, multi, 90), /RENDER_SCENE_MISSING/);
-  assert.throws(() => resolveScenes(project.dir, spec, 30, [10, 20]), /RENDER_SCENE_SPLIT/);
-  assert.throws(() => resolveScenes(project.dir, spec, 30, [29]), /RENDER_SCENE_SPLIT/);
+  assert.throws(() => resolveScenes(project.dir, multi, 92), /RENDER_SCENE_MISSING/);
+  // Tổng frames lệch timeline, hoặc nhiều cảnh mà một cảnh frames null: từ chối.
+  const split = { ...spec, scenes: [{ ...spec.scenes[0]!, frames: 10 }, { ...spec.scenes[0]!, id: "c2.s01.sc2", frames: 20 }] };
+  assert.deepEqual(resolveScenes(project.dir, split, 30).sceneFrames, [10, 20]);
+  assert.throws(() => resolveScenes(project.dir, split, 31), /RENDER_SCENE_SPLIT/);
+  assert.throws(() => resolveScenes(project.dir, { ...split, scenes: [{ ...split.scenes[0]!, frames: null }, split.scenes[1]!] }, 30), /RENDER_SCENE_SPLIT/);
+  assert.throws(() => resolveScenes(project.dir, { ...spec, scenes: [{ ...spec.scenes[0]!, frames: 29 }] }, 30), /RENDER_SCENE_SPLIT/);
 });
 
 test("dựng thật một phân đoạn: ffprobe đúng số khung và hồ sơ, boxes.jsonl từ cảnh bọc withBoxProbe", { timeout: 280_000 }, async () => {

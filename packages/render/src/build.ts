@@ -29,7 +29,6 @@ export interface BuildClipOptions {
   readonly dockerfile: string;
   readonly kitDir: string;
   readonly cache: ClipCache;
-  readonly sceneFrames?: readonly number[];
   readonly concurrency?: number;
   readonly timeoutMs?: number;
   // Nơi giữ gói webpack chung (xem ensureSceneBundle); mặc định <tmp>/okol-bundles.
@@ -84,7 +83,6 @@ export async function buildSegmentClip(options: BuildClipOptions): Promise<Built
       workDir: path.join(scratch, "work"),
       sceneBundle,
       ...(options.onPhase === undefined ? {} : { onPhase: options.onPhase }),
-      ...(options.sceneFrames === undefined ? {} : { sceneFrames: options.sceneFrames }),
       ...(options.concurrency === undefined ? {} : { concurrency: options.concurrency }),
       ...(options.timeoutMs === undefined ? {} : { timeoutMs: options.timeoutMs }),
     });

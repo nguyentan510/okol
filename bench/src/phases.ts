@@ -31,8 +31,7 @@ export interface PhaseResult {
 export async function measureSegment(project: SliceProject, segmentId: string, concurrency: number, profile: EncodeProfile, workDir: string): Promise<PhaseResult> {
   const spec = project.inputs.segments.find((s) => s.id === segmentId);
   const timeline = project.inputs.timeline.segments.find((s) => s.id === segmentId);
-  const sceneFrames = project.sceneFrames[segmentId];
-  if (spec === undefined || timeline === undefined || sceneFrames === undefined) throw new Error(`BENCH_UNKNOWN_SEGMENT: ${segmentId}`);
+  if (spec === undefined || timeline === undefined) throw new Error(`BENCH_UNKNOWN_SEGMENT: ${segmentId}`);
   const phases: Record<string, number> = {};
   const entries = project.inputs.segments.flatMap((s) => s.scenes.flatMap((sc) => (sc.kind === "code" && sc.entry !== null ? [path.resolve(project.dir, sc.entry)] : [])));
   const bundleStart = performance.now();
@@ -47,7 +46,6 @@ export async function measureSegment(project: SliceProject, segmentId: string, c
     profile,
     outputFile: clip,
     workDir,
-    sceneFrames,
     concurrency,
     sceneBundle,
     onPhase: (name, ms) => {

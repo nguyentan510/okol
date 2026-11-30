@@ -124,6 +124,17 @@ const ROWS: Row[] = [
     segments: ["c1.s02"],
   },
   {
+    name: "frames của một cảnh trong đặc tả (c1.s01, dời ranh giới cảnh, tổng không đổi): chỉ c1.s01",
+    change: (p) => {
+      p.editJson("segments/c1.s01.json", (spec) => {
+        spec.scenes[0].frames -= 1;
+        spec.scenes[1].frames += 1;
+      });
+      return { artifacts: ["segments/c1.s01.json"] };
+    },
+    segments: ["c1.s01"],
+  },
+  {
     name: "tư thế handoff giữa c1.s02 và c2.s01, đổi nhất quán ở cả hai đặc tả: c1.s02 và c2.s01",
     change: (p) => {
       p.editJson("segments/c1.s02.json", (spec) => {

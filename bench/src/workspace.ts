@@ -1,5 +1,5 @@
 // Dựng dự án đo trong out/bench/: bản sao fixtures/demo, bước giọng (provider giả) sinh lại timeline và take,
-// cộng mã cảnh của bench (fixtures không có mã cảnh) và đặc tả c1.s02 đổi từ "template" sang "code".
+// cộng mã cảnh của bench (hash khung chuẩn của lát cắt K0 gắn với mã này). Số khung mỗi cảnh lấy từ đặc tả của fixtures.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,8 +74,6 @@ const SCENES: Record<string, { beatId: string; caption: string; hue: number }[]>
 export interface SliceProject {
   readonly dir: string;
   readonly inputs: ProjectInputs;
-  // Số khung của từng cảnh theo phân đoạn (cảnh đầu = take đầu của phân đoạn nhiều cảnh).
-  readonly sceneFrames: Readonly<Record<string, readonly number[]>>;
   readonly voice: { readonly cacheHits: number; readonly cacheMisses: number; readonly takes: number; readonly durationFrames: number };
 }
 
@@ -85,19 +83,20 @@ export async function prepareProject(name = "project"): Promise<SliceProject> {
   mkdirSync(dir, { recursive: true });
   for (const entry of ["brief.json", "script.json", "segments", "art"]) cpSync(path.join(DEMO_DIR, entry), path.join(dir, entry), { recursive: true });
 
-  // Đổi c1.s02 sang cảnh bằng mã: renderer K0 từ chối cảnh "template" (RENDER_SCENE_KIND).
+  // Đặc tả của fixtures/demo giữ nguyên (cảnh bằng mã, `frames` mỗi cảnh theo segment.spec 2.0). Chỉ mã cảnh là của bench,
+  // để hash khung chuẩn của lát cắt K0 không phụ thuộc mã cảnh của fixtures.
   const specs = Object.keys(SCENES).map((id) => {
-    const file = path.join(dir, "segments", `${id}.json`);
-    const spec = SegmentSpecSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+    const spec = SegmentSpecSchema.parse(JSON.parse(readFileSync(path.join(dir, "segments", `${id}.json`), "utf8")));
     const scenes = SCENES[id] ?? [];
-    const patched = { ...spec, scenes: scenes.map((s, i) => ({ id: `${id}.sc${i + 1}`, kind: "code" as const, determinism: "exact" as const, entry: `scenes/${id}/sc${i + 1}.tsx`, template: null })) };
-    writeFileSync(file, `${JSON.stringify(patched, null, 2)}\n`);
+    if (spec.scenes.length !== scenes.length || spec.scenes.some((scene) => scene.kind !== "code" || scene.entry !== `scenes/${id}/sc${spec.scenes.indexOf(scene) + 1}.tsx`)) {
+      throw new Error(`BENCH_SPEC: đặc tả ${id} của fixtures/demo không khớp mã cảnh của bench`);
+    }
     for (const [i, scene] of scenes.entries()) {
       const sceneFile = path.join(dir, "scenes", id, `sc${i + 1}.tsx`);
       mkdirSync(path.dirname(sceneFile), { recursive: true });
       writeFileSync(sceneFile, sceneSource(scene.beatId, scene.caption, scene.hue));
     }
-    return patched;
+    return spec;
   });
 
   // Bước giọng: provider giả tất định → take WAV và timeline.json thật (không dùng timeline của fixtures).
@@ -110,20 +109,17 @@ export async function prepareProject(name = "project"): Promise<SliceProject> {
     outDir: dir,
   });
   const inputs = loadProjectInputs(dir);
-  const sceneFrames: Record<string, number[]> = {};
+  // Số khung mỗi cảnh đến từ đặc tả; tổng phải bằng timeline vừa sinh (renderSegment cũng kiểm, ở đây báo sớm).
   for (const segment of inputs.timeline.segments) {
-    const count = SCENES[segment.id]?.length ?? 1;
-    if (count === 1) sceneFrames[segment.id] = [segment.durationFrames];
-    else {
-      const first = segment.takes[0]?.durationFrames ?? 1;
-      sceneFrames[segment.id] = [first, segment.durationFrames - first];
-    }
+    const spec = inputs.segments.find((s) => s.id === segment.id);
+    const frames = spec?.scenes.map((scene) => scene.frames ?? segment.durationFrames) ?? [];
+    const total = frames.reduce((sum, n) => sum + n, 0);
+    if (total !== segment.durationFrames) throw new Error(`BENCH_FRAMES: ${segment.id} dài ${segment.durationFrames} khung, frames của các cảnh cộng ${total}`);
   }
   if (!existsSync(path.join(dir, "timeline.json"))) throw new Error("BENCH_VOICE: buildVoice không ghi timeline.json");
   return {
     dir,
     inputs,
-    sceneFrames,
     voice: { cacheHits: voice.cacheHits, cacheMisses: voice.cacheMisses, takes: voice.takes.length, durationFrames: voice.timeline.durationFrames },
   };
 }
