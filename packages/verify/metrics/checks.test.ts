@@ -5,7 +5,7 @@ import { BoardSegmentSchema, TimelineSchema } from "@okol/contracts";
 import type { BoardSegment } from "@okol/contracts";
 import type { BoxRow } from "../src/boxes.ts";
 import { actorCuesFromBoard, beatWindows, checkCarry, checkCue, checkCurve, checkFocus, checkRhythm, checkSound, checkStagger, checkText } from "./checks.ts";
-import { DEFAULT_PARAMS, REPO_ROOT, readBoxes, readJson } from "./lib.ts";
+import { REPO_ROOT, loadThresholds, paramsFrom, readBoxes, readJson } from "./lib.ts";
 import path from "node:path";
 
 const DEMO = path.join(REPO_ROOT, "fixtures/demo");
@@ -13,7 +13,7 @@ const FIXTURE_BOXES = path.join(REPO_ROOT, "packages/verify/metrics/fixtures/dem
 const timeline = TimelineSchema.parse(readJson(path.join(DEMO, "timeline.json")));
 const script = readJson<{ chapters: { beats: { id: string; text: string; say: string | null }[] }[] }>(path.join(DEMO, "script.json"));
 const beats = script.chapters.flatMap((c) => c.beats);
-const P = DEFAULT_PARAMS;
+const P = paramsFrom(loadThresholds().motion);
 const CUE_T = { maxFramesFromCue: 2, shareOfCuesWithin: 0.95, lateAllowed: false };
 
 function demo(id: string): { rows: BoxRow[]; board: BoardSegment; seg: (typeof timeline.segments)[number] } {
@@ -46,11 +46,14 @@ test("khớp lời: c2.s01 đạt; hình tới muộn 10 khung thì hỏng", () 
   assert.match(bad.failures.join("\n"), /CUE_LATE: ly-ca-phe/);
 });
 
-test("khớp lời: c1.s01 hỏng vì ly-ca-phe được mốc đầu beat gọi mà chỉ tới ở cảnh sau (bảng phác lệch mã cảnh)", () => {
+test("khớp lời: c1.s01 đạt khi ly-ca-phe gắn mốc đầu c1.b02; gắn lại mốc đầu c1.b01 (lệch mã cảnh) thì hỏng muộn 53 khung", () => {
   const { rows, board, seg } = demo("c1.s01");
-  const r = checkCue(rows, seg.cues, actorCuesFromBoard(board), CUE_T, P);
-  assert.equal(r.ok, false);
-  assert.equal(r.measures["worstLateFrames"], 53);
+  const ok = checkCue(rows, seg.cues, actorCuesFromBoard(board), CUE_T, P);
+  assert.equal(ok.ok, true);
+  assert.equal(ok.measures["worstLateFrames"], 0);
+  const bad = checkCue(rows, seg.cues, [{ actor: "ly-ca-phe", beatId: "c1.b01", wordIndex: 0 }], CUE_T, P);
+  assert.equal(bad.ok, false);
+  assert.equal(bad.measures["worstLateFrames"], 53);
 });
 
 test("khớp lời: diễn viên không bao giờ chuyển động là mốc chưa giải được", () => {

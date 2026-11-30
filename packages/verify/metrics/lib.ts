@@ -52,7 +52,7 @@ export function need<T>(value: T | null, key: string): T {
   return value;
 }
 
-// Tham số của số đo chưa có khoá trong okol.thresholds.json; giá trị đề xuất, chủ dự án chưa chốt (xem docs/adr/0016-*).
+// Ngưỡng điều chỉnh của số đo, đọc từ file ngưỡng (motion.*); chỉ đọc khi dòng dùng tới nó, để khoá null chỉ dừng dòng cần khoá đó.
 export interface Params {
   readonly staggerMinSpreadFrames: number;
   readonly curveMinRunFrames: number;
@@ -62,17 +62,18 @@ export interface Params {
   readonly visibleOpacity: number;
 }
 
-export const DEFAULT_PARAMS: Params = {
-  staggerMinSpreadFrames: 1,
-  curveMinRunFrames: 4,
-  curveMinSpeedVariation: 0.1,
-  textBaseFrames: 15,
-  textFramesPerWord: 8,
-  visibleOpacity: 0.5,
-};
+// Độ mờ tối thiểu để coi một vật là đang hiện; hằng số của phép đo, cùng giá trị cueTimings dùng ở WP-K0-04.
+export const VISIBLE_OPACITY = 0.5;
 
-export function loadParams(file?: string): Params {
-  return file === undefined ? DEFAULT_PARAMS : { ...DEFAULT_PARAMS, ...readJson<Partial<Params>>(file) };
+export function paramsFrom(motion: Thresholds["motion"]): Params {
+  return {
+    get staggerMinSpreadFrames() { return need(motion.staggerMinSpreadFrames, "motion.staggerMinSpreadFrames"); },
+    get curveMinRunFrames() { return need(motion.curveMinRunFrames, "motion.curveMinRunFrames"); },
+    get curveMinSpeedVariation() { return need(motion.curveMinSpeedVariation, "motion.curveMinSpeedVariation"); },
+    get textBaseFrames() { return need(motion.textBaseFrames, "motion.textBaseFrames"); },
+    get textFramesPerWord() { return need(motion.textFramesPerWord, "motion.textFramesPerWord"); },
+    visibleOpacity: VISIBLE_OPACITY,
+  };
 }
 
 const MOVE_EPS = 0.5;

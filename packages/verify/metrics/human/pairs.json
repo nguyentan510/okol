@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "note": "Repo chỉ lưu link, mốc khung (30 khung/giây, tính từ đầu clip tham chiếu) và hash sha256 của file đã tải; clip nằm ngoài repo (.cache/ hoặc máy chủ dự án). startFrame, endFrame, contentHash để null tới khi chủ dự án xem và tải clip.",
+  "note": "Repo chỉ lưu link và mốc khung (30 khung/giây, tính từ đầu clip tham chiếu); không tải clip, không có hash (HG-K1-4, 30/11/2026). Mốc mặc định 0:30–1:10, tức khung 900–2100, cho cả năm clip neo; so cặp xem trực tuyến.",
   "rows": [
     {
       "id": "reason",
@@ -60,41 +60,36 @@
       "id": "ref-01",
       "title": "On Hand BI: Skill, CLI, MCP server, Plugin: khác nhau ở đâu?",
       "link": "https://www.youtube.com/watch?v=En0cxooTY_E",
-      "startFrame": null,
-      "endFrame": null,
-      "contentHash": null
+      "startFrame": 900,
+      "endFrame": 2100
     },
     {
       "id": "ref-02",
       "title": "Mọt Công Nghệ: Nếu ngay bây giờ Nvidia 'sập' thì ai được hưởng lợi nhiều nhất?",
       "link": "https://www.youtube.com/watch?v=nP32w13OE4Y",
-      "startFrame": null,
-      "endFrame": null,
-      "contentHash": null
+      "startFrame": 900,
+      "endFrame": 2100
     },
     {
       "id": "ref-03",
       "title": "Mọt Công Nghệ: Google, OpenAI hay Anthropic: cuộc đua AI nghìn tỷ đô",
       "link": "https://www.youtube.com/watch?v=L17E8J8yreQ",
-      "startFrame": null,
-      "endFrame": null,
-      "contentHash": null
+      "startFrame": 900,
+      "endFrame": 2100
     },
     {
       "id": "ref-04",
       "title": "Đất: Sức Mạnh Của Claude?",
       "link": "https://www.youtube.com/watch?v=q7fKeP6S6Ds",
-      "startFrame": null,
-      "endFrame": null,
-      "contentHash": null
+      "startFrame": 900,
+      "endFrame": 2100
     },
     {
       "id": "ref-05",
       "title": "Đất: ElevenLabs: Giọng Đọc AI Tốt Nhất Hiện Nay?",
       "link": "https://www.youtube.com/watch?v=_muzyIA0594",
-      "startFrame": null,
-      "endFrame": null,
-      "contentHash": null
+      "startFrame": 900,
+      "endFrame": 2100
     }
   ]
 }

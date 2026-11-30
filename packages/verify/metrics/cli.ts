@@ -9,8 +9,8 @@ import { compareHashes, compareRelaxed } from "../src/compare.ts";
 import { actorCuesFromBoard, beatWindows, checkCarry, checkCue, checkCurve, checkFocus, checkRhythm, checkSound, checkStagger, checkText } from "./checks.ts";
 import type { SoundEvent, SpokenBeat, StaggerGroup } from "./checks.ts";
 import { checkAnchorFile, checkPairResult } from "./anchors.ts";
-import { MetricsError, loadParams, loadThresholds, need, readBoxes, readJson, result } from "./lib.ts";
-import type { MetricResult } from "./lib.ts";
+import { MetricsError, loadThresholds, paramsFrom, need, readBoxes, readJson, result } from "./lib.ts";
+import type { MetricResult, Params } from "./lib.ts";
 import type { ActorCue } from "../src/metrics.ts";
 
 export const ROW_NAMES = ["cue", "stagger", "rhythm", "curve", "sound", "focus", "carry", "text", "determinism", "anchors", "pair"] as const;
@@ -46,7 +46,7 @@ function segmentOf(flags: Map<string, string>): { timeline: Timeline["segments"]
 export function runRow(row: string, args: readonly string[]): MetricResult {
   const flags = parseFlags(args);
   const thresholds = (): ReturnType<typeof loadThresholds> => loadThresholds(flags.get("thresholds"));
-  const params = loadParams(flags.get("params"));
+  const params = (): Params => paramsFrom(thresholds().motion);
   const board = (): BoardSegment => BoardSegmentSchema.parse(readJson(required(flags, "board")));
   switch (row) {
     case "cue": {
@@ -57,10 +57,10 @@ export function runRow(row: string, args: readonly string[]): MetricResult {
         maxFramesFromCue: need(t.maxFramesFromCue, "cue.maxFramesFromCue"),
         shareOfCuesWithin: need(t.shareOfCuesWithin, "cue.shareOfCuesWithin"),
         lateAllowed: need(t.lateAllowed, "cue.lateAllowed"),
-      }, params);
+      }, params());
     }
     case "stagger":
-      return checkStagger(readBoxes(required(flags, "boxes")), readJson<StaggerGroup[]>(required(flags, "groups")), params);
+      return checkStagger(readBoxes(required(flags, "boxes")), readJson<StaggerGroup[]>(required(flags, "groups")), params());
     case "rhythm": {
       const t = thresholds().motion;
       return checkRhythm(readBoxes(required(flags, "boxes")), {
@@ -69,7 +69,7 @@ export function runRow(row: string, args: readonly string[]): MetricResult {
       });
     }
     case "curve":
-      return checkCurve(readBoxes(required(flags, "boxes")), params);
+      return checkCurve(readBoxes(required(flags, "boxes")), params());
     case "sound": {
       const t = thresholds().cue;
       return checkSound(readBoxes(required(flags, "boxes")), readJson<SoundEvent[]>(required(flags, "events")), {
@@ -86,11 +86,11 @@ export function runRow(row: string, args: readonly string[]): MetricResult {
       const { timeline } = segmentOf(flags);
       const sceneFrames = spec.scenes.length === 1 ? [timeline.durationFrames] : spec.scenes.map((s) => s.frames as number);
       const handoffs = (flags.get("handoffs") ?? "").split(",").filter((s) => s !== "").map(Number);
-      return checkCarry(readBoxes(required(flags, "boxes")), board().actors.map((a) => a.id), sceneFrames, handoffs, { minCarryRatio: need(thresholds().motion.minCarryRatio, "motion.minCarryRatio") }, params);
+      return checkCarry(readBoxes(required(flags, "boxes")), board().actors.map((a) => a.id), sceneFrames, handoffs, { minCarryRatio: need(thresholds().motion.minCarryRatio, "motion.minCarryRatio") }, params());
     }
     case "text": {
       const script = readJson<{ chapters: { beats: SpokenBeat[] }[] }>(required(flags, "script"));
-      return checkText(readBoxes(required(flags, "boxes")), board(), script.chapters.flatMap((c) => c.beats), params);
+      return checkText(readBoxes(required(flags, "boxes")), board(), script.chapters.flatMap((c) => c.beats), params());
     }
     case "determinism": {
       const a = required(flags, "a");

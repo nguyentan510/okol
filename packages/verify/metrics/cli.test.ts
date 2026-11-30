@@ -38,6 +38,12 @@ test("cue: thoát 0 trên c2.s01, thoát 1 khi hình tới muộn", () => {
   assert.match(bad.err, /CUE_LATE: ly-ca-phe/);
 });
 
+test("cue: c1.s01 thoát 0 sau khi bảng phác khớp mã cảnh (ly-ca-phe gắn mốc đầu c1.b02)", () => {
+  const ok = run("cue", ...common("c1.s01"));
+  assert.equal(ok.code, 0);
+  assert.equal(JSON.parse(ok.out).measures.worstLateFrames, 0);
+});
+
 test("rhythm: thoát 0 ở ngưỡng đề xuất; thoát 1 khi đứng yên quá lâu; thoát 2 khi ngưỡng còn null", () => {
   const ok = run("rhythm", "--boxes", boxes("c2.s01"), "--thresholds", CANDIDATE);
   assert.equal(ok.code, 0);
@@ -46,15 +52,34 @@ test("rhythm: thoát 0 ở ngưỡng đề xuất; thoát 1 khi đứng yên qu�
   const bad = run("rhythm", "--boxes", write("idle.boxes.jsonl", serializeBoxes(rows)), "--thresholds", CANDIDATE);
   assert.equal(bad.code, 1);
   const nulls = JSON.parse(readFileSync(CANDIDATE, "utf8")) as Record<string, unknown>;
-  nulls["motion"] = { maxIdleSeconds: null, maxSimultaneousMovers: null, minCarryRatio: null };
+  nulls["motion"] = { ...(nulls["motion"] as Record<string, unknown>), maxIdleSeconds: null, maxSimultaneousMovers: null, minCarryRatio: null };
   const unset = run("rhythm", "--boxes", boxes("c2.s01"), "--thresholds", write("nulls.json", JSON.stringify(nulls)));
   assert.equal(unset.code, 2);
   assert.match(unset.err, /METRICS_THRESHOLD_UNSET/);
 });
 
-test("focus và curve: thoát 0 trên c2.s01", () => {
+test("focus: thoát 0 trên c2.s01; thoát 1 khi tiêu điểm đứng yên", () => {
   assert.equal(run("focus", ...common("c2.s01")).code, 0);
+  // Cài lỗi: can-dien-tu (tiêu điểm của c2.b02) đứng yên suốt phân đoạn.
+  const still: BoxRow[] = Array.from({ length: 130 }, (_, f) => ({ frame: f, actor: "can-dien-tu", box: "art", x: 0, y: 0, w: 10, h: 10, opacity: 1 }));
+  const rows = [...readBoxes(boxes("c2.s01")).filter((r) => r.actor !== "can-dien-tu"), ...still];
+  const bad = run("focus", ...common("c2.s01").map((a) => (a === boxes("c2.s01") ? write("still.boxes.jsonl", serializeBoxes(rows)) : a)));
+  assert.equal(bad.code, 1);
+  assert.match(bad.err, /FOCUS_STILL: tiêu điểm can-dien-tu/);
+});
+
+test("curve: thoát 0 trên c2.s01; thoát 1 khi chuyển động đều; thoát 2 khi khoá còn null", () => {
   assert.equal(run("curve", "--boxes", boxes("c2.s01")).code, 0);
+  const linear: BoxRow[] = Array.from({ length: 12 }, (_, f) => ({ frame: f, actor: "a", box: "art", x: f * 10, y: 0, w: 10, h: 10, opacity: 1 }));
+  const file = write("linear.boxes.jsonl", serializeBoxes(linear));
+  const bad = run("curve", "--boxes", file);
+  assert.equal(bad.code, 1);
+  assert.match(bad.err, /CURVE_CONSTANT: a/);
+  const nulls = JSON.parse(readFileSync(CANDIDATE, "utf8")) as { motion: Record<string, unknown> };
+  nulls.motion["curveMinRunFrames"] = null;
+  const unset = run("curve", "--boxes", file, "--thresholds", write("curve-nulls.json", JSON.stringify(nulls)));
+  assert.equal(unset.code, 2);
+  assert.match(unset.err, /METRICS_THRESHOLD_UNSET.*curveMinRunFrames/);
 });
 
 test("carry: c1.s01 thoát 1 (không vật mang sang), thoát 0 khi khai handoff ở ranh giới 0", () => {
@@ -105,7 +130,13 @@ test("determinism: hash giống nhau thoát 0, một điểm ảnh khác thoát 
 
 test("anchors và pair: khuôn đủ bốn dòng người, mỗi dòng có neo; strict chờ người đánh dấu và tải", () => {
   assert.equal(run("anchors").code, 0);
-  const strict = run("anchors", "--strict", "true");
+  // HG-K1-4: năm neo cùng mốc 0:30–1:10 (khung 900–2100), không hash; strict thoát 0.
+  const pairs = JSON.parse(readFileSync(path.join(METRICS_DIR, "human/pairs.json"), "utf8")) as { anchors: { startFrame: number | null; endFrame: number | null; contentHash?: unknown }[] };
+  assert.equal(pairs.anchors.length, 5);
+  for (const a of pairs.anchors) assert.deepEqual([a.startFrame, a.endFrame, a.contentHash], [900, 2100, undefined]);
+  assert.equal(run("anchors", "--strict", "true").code, 0);
+  const unmarked = { ...pairs, anchors: pairs.anchors.map((a, i) => (i === 0 ? { ...a, endFrame: null } : a)) };
+  const strict = run("anchors", "--strict", "true", "--file", write("pairs-unmarked.json", JSON.stringify(unmarked)));
   assert.equal(strict.code, 1);
   assert.match(strict.err, /ANCHORS_UNMARKED/);
   const tpl = JSON.parse(readFileSync(path.join(METRICS_DIR, "human/pair-result.template.json"), "utf8")) as { results: { outcome: string | null }[] };
