@@ -36,11 +36,23 @@ Không chặn gói nào đang chạy; chặn việc dùng GSAP trong video phát
 
 - [x] Kit dùng `gsap` qua `@remotion/gsap` (thử ở `WP-K0-03`, đạt). Giấy phép GSAP ghi là dùng "no charge" theo điều khoản riêng của nhà phát hành. Chủ dự án đọc điều khoản hiện hành và xác nhận được dùng cho video của mình. Kết luận (được dùng / không, thay bằng `spring()` và `interpolate()`): được dùng (chủ dự án, 30/11/2026).
 
+## HG-K0-2: duyệt báo cáo K0
+
+Chặn: mở mốc K1. Không gói nào đang chạy. Mở ngày 30/11/2026; thời gian phản hồi cam kết 48 giờ.
+
+Vật phẩm: `docs/k0-report.md` (số đo đầy đủ), `docs/adr/0009-hash-khung-giua-container-va-may-muc-tieu.md`, `build/review/WP-K0-09.md`. Video lát cắt (265 khung, 8,83 giây, hình tròn và phụ đề) không commit; tái tạo bằng `node bench/src/cli.ts slice 3`.
+
+- [ ] **Qua K0?** Đi tiếp sang K1, đổi máy, hay giảm độ phức tạp cảnh:
+- [ ] **`concurrency` mặc định.** Chấp nhận mức 4 (27,7–28,9 khung/giây, RSS đỉnh 2.459 MB) khi máy không chạy việc khác? Đề xuất: chấp nhận. Nếu không, mức 3:
+- [ ] **Hash khung giữa máy.** Chấp nhận "trùng trong một loại container" để qua K0, hay bắt buộc chạy `hashes` và `kit-hashes` trên máy thứ hai (ví dụ máy local) trước? Đề xuất: chấp nhận cho K0, chạy trên máy local trước video phát hành đầu tiên:
+- [ ] **Gói sửa bundle dùng chung.** Mở trước K1? Gói webpack chiếm 59–70% thời gian mỗi phân đoạn. Đề xuất: mở:
+- [ ] **Đo lại với cảnh vàng.** Đo lại `concurrency` với hai cảnh vàng K1 trước khi chốt chính thức? Đề xuất: có, làm trong gói tích hợp K1:
+- [ ] **Xem video lát cắt.** Cần xem trước khi duyệt không? Cảnh không có thẩm mỹ cần chấm:
+
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 
 | Điểm | Mốc | Chủ dự án nhận | Câu hỏi |
 | --- | --- | --- | --- |
-| Duyệt báo cáo K0 | cuối K0 | `docs/k0-report.md` | Đi tiếp, đổi máy, hay giảm độ phức tạp cảnh |
 | Duyệt lời và bảng phác | K1 | Lời 40 giây, bảng phác mức xám | Đạt, hoặc ghi chú cụ thể |
 | Nghe giọng | K1 | File giọng 40 giây | Giọng này dùng được cho cả kênh không |
 | So cặp đoạn chuẩn | cuối K1 | Đoạn chuẩn cạnh clip neo, bốn dòng người chấm | Thắng, hoà hay thua ở từng dòng |
