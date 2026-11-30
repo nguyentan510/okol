@@ -3,8 +3,8 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
-- **Gói đang chạy:** làn A `WP-K0-04` (nhánh `wp/k0-04`, cùng phiên con Builder làn A); làn B trống; làn C trống (chờ điểm chờ 0 cho `WP-K0-07`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
-- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11); đều Reviewer đạt, CI xanh, 30/11/2026.
+- **Gói đang chạy:** làn A `WP-K0-08` (nhánh `wp/k0-08`, cùng phiên con Builder làn A); gói tuần tự `WP-K0-N2` (siết CI, nhánh `wp/k0-n2`, phiên con Builder mới) chạy song song vì không chung `owns`; làn B trống; làn C trống (chờ điểm chờ 0 cho `WP-K0-07`). Mỗi làn một phiên con Builder (Sonnet 5.5, medium).
+- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo); đều Reviewer đạt, CI xanh, 30/11/2026.
 - **Việc kế tiếp:** duyệt và gộp từng gói của ba làn; giao `WP-K0-04` khi làn A xong `WP-K0-03`. `WP-K0-07` đã mở khoá (điểm chờ 0 đủ bảy mục, chủ dự án xác nhận được chạy tự động bằng gói subscription); giao cho phiên con Builder làn C. `WP-K0-08` sau 03, 04, 05.
 
 ## Quyền và cách thực thi

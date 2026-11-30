@@ -1,0 +1,24 @@
+id: WP-K0-N2
+goal: "Siết CI và các lỗ hổng nhỏ còn lại từ review K0"
+milestone: K0
+lane: "sequential"
+depends: ["WP-K0-04"]
+owns: [".github/", "tools/check-owns/", "packages/verify/src/render.ts", "packages/verify/src/render.test.ts", "packages/kit/src/lint/", "packages/kit/package.json"]
+reads: ["build/review/", "docs/conventions.md"]
+out_of_scope: ["packages/render/", "packages/contracts/", "thay đổi hành vi khác của kit"]
+adr: "0010"  # số ADR Orchestrator cấp; ADR của gói đặt tại docs/adr/0010-<slug>.md
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-N2 --base origin/main
+done:
+  - "job CI có timeout-minutes (đề xuất 20) để một lần treo thành đỏ"
+  - "CI chạy kiểm tất định của kit (test:determinism) và spike API, hoặc ghi ADR vì sao không"
+  - "packages/verify đếm lõi bằng os.availableParallelism(); dưới taskset -c 0,1 các ca dựng của verify đạt"
+  - "check:owns thoát lỗi có mã khi thiếu --base, trừ khi có cờ rõ ràng cho chế độ thử tại máy"
+  - "lint của kit bắt Math[\"random\"](), globalThis.fetch(...), const f = fetch; có ca thử cho từng cách"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: assigned
