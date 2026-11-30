@@ -8,6 +8,22 @@ importers:
 
   .: {}
 
+  packages/agents:
+    dependencies:
+      '@okol/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@okol/store':
+        specifier: workspace:*
+        version: link:../store
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
   packages/contracts:
     dependencies:
       zod:
