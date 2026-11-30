@@ -1,0 +1,70 @@
+{
+  "segment": "c1.s02",
+  "tableau": "Hạt cát biến hình thành tấm wafer, mạch khắc lên mặt wafer rồi thu nhỏ vào con chip, và con chip đứng cạnh hạt cát ban đầu",
+  "actors": [
+    { "id": "hat-cat", "label": "Hạt cát từ phân đoạn trước, tan chảy thành vật liệu" },
+    { "id": "tam-wafer", "label": "Tấm wafer tròn, mỏng, óng ánh" },
+    { "id": "mach-khac", "label": "Các lớp mạch hiện dần trên mặt wafer, như thành phố thu nhỏ" },
+    { "id": "phong-sach", "label": "Nền nhà máy sạch: người mặc đồ trắng đi qua lại, đèn vàng" },
+    { "id": "cong-tac", "label": "Lưới công tắc nhỏ xíu bật tắt bên trong con chip" },
+    { "id": "con-chip", "label": "Một con chip đã cắt ra khỏi wafer, đóng vỏ" },
+    { "id": "nhan-vat-lieu", "label": "Chữ thiết kế nêu vật liệu biến đổi" },
+    { "id": "nhan-tung-lop", "label": "Chữ thiết kế nhấn cách khắc từng lớp" },
+    { "id": "nhan-vo-so", "label": "Chữ thiết kế nhấn độ nhiều của công tắc" },
+    { "id": "nhan-cung-nguyen-lieu", "label": "Chữ thiết kế nối hai bên của phép so sánh" }
+  ],
+  "poses": [
+    { "id": "hat-cat-giua-khung", "actor": "hat-cat", "description": "Hạt cát nằm yên ở giữa khung, phóng to chiếm phần lớn khung hình" },
+    { "id": "chip-giua-khung", "actor": "con-chip", "description": "Con chip nằm yên ở giữa khung, kích thước đầy đủ, ánh sáng đều" }
+  ],
+  "stages": [
+    {
+      "beatId": "c1.b03",
+      "placements": [
+        { "actor": "hat-cat", "zone": "left", "role": "dim" },
+        { "actor": "tam-wafer", "zone": "center", "role": "focus" },
+        { "actor": "nhan-vat-lieu", "zone": "top", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b04",
+      "placements": [
+        { "actor": "tam-wafer", "zone": "center", "role": "normal" },
+        { "actor": "mach-khac", "zone": "center", "role": "focus" },
+        { "actor": "phong-sach", "zone": "full", "role": "dim" },
+        { "actor": "nhan-tung-lop", "zone": "bottom-right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b05",
+      "placements": [
+        { "actor": "con-chip", "zone": "left", "role": "dim" },
+        { "actor": "cong-tac", "zone": "full", "role": "focus" },
+        { "actor": "nhan-vo-so", "zone": "top-right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b06",
+      "placements": [
+        { "actor": "hat-cat", "zone": "left", "role": "normal" },
+        { "actor": "con-chip", "zone": "right", "role": "focus" },
+        { "actor": "nhan-cung-nguyen-lieu", "zone": "bottom", "role": "normal" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "nhan-vat-lieu-b03", "actor": "nhan-vat-lieu", "beatId": "c1.b03", "text": "cát → silicon" },
+    { "id": "nhan-tung-lop-b04", "actor": "nhan-tung-lop", "beatId": "c1.b04", "text": "từng lớp một" },
+    { "id": "nhan-vo-so-b05", "actor": "nhan-vo-so", "beatId": "c1.b05", "text": "vô số" },
+    { "id": "nhan-cung-nguyen-lieu-b06", "actor": "nhan-cung-nguyen-lieu", "beatId": "c1.b06", "text": "cùng nguyên liệu" }
+  ],
+  "handoffIn": { "pose": "hat-cat-giua-khung" },
+  "handoffOut": { "pose": "chip-giua-khung" },
+  "cueBindings": [
+    { "id": "hat-cat-tan-chay", "actor": "hat-cat", "beatId": "c1.b03", "text": null, "occurrence": null, "pose": null },
+    { "id": "hien-tam-wafer", "actor": "tam-wafer", "beatId": "c1.b03", "text": "wafer", "occurrence": null, "pose": null },
+    { "id": "hien-lop-mach", "actor": "mach-khac", "beatId": "c1.b04", "text": "từng lớp mạch", "occurrence": null, "pose": null },
+    { "id": "bat-cong-tac", "actor": "cong-tac", "beatId": "c1.b05", "text": "công tắc", "occurrence": null, "pose": null },
+    { "id": "chip-tinh-toan", "actor": "con-chip", "beatId": "c1.b06", "text": "tính toán", "occurrence": null, "pose": "chip-giua-khung" }
+  ]
+}

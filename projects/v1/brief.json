@@ -1,0 +1,7 @@
+{
+  "project": "v1",
+  "title": "Hành trình của một con chip AI: từ hạt cát tới trung tâm dữ liệu",
+  "intent": "Video một: kể hành trình của một con chip AI bằng cảnh đổi theo bối cảnh và chuyển cảnh thu phóng, từ hạt cát, tấm wafer, bo mạch, giá máy chủ, trung tâm dữ liệu, tới câu trả lời trên màn hình người xem. Hiện mới có đoạn mở đầu khoảng 40 giây (đoạn chuẩn); các chương sau thêm ở K2.",
+  "audience": "Người xem phổ thông quan tâm công nghệ, không cần biết trước về chip.",
+  "targetDurationFrames": 1200
+}
