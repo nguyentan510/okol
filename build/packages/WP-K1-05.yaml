@@ -50,4 +50,4 @@ human_gate: "HG-K1-3: so cặp đoạn chuẩn (sau WP-K1-07)"
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged

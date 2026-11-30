@@ -3,9 +3,9 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
-- **Gói đang chạy:** đợt 2 K1: `WP-K1-N2`, `WP-K1-01`, `WP-K1-02` (giao 12:47 UTC). Đợt 1 đã gộp: `WP-K1-N1` (#24), `WP-K1-N3` (#23), `WP-K1-N4` (#26).
+- **Gói đang chạy:** không có. Đã gộp K1: N1–N7, 01–06.
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** `WP-K1-05` khi `WP-K1-N5` gộp; `WP-K1-N6` (đo hộp sau khi font nạp, ADR 0019) khi `WP-K1-06` gộp; `WP-K1-N6` phải gộp trước `WP-K1-05`. Sau đó `WP-K1-07`, `WP-K1-08`, HG-K1-3.
+- **Việc kế tiếp:** `WP-K1-07` (bộ lỗi phát triển), `WP-K1-08` (bộ lỗi giữ kín, cần repo private), đo lại `concurrency` với hai cảnh vàng, rồi HG-K1-3. Báo cáo tiến độ: `build/report/2026-11-30.md`.
 
 ## Quyền và cách thực thi
 
