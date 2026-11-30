@@ -1,0 +1,39 @@
+id: WP-K1-02
+goal: "Có lời 40 giây mở đầu video một và bảng phác cho đoạn đó, qua kiểm hợp đồng, sẵn để chủ dự án duyệt ở HG-K1-1"
+milestone: K1
+lane: "B"
+depends: ["WP-K1-N1"]
+owns: ["projects/v1/brief.json", "projects/v1/script.json", "projects/v1/board/", "projects/v1/review/hg-k1-1.md"]
+reads: ["docs/design.md", "docs/glossary.md", "docs/conventions.md", "packages/contracts/", "fixtures/demo/", "build/human.md"]
+out_of_scope: ["đọc giọng (WP-K1-03)", "vẽ minh hoạ (WP-K1-04)", "viết mã cảnh", "dữ kiện cần nguồn ngoài mà chưa có bản chụp nguồn"]
+adr: null
+context:
+  - path: "build/human.md"
+    why: "đề tài 'Hành trình của một con chip AI: từ hạt cát tới trung tâm dữ liệu'; bảng tham chiếu và điều chủ dự án thích"
+  - path: "docs/design.md"
+    why: "mục 'Bảng phác', 'Beat và phân đoạn'; năm ý đồ intro, process, compare, data, emphasis; năng lượng 1–5"
+  - path: "packages/contracts/"
+    why: "script.beat và board.segment 1.0 (WP-K1-N1)"
+env:
+  - "không cần máy mục tiêu"
+ask_before:
+  - "một dữ kiện số liệu cần nguồn mà gói không tự kiểm được"
+  - "lời vượt 45 giây hoặc dưới 35 giây theo ước lượng âm tiết"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-02 --base origin/main
+extra_checks:
+  - "lệnh kiểm hợp đồng dự án (packages/contracts project-check) chạy trên projects/v1"
+done:
+  - "script.json và mọi file board/ qua kiểm hợp đồng"
+  - "lời phủ đủ năm ý đồ và ít nhất ba mức năng lượng; ước lượng thời lượng theo âm tiết 35–45 giây, ghi trong handoff"
+  - "mỗi beat có một ý tưởng hình và đúng một focus; chữ thiết kế không trùng nguyên câu lời đọc (kiểm máy)"
+  - "projects/v1/review/hg-k1-1.md là bản đọc được của lời và bảng phác theo từng beat, để chủ dự án duyệt"
+  - "không file nào ngoài owns bị đổi"
+human_gate: "HG-K1-1: chủ dự án duyệt lời và bảng phác"
+max_returns: 2
+round: 1
+prior_review: null
+status: pending

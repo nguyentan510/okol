@@ -1,0 +1,48 @@
+id: WP-K1-N2
+goal: "Số khung mỗi cảnh của segment.spec 2.0 đi vào vân tay phân đoạn và bộ dựng, để đổi một cảnh chỉ làm cũ đúng phân đoạn chứa nó"
+milestone: K1
+lane: "A"
+depends: ["WP-K1-N1"]
+owns: ["packages/store/", "packages/render/", "bench/"]
+reads: ["packages/contracts/", "fixtures/demo/", "docs/adr/0003-store-fingerprint-and-lock.md", "docs/adr/0007-render-encode-profile-and-concat.md", "docs/adr/0011-goi-webpack-chung-va-onphase.md", "docs/adr/0013-*"]
+out_of_scope: ["đổi hợp đồng trong packages/contracts", "đổi fixtures/demo", "đổi EncodeProfile", "sửa packages/kit hay packages/verify"]
+adr: "0015"               # ADR của gói đặt tại docs/adr/0015-<slug>.md
+context:
+  - path: "docs/adr/0013-*"
+    why: "segment.spec 2.0: frames mỗi cảnh, null chỉ khi một cảnh; quy ước export const Scene"
+  - path: "packages/render/src/segment.ts"
+    why: "resolveScenes hiện đọc sceneFrames truyền tay, ngoài đặc tả"
+  - path: "packages/store/"
+    why: "vân tay phân đoạn và clipCacheKey: frames phải vào vân tay"
+  - path: "bench/src/workspace.ts"
+    why: "dựng đặc tả không có frames, hỏng khi chạy thật với fixtures mới (báo cáo needs-decision của WP-K1-N1)"
+  - path: "bench/reference/frame-hashes.json"
+    why: "hash khung chuẩn của lát cắt K0; fixtures đổi ở WP-K1-N1 nên hash chuẩn có thể phải sinh lại"
+env:
+  - "máy mục tiêu: container cloud 4 lõi, 15 GB RAM, không GPU; bench chạy dưới khoá máy, lần lượt"
+  - "concurrency dựng khung mặc định: 4"
+ask_before:
+  - "hash khung chuẩn của bench phải sinh lại: dừng, báo needs-decision kèm lý do và diff số khung trước khi ghi đè bench/reference/"
+  - "cần đổi hợp đồng hoặc fixtures"
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K1-N2 --base origin/main
+extra_checks:
+  - pnpm --filter @okol/store test
+  - pnpm --filter @okol/render test
+  - node bench/src/cli.ts slice 4
+  - node bench/src/cli.ts resume
+done:
+  - "renderSegment lấy số khung mỗi cảnh từ segment.spec 2.0; không còn tham số sceneFrames truyền tay"
+  - "đổi frames của một cảnh: đúng phân đoạn chứa nó bị đánh dấu cũ (ca thử trong ma trận cũ của store)"
+  - "cả ba phân đoạn fixtures/demo dựng được bằng renderSegment, số khung bằng timeline"
+  - "bench slice 4 và resume thoát 0 trên fixtures mới"
+  - "ADR 0015 ghi thay đổi vân tay và khoá đệm"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+prior_review: null
+status: pending

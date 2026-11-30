@@ -40,4 +40,4 @@ human_gate: "chủ dự án xác nhận giấy phép VieNeu-TTS và nghe thử 1
 max_returns: 2
 round: 1
 prior_review: null
-status: assigned
+status: merged

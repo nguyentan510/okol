@@ -57,6 +57,8 @@ Chỉ Orchestrator ghi file này.
 
 - `docs/k0-report.md` ghi "giảm" ở chuỗi 49,0 → 51,4 → 43,6 s, đúng là tăng rồi giảm (Reviewer thứ hai, `WP-K0-09`).
 
+- ADR 0005 mục Lint và ADR 0010 hàng spike lỗi thời; lint kit còn lọt tham số hàm, `Math[k]`, `Reflect.get`, `eval`, tách lồng nhau; bí danh theo tên cả file có thể bắt thừa (review `WP-K1-N3`). Spike thoát 1 khi lệch, kể cả cảnh nhoè.
+- Voice: chưa có file khoá môi trường Python, chưa ghim revision model VieNeu-TTS; chuyển `VOICE_PROVIDER_FAILED` vào `src/errors.ts` ở `WP-K1-03` (review `WP-K1-N4`).
 - Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
 
 ## Ước lượng
