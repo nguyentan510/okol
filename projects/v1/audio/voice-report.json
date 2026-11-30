@@ -1,0 +1,107 @@
+{
+  "tts": {
+    "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "sdk": "3.8.5",
+    "voice": "Minh Quân",
+    "precision": "fp32"
+  },
+  "whisper": {
+    "model": "medium",
+    "computeType": "int8"
+  },
+  "meanCer": 0.024885599308258545,
+  "maxCer": 0.10204081632653061,
+  "totalSeconds": 37.733333333333334,
+  "takes": [
+    {
+      "take": "c1.g01.t01",
+      "beatId": "c1.b01",
+      "durationSeconds": 3.6333333333333333,
+      "say": "Bạn vừa hỏi ây ai một câu, và chỉ trong chốc lát, nó đã trả lời.",
+      "heard": "Bạn vừa hỏi ấy ai một câu và chỉ trong chốc lát nó đã trả lời.",
+      "cer": 0.01639344262295082,
+      "edits": 1,
+      "referenceChars": 61
+    },
+    {
+      "take": "c1.g01.t02",
+      "beatId": "c1.b02",
+      "durationSeconds": 4.066666666666666,
+      "say": "Nhưng hành trình của câu trả lời ấy bắt đầu từ rất xa, từ một hạt cát ngoài bãi biển.",
+      "heard": "Nhưng hành trình của câu trả lời ấy bắt đầu từ rất xa, từ một hạt cát ngoài bãi biển.",
+      "cer": 0,
+      "edits": 0,
+      "referenceChars": 83
+    },
+    {
+      "take": "c1.g02.t01",
+      "beatId": "c1.b03",
+      "durationSeconds": 4.1,
+      "say": "Cát được nấu chảy, tinh luyện thành silicon, rồi cắt thành những tấm wafer mỏng.",
+      "heard": "Cát được nấu chảy, tinh luyện thành silicon, rồi cắt thành những tấm wafer mỏng.",
+      "cer": 0,
+      "edits": 0,
+      "referenceChars": 77
+    },
+    {
+      "take": "c1.g02.t02",
+      "beatId": "c1.b04",
+      "durationSeconds": 3.8,
+      "say": "Ánh sáng khắc lên mỗi tấm từng lớp mạch, tinh vi như cả một thành phố thu nhỏ.",
+      "heard": "ánh sáng khắc lên mỗi tấm từng lớp mạch, tinh vi như cả một thành phố thu nhỏ.",
+      "cer": 0,
+      "edits": 0,
+      "referenceChars": 76
+    },
+    {
+      "take": "c1.g03.t01",
+      "beatId": "c1.b05",
+      "durationSeconds": 4.133333333333334,
+      "say": "Bên trong mỗi con chip là vô số công tắc nhỏ xíu, nhiều đến mức không ai đếm nổi.",
+      "heard": "Bên trong mỗi con chip là vô số công tác nhỏ xíu, nhiều đến mức không ai đếm nổi.",
+      "cer": 0.012658227848101266,
+      "edits": 1,
+      "referenceChars": 79
+    },
+    {
+      "take": "c1.g03.t02",
+      "beatId": "c1.b06",
+      "durationSeconds": 2.8333333333333335,
+      "say": "Cùng là cát, nhưng một bên là bãi biển, một bên biết tính toán.",
+      "heard": "Cùng là cát, như một bên là bại biển, một bên biết tính toán",
+      "cer": 0.05,
+      "edits": 3,
+      "referenceChars": 60
+    },
+    {
+      "take": "c1.g04.t01",
+      "beatId": "c1.b07",
+      "durationSeconds": 5.133333333333334,
+      "say": "Chip được gắn lên bo mạch, xếp vào từng giá máy chủ, rồi nối thành cả một trung tâm dữ liệu khổng lồ.",
+      "heard": "Trích được cắn lên bao mạch, xếp vào từng da máy chủ, rồi nối thành cả một trung tâm dữ liệu khổng lồ.",
+      "cer": 0.10204081632653061,
+      "edits": 10,
+      "referenceChars": 98
+    },
+    {
+      "take": "c1.g04.t02",
+      "beatId": "c1.b08",
+      "durationSeconds": 4.333333333333333,
+      "say": "Câu hỏi của bạn chạy qua cáp quang, băng qua hàng loạt con chip ấy, rồi quay về màn hình.",
+      "heard": "Câu hỏi của bạn chạy qua cắp quang, băng qua hàng loạt con chip ấy, rồi quay về màn hình.",
+      "cer": 0.011627906976744186,
+      "edits": 1,
+      "referenceChars": 86
+    },
+    {
+      "take": "c1.g05.t01",
+      "beatId": "c1.b09",
+      "durationSeconds": 5.7,
+      "say": "Đó là hành trình của một con chip ây ai: từ hạt cát, tới trung tâm dữ liệu, tới câu trả lời của bạn.",
+      "heard": "Đó là hành trình của một con chip AI từ hạt cát tới trung tâm dữ liệu, tới câu trả lời của bạn.",
+      "cer": 0.03125,
+      "edits": 3,
+      "referenceChars": 96
+    }
+  ]
+}

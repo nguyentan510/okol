@@ -1,0 +1,212 @@
+{
+  "project": "v1",
+  "fps": 30,
+  "sampleRate": 48000,
+  "durationFrames": 1132,
+  "segments": [
+    {
+      "id": "c1.s01",
+      "startFrame": 0,
+      "durationFrames": 231,
+      "takes": [
+        {
+          "id": "c1.g01.t01",
+          "beatId": "c1.b01",
+          "file": "audio/c1.g01.t01.wav",
+          "startFrame": 0,
+          "durationFrames": 109,
+          "samples": 174400
+        },
+        {
+          "id": "c1.g01.t02",
+          "beatId": "c1.b02",
+          "file": "audio/c1.g01.t02.wav",
+          "startFrame": 109,
+          "durationFrames": 122,
+          "samples": 195200
+        }
+      ],
+      "cues": [
+        {
+          "beatId": "c1.b01",
+          "wordIndex": 0,
+          "frame": 0
+        },
+        {
+          "beatId": "c1.b01",
+          "wordIndex": 14,
+          "frame": 94
+        },
+        {
+          "beatId": "c1.b02",
+          "wordIndex": 0,
+          "frame": 109
+        },
+        {
+          "beatId": "c1.b02",
+          "wordIndex": 15,
+          "frame": 200
+        }
+      ]
+    },
+    {
+      "id": "c1.s02",
+      "startFrame": 231,
+      "durationFrames": 446,
+      "takes": [
+        {
+          "id": "c1.g02.t01",
+          "beatId": "c1.b03",
+          "file": "audio/c1.g02.t01.wav",
+          "startFrame": 0,
+          "durationFrames": 123,
+          "samples": 196800
+        },
+        {
+          "id": "c1.g02.t02",
+          "beatId": "c1.b04",
+          "file": "audio/c1.g02.t02.wav",
+          "startFrame": 123,
+          "durationFrames": 114,
+          "samples": 182400
+        },
+        {
+          "id": "c1.g03.t01",
+          "beatId": "c1.b05",
+          "file": "audio/c1.g03.t01.wav",
+          "startFrame": 237,
+          "durationFrames": 124,
+          "samples": 198400
+        },
+        {
+          "id": "c1.g03.t02",
+          "beatId": "c1.b06",
+          "file": "audio/c1.g03.t02.wav",
+          "startFrame": 361,
+          "durationFrames": 85,
+          "samples": 136000
+        }
+      ],
+      "cues": [
+        {
+          "beatId": "c1.b03",
+          "wordIndex": 0,
+          "frame": 0
+        },
+        {
+          "beatId": "c1.b03",
+          "wordIndex": 13,
+          "frame": 102
+        },
+        {
+          "beatId": "c1.b04",
+          "wordIndex": 0,
+          "frame": 123
+        },
+        {
+          "beatId": "c1.b04",
+          "wordIndex": 6,
+          "frame": 160
+        },
+        {
+          "beatId": "c1.b05",
+          "wordIndex": 0,
+          "frame": 237
+        },
+        {
+          "beatId": "c1.b05",
+          "wordIndex": 8,
+          "frame": 289
+        },
+        {
+          "beatId": "c1.b06",
+          "wordIndex": 0,
+          "frame": 361
+        },
+        {
+          "beatId": "c1.b06",
+          "wordIndex": 12,
+          "frame": 433
+        }
+      ]
+    },
+    {
+      "id": "c1.s03",
+      "startFrame": 677,
+      "durationFrames": 455,
+      "takes": [
+        {
+          "id": "c1.g04.t01",
+          "beatId": "c1.b07",
+          "file": "audio/c1.g04.t01.wav",
+          "startFrame": 0,
+          "durationFrames": 154,
+          "samples": 246400
+        },
+        {
+          "id": "c1.g04.t02",
+          "beatId": "c1.b08",
+          "file": "audio/c1.g04.t02.wav",
+          "startFrame": 154,
+          "durationFrames": 130,
+          "samples": 208000
+        },
+        {
+          "id": "c1.g05.t01",
+          "beatId": "c1.b09",
+          "file": "audio/c1.g05.t01.wav",
+          "startFrame": 284,
+          "durationFrames": 171,
+          "samples": 273600
+        }
+      ],
+      "cues": [
+        {
+          "beatId": "c1.b07",
+          "wordIndex": 0,
+          "frame": 0
+        },
+        {
+          "beatId": "c1.b07",
+          "wordIndex": 4,
+          "frame": 26
+        },
+        {
+          "beatId": "c1.b07",
+          "wordIndex": 9,
+          "frame": 60
+        },
+        {
+          "beatId": "c1.b07",
+          "wordIndex": 17,
+          "frame": 113
+        },
+        {
+          "beatId": "c1.b08",
+          "wordIndex": 0,
+          "frame": 154
+        },
+        {
+          "beatId": "c1.b08",
+          "wordIndex": 6,
+          "frame": 192
+        },
+        {
+          "beatId": "c1.b08",
+          "wordIndex": 18,
+          "frame": 270
+        },
+        {
+          "beatId": "c1.b09",
+          "wordIndex": 0,
+          "frame": 284
+        },
+        {
+          "beatId": "c1.b09",
+          "wordIndex": 19,
+          "frame": 419
+        }
+      ]
+    }
+  ]
+}

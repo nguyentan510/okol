@@ -31,13 +31,10 @@ interface Reply {
   loadSeconds?: number;
 }
 
-// Lỗi riêng của provider: mã tiền tố VOICE_ theo docs/conventions.md mục 5.2. Kiểu `VoiceErrorCode` nằm trong
-// packages/voice/src (ngoài owns của gói này), nên mã được khai ở đây; chuyển vào `VoiceErrorCode` khi gói sau cho phép.
-export class VieneuProviderError extends Error {
-  readonly code = "VOICE_PROVIDER_FAILED";
-
+// Lỗi riêng của provider; mã `VOICE_PROVIDER_FAILED` nằm trong `VoiceErrorCode` (packages/voice/src/errors.ts).
+export class VieneuProviderError extends VoiceError {
   constructor(message: string) {
-    super(`VOICE_PROVIDER_FAILED: ${message}`);
+    super("VOICE_PROVIDER_FAILED", message);
     this.name = "VieneuProviderError";
   }
 }
