@@ -12,10 +12,17 @@ type Cue = Pick<TimelineCue, "beatId" | "wordIndex" | "frame">;
 // Khung hình "tới" của diễn viên: khung bắt đầu một đoạn chuyển động (kể cả hiện ra từ độ mờ 0) gần mốc nhất.
 // Diễn viên đã có sẵn từ đầu rồi mới được mốc gọi (ví dụ ly phóng to) vẫn đo được; nếu chỉ lấy khung hiện đầu tiên thì sai.
 // Diễn viên không bao giờ chuyển động thì không có khung tới (lateBy null, tính là chưa giải được).
+// Mốc ở khung đầu phân đoạn: vật đã hiện (có hộp, đủ độ mờ) ở khung đó được tính là đã tới ở khung đó, kể cả khi giữ yên sau đó
+// (moverFrames chỉ xét từ khung đầu + 1 nên không tự thấy trường hợp này). Vật chưa hiện ở khung đầu thì vẫn theo khung bắt đầu chuyển động.
 export function arrivalTimings(rows: readonly BoxRow[], cues: readonly Cue[], actorCues: readonly ActorCue[], params: Params): CueTiming[] {
   const movers = moverFrames(rows);
+  const at = rowsAt(rows);
+  const segmentFirst = rows.length === 0 ? null : frameSpan(rows).first;
   return actorCues.map((ref) => {
     const cue = cues.find((c) => c.beatId === ref.beatId && c.wordIndex === ref.wordIndex);
+    if (cue !== undefined && cue.frame === segmentFirst && isVisible(at.get(ref.actor)?.get(cue.frame), params.visibleOpacity)) {
+      return { actor: ref.actor, cueFrame: cue.frame, appearFrame: cue.frame, lateBy: 0 };
+    }
     const onsets = runsOf(movers.get(ref.actor) ?? []).map((r) => r.first);
     const cueFrame = cue === undefined ? null : cue.frame;
     if (cueFrame === null || onsets.length === 0) return { actor: ref.actor, cueFrame, appearFrame: null, lateBy: null };
