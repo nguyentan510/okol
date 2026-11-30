@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "tools/*"
+
+# esbuild chạy được mà không cần script cài đặt; khai rõ để pnpm không cảnh báo.
+ignoredBuiltDependencies:
+  - esbuild

@@ -1,0 +1,17 @@
+{
+  "name": "okol",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18.0 <23",
+    "pnpm": "10.28.0"
+  },
+  "scripts": {
+    "test": "pnpm --recursive --workspace-concurrency=1 --if-present run test",
+    "typecheck": "pnpm --recursive --workspace-concurrency=1 --if-present run typecheck",
+    "smoke:render": "pnpm --filter @okol/tool-smoke run render",
+    "check:owns": "node tools/check-owns/src/cli.ts"
+  }
+}
