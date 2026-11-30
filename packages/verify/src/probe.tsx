@@ -50,14 +50,23 @@ export const BoxProbe: FC = () => {
   // Mỗi khung một lần giữ: Remotion tua khung bằng cách dựng lại cùng cây React.
   const handle = useMemo(() => delayRender(`okol-box-probe-${frame}`), [frame]);
   useLayoutEffect(() => {
-    // Hai lần rAF để bố cục và font đã ổn định trước khi đo.
-    requestAnimationFrame(() => {
+    // Chờ tới khi handle của probe là handle duy nhất còn giữ: mọi delayRender khác (font của kit, ảnh) đã xong.
+    // Một frame hoặc hai rAF không đủ khi font nạp chậm; khung sẽ chụp đúng, còn hộp lại đo bằng font thay thế.
+    const settle = (): void => {
+      if (window.remotion_delayRenderHandles.some((other) => other !== handle)) {
+        requestAnimationFrame(settle);
+        return;
+      }
+      // Hai lần rAF để bố cục sau khi font áp dụng đã ổn định trước khi đo.
       requestAnimationFrame(() => {
-        const rows = collectBoxes(document.body, frame);
-        console.log(`${PROBE_PREFIX}${JSON.stringify({ frame, rows })}`);
-        continueRender(handle);
+        requestAnimationFrame(() => {
+          const rows = collectBoxes(document.body, frame);
+          console.log(`${PROBE_PREFIX}${JSON.stringify({ frame, rows })}`);
+          continueRender(handle);
+        });
       });
-    });
+    };
+    requestAnimationFrame(settle);
   }, [frame, handle]);
   return null;
 };
