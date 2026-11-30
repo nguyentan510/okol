@@ -2,10 +2,10 @@
 
 Chỉ Orchestrator ghi file này.
 
-- **Mốc hiện tại:** K0 đã qua (HG-K0-2, chủ dự án duyệt 30/11/2026). Trước khi mở K1: `WP-K0-N3` (bundle dùng chung). `concurrency` dựng khung mặc định: 4.
-- **Gói đang chạy:** `WP-K0-N3` (giao sau khi file gói lên `main`). `WP-K0-N4` (tuần tự, chia CI thành job song song, ADR 0012; chủ dự án duyệt phương án A + D ngày 30/11/2026; owns không giao với `WP-K0-N3`).
-- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** gộp `WP-K0-N3`; mở K1: lập ước lượng K1 từ `build/ledger.jsonl`, chi tiết hoá gói K1 kèm các việc hoãn chặn K1 (`sceneFrames` vào `segment.spec`, mã cảnh cho `fixtures/demo`). Chạy `hashes` và `kit-hashes` trên máy local trước video phát hành đầu tiên. Gói tích hợp K1 đo lại `concurrency` với hai cảnh vàng.
+- **Mốc hiện tại:** K0 đã qua (HG-K0-2, 30/11/2026) và các gói sửa sau K0 đã gộp. K1 chưa mở. `concurrency` dựng khung mặc định: 4.
+- **Gói đang chạy:** không có.
+- **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
+- **Việc kế tiếp:** mở K1: lập ước lượng K1 từ `build/ledger.jsonl`, chi tiết hoá gói K1, mở đầu bằng gói tuần tự đưa `sceneFrames` vào `segment.spec` và mã cảnh vào `fixtures/demo`. Chạy `hashes` và `kit-hashes` trên máy local trước video phát hành đầu tiên. Gói tích hợp K1 đo lại `concurrency` với hai cảnh vàng.
 
 ## Quyền và cách thực thi
 
@@ -45,6 +45,8 @@ Chỉ Orchestrator ghi file này.
 - Spike của kit thoát 0 cả khi lệch; lint dựa mẫu chữ, lọt `const g = globalThis; g.fetch()` (review `WP-K0-N2`).
 
 - `docs/k0-report.md` ghi "giảm" ở chuỗi 49,0 → 51,4 → 43,6 s, đúng là tăng rồi giảm (Reviewer thứ hai, `WP-K0-09`).
+
+- Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
 
 ## Ước lượng
 
