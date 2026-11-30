@@ -54,7 +54,7 @@ pending → assigned → submitted → in-review → (returned → submitted)* �
   2. lưu trữ phiên Reviewer;
   3. lưu trữ phiên Builder nếu làn không có gói kế ngay.
 
-Khi nhánh của gói đang mở, Orchestrator chỉ được đổi `status`, `round`, `prior_review` trong file gói trên `main`. Không đổi `owns` hay khoá khác, vì `check:owns` đọc `owns` từ `main`.
+Khi nhánh của gói đang mở, Orchestrator chỉ được đổi `status`, `round`, `prior_review` trong file gói trên `main`, vì `check:owns` đọc `owns` từ `main`. Ngoại lệ duy nhất: khi Builder báo `needs-decision` vì việc trong `done` buộc phải sửa file ngoài `owns`, Orchestrator được **mở rộng** `owns` (không bao giờ thu hẹp) và các mục `done` đi kèm, ghi lý do ngay trong file gói và nhật ký.
 
 ---
 

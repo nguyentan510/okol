@@ -3,9 +3,9 @@ goal: "Hợp đồng bảng phác board.segment ra đời, segment.spec ghi số
 milestone: K1
 lane: "sequential"
 depends: []
-owns: ["packages/contracts/", "fixtures/demo/"]
+owns: ["packages/contracts/", "fixtures/demo/", "packages/store/src/test-project.ts", "packages/render/src/audio.test.ts", "packages/render/src/segment.test.ts", "docs/glossary.md", "docs/conventions.md"]  # mở rộng 30/11/2026 theo needs-decision của Builder: ca thử đọc fixtures cũ, thuật ngữ và quy ước mới
 reads: ["docs/design.md", "docs/conventions.md", "docs/glossary.md", "packages/voice/", "packages/render/", "packages/kit/", "docs/k0-report.md"]
-out_of_scope: ["sửa packages/store hay packages/render (việc của WP-K1-N2)", "sửa packages/kit", "nội dung lời hay bảng phác của projects/v1", "đổi EncodeProfile"]
+out_of_scope: ["sửa mã sản phẩm của packages/store hay packages/render, kể cả resolveScenes và bench/src/workspace.ts (việc của WP-K1-N2)", "sửa packages/kit", "nội dung lời hay bảng phác của projects/v1", "đổi EncodeProfile"]
 adr: "0013"               # ADR của gói đặt tại docs/adr/0013-<slug>.md
 context:
   - path: "docs/design.md"
@@ -38,6 +38,8 @@ done:
   - "fixtures/demo có mã cảnh export const Scene cho mọi phân đoạn, không còn cảnh template mà K0 từ chối; timeline.json và WAV của fixtures sinh từ buildVoice qua generate.sh"
   - "fixtures/demo qua kiểm hợp đồng với các hợp đồng mới"
   - "ADR 0013 ghi lý do của từng trường mới và quy ước export const Scene"
+  - "ba file ca thử ngoài packages/contracts chỉ đổi để khớp fixtures mới, không nới phép so"
+  - "docs/glossary.md có thuật ngữ mới (cueBindings, vai stage); docs/conventions.md có quy ước export const Scene và hai tập đóng mới"
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
