@@ -38,5 +38,4 @@ Chạy ngày 30/11/2026 trên nhánh `wp/k0-n1`, Linux, Node 22.23.5, pnpm 10.28
 | `pnpm test` | 0 (22 ca đạt, 0 hỏng; 16 ca cũ + 6 ca mới) |
 | `pnpm typecheck` | 0 |
 | `pnpm check:owns -- --package WP-K0-N1 --base origin/main` | 0 (lần chạy cuối, sau commit ghi chú này: 5 file đổi, đều trong `owns`, đọc từ `origin/main`) |
-
 | Tự cài vi phạm trong worktree tách rời (đã xoá): commit thêm `packages/` vào `owns` của `build/packages/WP-K0-N1.yaml` cùng file `packages/x/a.ts`, rồi `node tools/check-owns/src/cli.ts --package WP-K0-N1 --base origin/main` | 1, liệt kê `build/packages/WP-K0-N1.yaml` và `packages/x/a.ts`; `owns` đọc từ `origin/main` chỉ có `tools/check-owns/` |
