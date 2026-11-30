@@ -7,6 +7,8 @@ export const PACKAGE_ID_PATTERN = /^WP-K\d+-(?:\d{2}|N\d+)$/;
 // file nằm ngay ở gốc cộng các thư mục liệt kê ở đây, không phủ thư mục con bất kỳ.
 export const ROOT_OWNED_DIRS: readonly string[] = ["tools/"];
 
+export const LOCKFILE = "pnpm-lock.yaml";
+
 const ADR_FILE_PATTERN = /^docs\/adr\/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 
 export type ChangeStatus = "added" | "modified" | "deleted" | "unknown";
@@ -76,15 +78,25 @@ export function findViolations(
     throw new Error(`OWNS_BAD_PACKAGE_ID: id gói việc không hợp lệ: "${packageId}"`);
   }
   const rules = owns.map(parseOwnsEntry);
+  const normalized: ChangedFile[] = changes.map((raw) => ({
+    path: normalizePath(raw.path),
+    status: raw.status,
+  }));
+  // Lockfile là file dẫn xuất: nó chỉ được đổi khi gói đổi một package.json mà gói sở hữu.
+  const ownedManifestChanged = normalized.some(
+    (change) =>
+      (change.path === "package.json" || change.path.endsWith("/package.json")) &&
+      rules.some((rule) => matchesRule(change.path, rule)),
+  );
   const violations = new Set<string>();
-  for (const raw of changes) {
-    const change: ChangedFile = { path: normalizePath(raw.path), status: raw.status };
+  for (const change of normalized) {
     if (change.path === "") {
       continue;
     }
     const allowed =
       rules.some((rule) => matchesRule(change.path, rule)) ||
-      isAlwaysAllowed(packageId, change);
+      isAlwaysAllowed(packageId, change) ||
+      (change.path === LOCKFILE && ownedManifestChanged);
     if (!allowed) {
       violations.add(change.path);
     }

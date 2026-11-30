@@ -100,6 +100,43 @@ test("adding an ADR is allowed; editing or deleting one, or other docs, is not",
   );
 });
 
+test("lockfile change is allowed when an owned package.json changed", () => {
+  const changes: ChangedFile[] = [
+    { path: "packages/store/package.json", status: "added" },
+    { path: "packages/store/src/cache.ts", status: "added" },
+    { path: "pnpm-lock.yaml", status: "modified" },
+  ];
+  assert.deepEqual(findViolations("WP-K0-05", ["packages/store/"], changes), []);
+});
+
+test("lockfile change without an owned package.json change is a violation", () => {
+  const owns = ["packages/store/"];
+  assert.deepEqual(
+    findViolations("WP-K0-05", owns, [
+      { path: "packages/store/src/cache.ts", status: "added" },
+      { path: "pnpm-lock.yaml", status: "modified" },
+    ]),
+    ["pnpm-lock.yaml"],
+  );
+  // package.json của gói khác hoặc của gốc không mở khoá lockfile, và chính nó vẫn là vi phạm.
+  assert.deepEqual(
+    findViolations("WP-K0-05", owns, [
+      { path: "packages/kit/package.json", status: "modified" },
+      { path: "package.json", status: "modified" },
+      { path: "pnpm-lock.yaml", status: "modified" },
+    ]),
+    ["package.json", "packages/kit/package.json", "pnpm-lock.yaml"],
+  );
+  // Lockfile lồng trong thư mục khác không được hưởng ngoại lệ.
+  assert.deepEqual(
+    findViolations("WP-K0-05", owns, [
+      { path: "packages/store/package.json", status: "modified" },
+      { path: "packages/kit/pnpm-lock.yaml", status: "added" },
+    ]),
+    ["packages/kit/pnpm-lock.yaml"],
+  );
+});
+
 test("paths are normalized before matching", () => {
   assert.deepEqual(findViolations("WP-K0-05", ["./packages/store"], added("./packages/store/a.ts")), []);
   assert.throws(() => parseOwnsEntry("../outside/"), /OWNS_BAD_ENTRY/);

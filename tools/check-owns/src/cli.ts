@@ -1,17 +1,12 @@
 // pnpm check:owns -- --package WP-K0-05 --base <git ref> [--files a,b,c]
 // Thoát 0: mọi file đổi nằm trong owns. Thoát 1: có vi phạm. Thoát 2: gọi sai hoặc lỗi môi trường.
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
-import {
-  type ChangedFile,
-  PACKAGE_ID_PATTERN,
-  findViolations,
-  parseNameStatus,
-} from "./owns.ts";
+import { changedSince } from "./git.ts";
+import { type ChangedFile, PACKAGE_ID_PATTERN, findViolations } from "./owns.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
@@ -28,25 +23,6 @@ function readOwns(packageId: string): string[] {
     throw new UsageError(`OWNS_BAD_PACKAGE_FILE: ${file} thiếu danh sách owns gồm các chuỗi`);
   }
   return owns as string[];
-}
-
-function changedSince(base: string): ChangedFile[] {
-  if (base.startsWith("-")) {
-    throw new UsageError(`OWNS_BAD_ARGS: --base không hợp lệ: "${base}"`);
-  }
-  try {
-    // Ba chấm: chỉ tính thay đổi của nhánh kể từ điểm rẽ khỏi <base>.
-    // --no-renames: một lần đổi tên hiện ra thành xoá ở đường dẫn cũ và thêm ở đường dẫn mới.
-    const output = execFileSync(
-      "git",
-      ["diff", "--name-status", "--no-renames", "-z", `${base}...HEAD`, "--"],
-      { cwd: REPO_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-    );
-    return parseNameStatus(output);
-  } catch (error) {
-    const detail = (error as { stderr?: string }).stderr?.trim() ?? String(error);
-    throw new UsageError(`OWNS_GIT_FAILED: không lấy được diff so với "${base}": ${detail}`);
-  }
 }
 
 function main(argv: string[]): number {
@@ -74,7 +50,7 @@ function main(argv: string[]): number {
   const owns = readOwns(packageId);
   const changes: ChangedFile[] = [];
   if (values.base !== undefined) {
-    changes.push(...changedSince(values.base));
+    changes.push(...changedSince(REPO_ROOT, values.base));
   }
   for (const list of values.files ?? []) {
     for (const file of list.split(",")) {
