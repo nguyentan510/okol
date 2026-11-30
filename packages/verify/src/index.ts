@@ -6,7 +6,7 @@ export { checkCueTimings, cueTimings, diffBoxes, motionMetrics } from "./metrics
 export type { ActorCue, BoxDiscrepancy, CueThresholds, CueTiming, CueVerdict, MotionMetrics, MotionOptions } from "./metrics.ts";
 export { createImage, decodePng, downscale, encodePng, readPng, writePng } from "./png.ts";
 export type { Image } from "./png.ts";
-export { bundleEntry, renderProbed, writeBoxesJsonl } from "./render.ts";
+export { bundleEntry, maxConcurrency, renderProbed, writeBoxesJsonl } from "./render.ts";
 export type { RenderProbedOptions, RenderProbedResult } from "./render.ts";
 export { buildFrameStrip, buildLastFrameSheet, buildMosaic, drawNumber, selectStripFrames } from "./strip.ts";
 export type { StripCell, StripOptions } from "./strip.ts";

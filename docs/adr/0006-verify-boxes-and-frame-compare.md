@@ -8,7 +8,7 @@
 
 ## Phép thử đã chạy và kết quả
 
-Chạy ngày 30/11/2026 trong container của Builder (Linux, Node 22.23.5, Remotion 4.0.547, Chrome Headless Shell 158.0.8127.2). Cảnh thử `packages/verify/harness/Scene.tsx`: 640×360, 30 khung, ba diễn viên (`tieu-de` chữ, `hinh-tron` hình, `duong-ke` trang trí), `fault` chọn lỗi cài sẵn. Lệnh: `pnpm --filter @okol/verify test` (31 ca; 23 ca đơn vị thuần, 8 ca dựng thật).
+Chạy ngày 30/11/2026 trong container của Builder (Linux, Node 22.23.5, Remotion 4.0.547, Chrome Headless Shell 158.0.8127.2). Cảnh thử `packages/verify/harness/Scene.tsx`: 640×360, 30 khung, ba diễn viên (`tieu-de` chữ, `hinh-tron` hình, `duong-ke` trang trí), `fault` chọn lỗi cài sẵn. Lệnh: `pnpm --filter @okol/verify test` (33 ca; 25 ca không dựng, 8 ca dựng thật).
 
 | Bộ | Cài lỗi | Phát hiện | Kết quả |
 | --- | --- | --- | --- |
@@ -35,6 +35,10 @@ Thời gian: `diffFrames` ở 1920×1080, lưới 16×9, mất khoảng 63 ms m�
 | Khung lấy cho dải khung | Mọi mốc lời và khung giữa hai mốc liền kề cách nhau từ 2 khung | `docs/design.md`: "dải khung lấy ở mốc và giữa mốc" |
 | Số đo tối thiểu | `longestIdleFrames`, `maxSimultaneousMovers`, và `lateBy` của từng diễn viên so với mốc lời (xuất hiện = khung đầu có độ mờ ≥ 0,5 và hộp khác rỗng). Đơn vị là khung, không phải giây (`docs/conventions.md` mục 1.4) | Ba số đo gói yêu cầu. Diễn viên hiện ra hoặc biến mất tính là chuyển động; hộp đổi quá 0,5 điểm ảnh hoặc độ mờ đổi quá 0,02 là chuyển động |
 | Ngưỡng | Mọi hàm nhận ngưỡng qua tham số, không có giá trị mặc định lấy từ file ngưỡng | `okol.thresholds.json` chỉ chủ dự án sửa; `determinism.*` và `motion.*` còn `null` |
+
+### Bài học từ CI: runner 2 lõi
+
+Lần chạy CI đầu của gói này treo 19 phút ở bước `pnpm test` rồi bị huỷ. Log cho thấy hai lỗi nối nhau: `renderFrames` ném `Maximum for --concurrency is 2 (number of cores on this system)` vì ca thử truyền `concurrency` 3 trên runner 2 lõi; rồi tiến trình Node không thoát vì Remotion để lại một máy chủ mở khi ném lỗi sớm (tái hiện cục bộ bằng `concurrency` 999: cờ `node --test` cũ treo quá 70 giây, cờ `--test-force-exit` thoát sau 13 giây). Cách chữa: `renderProbed` kiểm `concurrency` trước khi gọi Remotion; ca thử dùng `min(3, số lõi)`; `pnpm test` của package có `--test-timeout` và `--test-force-exit`. Bất cứ gói nào sau này gọi `renderFrames` hoặc `renderMedia` trong ca thử phải tuân cùng hai quy tắc: không đặt `concurrency` cố định lớn hơn số lõi runner, và chạy bằng cờ buộc thoát kèm timeout.
 
 ## Đường lùi
 

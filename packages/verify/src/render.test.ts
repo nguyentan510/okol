@@ -10,12 +10,16 @@ import type { BoxRow } from "./boxes.ts";
 import { compareHashes, compareRelaxed } from "./compare.ts";
 import { checkCueTimings, cueTimings, diffBoxes, motionMetrics } from "./metrics.ts";
 import { readPng, writePng } from "./png.ts";
-import { bundleEntry, renderProbed, writeBoxesJsonl } from "./render.ts";
+import { bundleEntry, maxConcurrency, renderProbed, writeBoxesJsonl } from "./render.ts";
 import { buildFrameStrip, buildLastFrameSheet, selectStripFrames } from "./strip.ts";
 
 const VERIFY_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ID = "probe-scene";
 const GRID = { columns: 16, rows: 9 };
+// Concurrency thứ hai của phép so: 3 khi máy đủ lõi, ít hơn khi máy ít lõi (runner CI có 2 lõi, và Remotion từ chối concurrency lớn hơn số lõi).
+const PARALLEL = Math.min(3, maxConcurrency());
+// Mỗi bước dựng thật có hạn chót: quá hạn là lỗi đỏ có thông báo, không phải treo.
+const RENDER_TIMEOUT_MS = 240_000;
 // Ngưỡng của riêng ca thử; okol.thresholds.json chưa chốt determinism.* và cue.* được lấy lại nguyên văn.
 const RELAXED = { minCellSsim: 0.98, maxPixelDiff: 16 };
 const CUE_THRESHOLDS = { maxFramesFromCue: 2, shareOfCuesWithin: 0.95, lateAllowed: false };
@@ -43,11 +47,11 @@ before(async () => {
   root = mkdtempSync(path.join(os.tmpdir(), "okol-verify-render-"));
   serveUrl = await bundleEntry(path.join(VERIFY_DIR, "harness", "index.ts"), VERIFY_DIR);
   await render("clean-c1", "none", 1);
-  await render("clean-c3", "none", 3);
-  await render("patch", "patch", 3);
-  await render("text-missing", "text-missing", 3);
-  await render("late-actor", "late-actor", 3);
-});
+  await render("clean-parallel", "none", PARALLEL);
+  await render("patch", "patch", PARALLEL);
+  await render("text-missing", "text-missing", PARALLEL);
+  await render("late-actor", "late-actor", PARALLEL);
+}, { timeout: RENDER_TIMEOUT_MS });
 
 after(() => {
   if (root !== "") rmSync(root, { recursive: true, force: true });
@@ -70,11 +74,11 @@ test("boxes.jsonl: mọi khung có đủ ba diễn viên, đúng tám khoá, đ�
   assert.equal(circle[29]?.x, circle[24]?.x, "hình đứng yên sau khung 24");
 });
 
-test("bộ sạch: concurrency 1 và 3 cho cùng hash PNG và cùng boxes.jsonl, không báo sai", () => {
-  assert.deepEqual(compareHashes(dir("clean-c1"), dir("clean-c3")), { frameCount: 30, differingFrames: [] });
-  assert.equal(serializeBoxes(boxes("clean-c1")), serializeBoxes(boxes("clean-c3")));
-  assert.deepEqual(compareRelaxed(dir("clean-c1"), dir("clean-c3"), GRID, RELAXED).failingFrames, []);
-  assert.deepEqual(diffBoxes(boxes("clean-c1"), boxes("clean-c3")), []);
+test("bộ sạch: concurrency 1 và min(3, số lõi) cho cùng hash PNG và cùng boxes.jsonl, không báo sai", () => {
+  assert.deepEqual(compareHashes(dir("clean-c1"), dir("clean-parallel")), { frameCount: 30, differingFrames: [] });
+  assert.equal(serializeBoxes(boxes("clean-c1")), serializeBoxes(boxes("clean-parallel")));
+  assert.deepEqual(compareRelaxed(dir("clean-c1"), dir("clean-parallel"), GRID, RELAXED).failingFrames, []);
+  assert.deepEqual(diffBoxes(boxes("clean-c1"), boxes("clean-parallel")), []);
   assert.equal(checkCueTimings(cueTimings(boxes("clean-c1"), CUES, ACTOR_CUES), CUE_THRESHOLDS).ok, true);
 });
 
@@ -126,7 +130,7 @@ test("dải khung và ảnh ghép khung cuối từ khung dựng thật", () => 
   writePng(path.join(out, "last-frame-sheet.png"), sheet);
 });
 
-test("frameRange chỉ dựng và đo các khung được chọn, hộp trùng với bản dựng cả cảnh", async () => {
+test("frameRange chỉ dựng và đo các khung được chọn, hộp trùng với bản dựng cả cảnh", { timeout: RENDER_TIMEOUT_MS }, async () => {
   const ranged = await renderProbed({ serveUrl, compositionId: ID, inputProps: { fault: "none" }, outputDir: dir("range"), concurrency: 1, frameRange: [10, 14] });
   assert.equal(ranged.frameFiles.length, 5);
   assert.deepEqual([...new Set(ranged.boxes.map((r) => r.frame))], [10, 11, 12, 13, 14]);

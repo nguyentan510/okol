@@ -1,5 +1,6 @@
 // Phía Node: dựng một cảnh có BoxProbe ra PNG từng khung và boxes.jsonl.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderFrames, selectComposition } from "@remotion/renderer";
@@ -7,6 +8,12 @@ import { serializeBoxes } from "./boxes.ts";
 import type { BoxRow } from "./boxes.ts";
 import { listFrameFiles } from "./compare.ts";
 import { PROBE_PREFIX } from "./probe-protocol.ts";
+
+// Remotion từ chối concurrency lớn hơn số lõi, và khi từ chối nó để lại một máy chủ mở khiến tiến trình Node
+// không thoát (đã gặp trên runner CI 2 lõi). Nên ta kiểm trước khi gọi Remotion.
+export function maxConcurrency(): number {
+  return os.cpus().length;
+}
 
 export function bundleEntry(entryPoint: string, rootDir: string): Promise<string> {
   return bundle({ entryPoint, rootDir, enableCaching: false });
@@ -30,6 +37,11 @@ export interface RenderProbedResult {
 }
 
 export async function renderProbed(options: RenderProbedOptions): Promise<RenderProbedResult> {
+  if (!Number.isInteger(options.concurrency) || options.concurrency < 1 || options.concurrency > maxConcurrency()) {
+    throw new RangeError(
+      `VERIFY_CONCURRENCY: concurrency phải là số nguyên từ 1 tới ${maxConcurrency()} (số lõi của máy này), nhận ${String(options.concurrency)}`,
+    );
+  }
   const browserExecutable = options.browserExecutable ?? process.env["OKOL_BROWSER_EXECUTABLE"] ?? null;
   const inputProps = options.inputProps ?? {};
   const composition = await selectComposition({ serveUrl: options.serveUrl, id: options.compositionId, inputProps, browserExecutable, logLevel: "warn" });
