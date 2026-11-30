@@ -1,0 +1,81 @@
+{
+  "segment": "c1.s01",
+  "tableau": "Một vòng nước khép kín: hồ ở dưới, mây ở trên, nước đi từ hồ lên mây rồi về hồ",
+  "actors": [
+    { "id": "mat-troi", "label": "Mặt trời ấm lên, nở ra khi sưởi mặt hồ" },
+    { "id": "ho-nuoc", "label": "Mặt hồ ở dưới khung, đứng yên suốt phân đoạn" },
+    { "id": "hoi-nuoc-1", "label": "Sợi hơi nước thứ nhất, dẫn đầu nhóm hơi nước" },
+    { "id": "hoi-nuoc-2", "label": "Sợi hơi nước thứ hai, theo sau sợi thứ nhất" },
+    { "id": "hoi-nuoc-3", "label": "Sợi hơi nước thứ ba, theo sau sợi thứ hai" },
+    { "id": "may", "label": "Đám mây tụ từ hơi nước, sẫm và chùng xuống khi nặng" },
+    { "id": "mua-1", "label": "Giọt mưa thứ nhất, dẫn đầu nhóm giọt mưa" },
+    { "id": "mua-2", "label": "Giọt mưa thứ hai" },
+    { "id": "mua-3", "label": "Giọt mưa thứ ba" },
+    { "id": "gon-nuoc-1", "label": "Gợn sóng thứ nhất nơi giọt mưa chạm hồ" },
+    { "id": "gon-nuoc-2", "label": "Gợn sóng thứ hai" },
+    { "id": "gon-nuoc-3", "label": "Gợn sóng thứ ba" },
+    { "id": "nhan-bay-hoi", "label": "Chữ thiết kế nêu bước một" },
+    { "id": "nhan-ngung-tu", "label": "Chữ thiết kế nêu bước hai" },
+    { "id": "nhan-mua-roi", "label": "Chữ thiết kế nêu bước ba" }
+  ],
+  "poses": [],
+  "stages": [
+    {
+      "beatId": "c1.b01",
+      "placements": [
+        { "actor": "mat-troi", "zone": "top-left", "role": "focus" },
+        { "actor": "ho-nuoc", "zone": "bottom", "role": "normal" },
+        { "actor": "hoi-nuoc-1", "zone": "center", "role": "normal" },
+        { "actor": "hoi-nuoc-2", "zone": "center", "role": "normal" },
+        { "actor": "hoi-nuoc-3", "zone": "center", "role": "normal" },
+        { "actor": "nhan-bay-hoi", "zone": "top-right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b02",
+      "placements": [
+        { "actor": "may", "zone": "top", "role": "focus" },
+        { "actor": "mat-troi", "zone": "top-left", "role": "dim" },
+        { "actor": "ho-nuoc", "zone": "bottom", "role": "dim" },
+        { "actor": "hoi-nuoc-1", "zone": "center", "role": "normal" },
+        { "actor": "hoi-nuoc-2", "zone": "center", "role": "normal" },
+        { "actor": "hoi-nuoc-3", "zone": "center", "role": "normal" },
+        { "actor": "nhan-bay-hoi", "zone": "top-right", "role": "dim" },
+        { "actor": "nhan-ngung-tu", "zone": "top-right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b03",
+      "placements": [
+        { "actor": "mua-1", "zone": "center", "role": "focus" },
+        { "actor": "mua-2", "zone": "center", "role": "normal" },
+        { "actor": "mua-3", "zone": "center", "role": "normal" },
+        { "actor": "may", "zone": "top", "role": "normal" },
+        { "actor": "ho-nuoc", "zone": "bottom", "role": "normal" },
+        { "actor": "gon-nuoc-1", "zone": "bottom", "role": "normal" },
+        { "actor": "gon-nuoc-2", "zone": "bottom", "role": "normal" },
+        { "actor": "gon-nuoc-3", "zone": "bottom", "role": "normal" },
+        { "actor": "mat-troi", "zone": "top-left", "role": "dim" },
+        { "actor": "nhan-ngung-tu", "zone": "top-right", "role": "dim" },
+        { "actor": "nhan-mua-roi", "zone": "top-right", "role": "normal" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "buoc-bay-hoi", "actor": "nhan-bay-hoi", "beatId": "c1.b01", "text": "Bay hơi" },
+    { "id": "buoc-ngung-tu", "actor": "nhan-ngung-tu", "beatId": "c1.b02", "text": "Ngưng tụ" },
+    { "id": "buoc-mua-roi", "actor": "nhan-mua-roi", "beatId": "c1.b03", "text": "Mưa rơi" }
+  ],
+  "handoffIn": null,
+  "handoffOut": null,
+  "cueBindings": [
+    { "id": "mat-troi-nong-len", "actor": "mat-troi", "beatId": "c1.b01", "text": "sưởi", "occurrence": null, "pose": null },
+    { "id": "hien-bay-hoi", "actor": "nhan-bay-hoi", "beatId": "c1.b01", "text": "nước", "occurrence": null, "pose": null },
+    { "id": "hoi-bay-len", "actor": "hoi-nuoc-1", "beatId": "c1.b01", "text": "bốc", "occurrence": null, "pose": null },
+    { "id": "may-ngung-lai", "actor": "may", "beatId": "c1.b02", "text": "ngưng", "occurrence": null, "pose": null },
+    { "id": "hien-ngung-tu", "actor": "nhan-ngung-tu", "beatId": "c1.b02", "text": "thành", "occurrence": null, "pose": null },
+    { "id": "may-chung-xuong", "actor": "may", "beatId": "c1.b03", "text": "nặng", "occurrence": null, "pose": null },
+    { "id": "mua-roi-xuong", "actor": "mua-1", "beatId": "c1.b03", "text": "rơi", "occurrence": null, "pose": null },
+    { "id": "hien-mua-roi", "actor": "nhan-mua-roi", "beatId": "c1.b03", "text": "rơi", "occurrence": null, "pose": null }
+  ]
+}

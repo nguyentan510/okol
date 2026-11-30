@@ -1,0 +1,11 @@
+{
+  "id": "c1.s01",
+  "beats": ["c1.b01", "c1.b02", "c1.b03"],
+  "tableau": "Một vòng nước khép kín: hồ ở dưới, mây ở trên, nước đi từ hồ lên mây rồi về hồ",
+  "scenes": [
+    { "id": "c1.s01.sc1", "kind": "code", "determinism": "exact", "entry": "scenes/c1.s01/sc1.tsx", "template": null, "frames": null }
+  ],
+  "handoffIn": null,
+  "handoffOut": null,
+  "assets": []
+}
