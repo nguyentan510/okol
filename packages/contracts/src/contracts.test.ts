@@ -255,6 +255,18 @@ test("thresholds: okol.thresholds.json ở gốc repo đạt (bỏ khoá ghi ch�
   assert.equal(thresholds.video.fps, 30);
 });
 
+test("thresholds: năm khoá điều chỉnh số đo có trong file, đúng giá trị ADR 0016", () => {
+  const { motion } = parseThresholdsFile(readJson(path.join(REPO_ROOT, "okol.thresholds.json")));
+  assert.deepEqual(
+    [motion.staggerMinSpreadFrames, motion.curveMinRunFrames, motion.curveMinSpeedVariation, motion.textBaseFrames, motion.textFramesPerWord],
+    [1, 4, 0.1, 15, 8],
+  );
+  assert.deepEqual(
+    [motion.maxIdleSeconds, motion.maxSimultaneousMovers, motion.minCarryRatio],
+    [2, 5, 0.75],
+  );
+});
+
 test("thresholds: giá trị null được phép ở ngưỡng chưa chốt", () => {
   const file = readJson(path.join(REPO_ROOT, "okol.thresholds.json")) as Json;
   delete file._note;

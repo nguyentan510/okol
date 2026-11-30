@@ -12,6 +12,7 @@
     "test": "pnpm --recursive --workspace-concurrency=1 --if-present run test",
     "typecheck": "pnpm --recursive --workspace-concurrency=1 --if-present run typecheck",
     "smoke:render": "pnpm --filter @okol/tool-smoke run render",
-    "check:owns": "node tools/check-owns/src/cli.ts"
+    "check:owns": "node tools/check-owns/src/cli.ts",
+    "okol:project-check": "node packages/contracts/src/project-check-cli.ts"
   }
 }

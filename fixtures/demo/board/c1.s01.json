@@ -8,8 +8,7 @@
     { "id": "nhan-nhiet-do", "label": "Chữ thiết kế ghi nhiệt độ rang" }
   ],
   "poses": [
-    { "id": "ly-giua-khung", "actor": "ly-ca-phe", "description": "Ly đứng yên ở giữa khung, kích thước đầy đủ" },
-    { "id": "ly-nho-giua-khung", "actor": "ly-ca-phe", "description": "Ly còn nhỏ như một hạt, ở giữa khung" }
+    { "id": "ly-giua-khung", "actor": "ly-ca-phe", "description": "Ly đứng yên ở giữa khung, kích thước đầy đủ" }
   ],
   "stages": [
     {
@@ -33,7 +32,7 @@
   "handoffIn": null,
   "handoffOut": { "pose": "ly-giua-khung" },
   "cueBindings": [
-    { "id": "hat-no-thanh-ly", "actor": "ly-ca-phe", "beatId": "c1.b01", "text": null, "occurrence": null, "pose": "ly-nho-giua-khung" },
+    { "id": "ly-hien-giua-khung", "actor": "ly-ca-phe", "beatId": "c1.b02", "text": null, "occurrence": null, "pose": "ly-giua-khung" },
     { "id": "hien-nhiet-do", "actor": "nhan-nhiet-do", "beatId": "c1.b02", "text": "200", "occurrence": null, "pose": null }
   ]
 }

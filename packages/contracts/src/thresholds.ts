@@ -40,6 +40,14 @@ export const ThresholdsSchema = z.strictObject({
     maxIdleSeconds: z.number().min(0).nullable(),
     maxSimultaneousMovers: nullableInt,
     minCarryRatio: nullableRatio,
+    // Dòng So le: độ lệch tối thiểu (khung) giữa bộ phận bắt đầu sớm nhất và muộn nhất.
+    staggerMinSpreadFrames: nullableInt,
+    // Dòng Đường cong: đoạn chuyển động liên tục tối thiểu (khung) mới xét, và độ biến thiên tốc độ tối thiểu của đoạn đó.
+    curveMinRunFrames: nullableInt,
+    curveMinSpeedVariation: z.number().min(0).nullable(),
+    // Dòng Chữ: số khung chữ thiết kế phải hiện tối thiểu = textBaseFrames + textFramesPerWord × số từ.
+    textBaseFrames: nullableInt,
+    textFramesPerWord: nullableInt,
   }),
   determinism: z.strictObject({
     relaxedMinGridSsim: nullableRatio,
