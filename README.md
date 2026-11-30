@@ -6,15 +6,18 @@ Thư mục này mới chỉ có tài liệu và trạng thái của đội xây 
 
 ## Đọc theo thứ tự
 
-1. `docs/design.md`: bản thiết kế chính thức.
-2. `docs/plan.md`: kế hoạch thực thi cho đội Orchestrator, Builder, Reviewer.
-3. `build/HUMAN.md`: những gì chủ dự án phải cấp trước khi bắt đầu.
-4. `build/STATE.md`: trạng thái hiện tại và việc kế tiếp.
+1. `docs/GLOSSARY.md` và `docs/conventions.md`: thuật ngữ, chuẩn ngữ, quy tắc đặt tên.
+2. `docs/design.md`: bản thiết kế chính thức.
+3. `docs/plan.md`: kế hoạch thực thi cho đội Orchestrator, Builder, Reviewer.
+4. `build/HUMAN.md`: những gì chủ dự án phải cấp trước khi bắt đầu.
+5. `build/STATE.md`: trạng thái hiện tại và việc kế tiếp.
 
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 | --- | --- |
+| `docs/GLOSSARY.md` | Thuật ngữ: mỗi khái niệm một tên chuẩn và một định danh |
+| `docs/conventions.md` | Chuẩn ngữ và quy tắc đặt tên |
 | `docs/design.md` | Bản thiết kế chính thức |
 | `docs/plan.md` | Kế hoạch thực thi: bảy mốc K0–K6, gói việc K0–K2 |
 | `docs/council/` | Biên bản hội đồng cố vấn và bài gốc của hai vòng |

@@ -1,7 +1,7 @@
 id: WP-K0-09
 goal: "Lát cắt dọc trên máy mục tiêu và báo cáo K0"
 milestone: K0
-lane: "tích hợp"
+lane: "integration"
 depends: ["WP-K0-06", "WP-K0-07", "WP-K0-08"]
 owns: ["bench/", "docs/k0-report.md"]
 reads: ["mọi packages/"]
