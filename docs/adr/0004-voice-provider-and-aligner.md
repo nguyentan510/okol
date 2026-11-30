@@ -8,7 +8,7 @@ Gói `WP-K0-06` cần chứng minh ba điều: mọi mốc là số khung nguyê
 
 ## Phép thử đã chạy và kết quả
 
-Chạy ngày 30/11/2026 bằng `pnpm --filter @okol/voice test` (17 ca, 17 đạt) trên `fixtures/demo`.
+Chạy ngày 30/11/2026 bằng `pnpm --filter @okol/voice test` (18 ca, 18 đạt) trên `fixtures/demo`.
 
 | Phép thử | Kết quả |
 | --- | --- |

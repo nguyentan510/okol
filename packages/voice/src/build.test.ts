@@ -145,3 +145,18 @@ test("mốc lời không phân giải được làm build thất bại với mã
     (error) => error instanceof VoiceError && error.code === "VOICE_CUE_UNRESOLVED",
   );
 });
+
+test("mốc lời trỏ tới beat không tồn tại hoặc không thuộc phân đoạn nào báo VOICE_CUE_UNKNOWN_BEAT", async () => {
+  const script = readDemo("script.json");
+  const run = (cues: { beatId: string; wordIndex: number }[], segments: unknown[]): Promise<BuildVoiceResult> =>
+    buildVoice({ script, segments, provider: new FakeToneProvider(), cache: new TakeCache(tempDir()), cues });
+  const isUnknownBeat = (error: unknown): boolean => error instanceof VoiceError && error.code === "VOICE_CUE_UNKNOWN_BEAT";
+  // Beat không có trong kịch bản.
+  await assert.rejects(run([{ beatId: "c1.b99", wordIndex: 0 }], demoSegments()), isUnknownBeat);
+  // Beat có trong kịch bản (c2.b03) nhưng phân đoạn nào cũng không chứa nó.
+  const segments = demoSegments().map((s) => {
+    const spec = s as { beats: string[] };
+    return { ...spec, beats: spec.beats.filter((b) => b !== "c2.b03") };
+  });
+  await assert.rejects(run([{ beatId: "c2.b03", wordIndex: 0 }], segments), isUnknownBeat);
+});

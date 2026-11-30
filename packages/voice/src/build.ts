@@ -84,6 +84,16 @@ export async function buildVoice(options: BuildVoiceOptions): Promise<BuildVoice
   const beats = new Map<string, ScriptBeat>();
   for (const chapter of script.chapters) for (const beat of chapter.beats) beats.set(beat.id, beat);
 
+  // Mốc lời trỏ vào beat không có trong phân đoạn nào là lỗi, không được bỏ qua.
+  const segmentOfBeat = new Map<string, string>();
+  for (const spec of segmentSpecs) for (const beatId of spec.beats) segmentOfBeat.set(beatId, spec.id);
+  for (const ref of options.cues ?? []) {
+    if (!segmentOfBeat.has(ref.beatId)) {
+      const where = beats.has(ref.beatId) ? "có trong kịch bản nhưng không thuộc phân đoạn nào" : "không có trong kịch bản";
+      throw new VoiceError("VOICE_CUE_UNKNOWN_BEAT", `mốc lời trỏ tới beat ${ref.beatId}: beat ${where}`);
+    }
+  }
+
   const takes: BuiltTake[] = [];
   const timelineSegments: TimelineSegment[] = [];
   const approximateCues: { beatId: string; wordIndex: number }[] = [];
