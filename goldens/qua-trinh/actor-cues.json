@@ -1,0 +1,10 @@
+[
+  { "actor": "mat-troi", "beatId": "c1.b01", "wordIndex": 1 },
+  { "actor": "nhan-bay-hoi", "beatId": "c1.b01", "wordIndex": 4 },
+  { "actor": "hoi-nuoc-1", "beatId": "c1.b01", "wordIndex": 7 },
+  { "actor": "may", "beatId": "c1.b02", "wordIndex": 8 },
+  { "actor": "nhan-ngung-tu", "beatId": "c1.b02", "wordIndex": 10 },
+  { "actor": "may", "beatId": "c1.b03", "wordIndex": 1 },
+  { "actor": "mua-1", "beatId": "c1.b03", "wordIndex": 5 },
+  { "actor": "nhan-mua-roi", "beatId": "c1.b03", "wordIndex": 5 }
+]

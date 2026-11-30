@@ -1,0 +1,5 @@
+[
+  { "object": "hoi-nuoc", "parts": ["hoi-nuoc-1", "hoi-nuoc-2", "hoi-nuoc-3"] },
+  { "object": "mua", "parts": ["mua-1", "mua-2", "mua-3"] },
+  { "object": "gon-nuoc", "parts": ["gon-nuoc-1", "gon-nuoc-2", "gon-nuoc-3"] }
+]

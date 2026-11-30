@@ -1,0 +1,56 @@
+{
+  "project": "v0",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Ba cây số",
+      "beats": [
+        {
+          "id": "c1.b01",
+          "text": "Cùng một quãng đường ba cây số, một người đi bộ và một người đạp xe.",
+          "say": null,
+          "tokens": [],
+          "intent": "compare",
+          "energy": 2,
+          "visual": { "idea": "Hai làn song song cùng một vạch đích, mỗi làn một người xuất phát", "motif": null, "onScreenText": ["3 km"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b02",
+          "text": "Người đi bộ mất gần bốn mươi phút.",
+          "say": null,
+          "tokens": [],
+          "intent": "compare",
+          "energy": 2,
+          "visual": { "idea": "Người đi bộ đi chậm dọc làn của mình tới vạch đích", "motif": null, "onScreenText": ["40 phút"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b03",
+          "text": "Người đạp xe chỉ mất mười hai phút.",
+          "say": null,
+          "tokens": [],
+          "intent": "compare",
+          "energy": 3,
+          "visual": { "idea": "Người đạp xe lao dọc làn của mình, tới đích trước hẳn", "motif": null, "onScreenText": ["12 phút"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b04",
+          "text": "Cùng đường, nhưng thời gian chênh nhau hơn ba lần.",
+          "say": null,
+          "tokens": [],
+          "intent": "compare",
+          "energy": 3,
+          "visual": { "idea": "Hai người nhường chỗ cho hai cột thời gian đặt cạnh nhau, cột dài gấp hơn ba cột ngắn", "motif": null, "onScreenText": ["Gấp 3 lần"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        }
+      ]
+    }
+  ],
+  "claims": []
+}

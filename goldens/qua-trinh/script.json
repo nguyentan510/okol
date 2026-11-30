@@ -1,0 +1,45 @@
+{
+  "project": "v0",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Vòng nước",
+      "beats": [
+        {
+          "id": "c1.b01",
+          "text": "Nắng sưởi mặt hồ, nước bắt đầu bốc hơi.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 2,
+          "visual": { "idea": "Mặt trời ấm lên, hơi nước tách khỏi mặt hồ và bắt đầu bay lên", "motif": null, "onScreenText": ["Bay hơi"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b02",
+          "text": "Hơi nước bay lên cao, gặp lạnh và ngưng lại thành mây.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 3,
+          "visual": { "idea": "Các sợi hơi nhập lại thành một đám mây ở trên cao", "motif": null, "onScreenText": ["Ngưng tụ"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        },
+        {
+          "id": "c1.b03",
+          "text": "Mây nặng dần, rồi nước rơi xuống thành mưa.",
+          "say": null,
+          "tokens": [],
+          "intent": "process",
+          "energy": 3,
+          "visual": { "idea": "Mây sẫm và chùng xuống, giọt nước rơi về mặt hồ và gợn sóng", "motif": null, "onScreenText": ["Mưa rơi"] },
+          "claimIds": [],
+          "voiceGroup": "c1.g01"
+        }
+      ]
+    }
+  ],
+  "claims": []
+}
