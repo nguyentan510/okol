@@ -1,0 +1,46 @@
+{
+  "segment": "c2.s01",
+  "tableau": "Ly cà phê từ góc trái trở về giữa khung",
+  "actors": [
+    { "id": "ly-ca-phe", "label": "Ly cà phê đi từ góc trái về giữa khung" },
+    { "id": "bot-ca-phe", "label": "Bột cà phê chảy vào ly" },
+    { "id": "can-dien-tu", "label": "Cân điện tử hiện số gam" },
+    { "id": "nhan-bay-gam", "label": "Chữ thiết kế ghi khối lượng bột" }
+  ],
+  "poses": [
+    { "id": "ly-thu-nho-goc-trai", "actor": "ly-ca-phe", "description": "Ly thu nhỏ ở góc trên bên trái" },
+    { "id": "ly-giua-khung-phong-to", "actor": "ly-ca-phe", "description": "Ly phóng to chiếm trọn khung" }
+  ],
+  "stages": [
+    {
+      "beatId": "c2.b01",
+      "placements": [
+        { "actor": "ly-ca-phe", "zone": "top-left", "role": "dim" },
+        { "actor": "bot-ca-phe", "zone": "center", "role": "focus" }
+      ]
+    },
+    {
+      "beatId": "c2.b02",
+      "placements": [
+        { "actor": "ly-ca-phe", "zone": "left", "role": "dim" },
+        { "actor": "can-dien-tu", "zone": "center", "role": "focus" },
+        { "actor": "nhan-bay-gam", "zone": "top", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c2.b03",
+      "placements": [
+        { "actor": "ly-ca-phe", "zone": "full", "role": "focus" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "khoi-luong-bot", "actor": "nhan-bay-gam", "beatId": "c2.b02", "text": "7 g" }
+  ],
+  "handoffIn": { "pose": "ly-thu-nho-goc-trai" },
+  "handoffOut": null,
+  "cueBindings": [
+    { "id": "hien-bay-gam", "actor": "nhan-bay-gam", "beatId": "c2.b02", "text": "7", "occurrence": null, "pose": null },
+    { "id": "ly-phong-to", "actor": "ly-ca-phe", "beatId": "c2.b03", "text": null, "occurrence": null, "pose": "ly-giua-khung-phong-to" }
+  ]
+}

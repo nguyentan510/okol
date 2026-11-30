@@ -1,3 +1,4 @@
+export * from "./board.ts";
 export * from "./brief.ts";
 export * from "./contract.ts";
 export * from "./encode-profile.ts";
@@ -13,5 +14,6 @@ export * from "./project-check.ts";
 export * from "./registry.ts";
 export * from "./script.ts";
 export * from "./segment.ts";
+export * from "./text.ts";
 export * from "./thresholds.ts";
 export * from "./timeline.ts";

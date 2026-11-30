@@ -1,0 +1,39 @@
+{
+  "segment": "c1.s01",
+  "tableau": "Một hạt cà phê lớn dần thành ly",
+  "actors": [
+    { "id": "hat-ca-phe", "label": "Hạt cà phê, đổi màu khi rang" },
+    { "id": "ly-ca-phe", "label": "Ly cà phê mà hạt nở thành" },
+    { "id": "nhiet-ke", "label": "Nhiệt kế dâng lên cạnh hạt" },
+    { "id": "nhan-nhiet-do", "label": "Chữ thiết kế ghi nhiệt độ rang" }
+  ],
+  "poses": [
+    { "id": "ly-giua-khung", "actor": "ly-ca-phe", "description": "Ly đứng yên ở giữa khung, kích thước đầy đủ" },
+    { "id": "ly-nho-giua-khung", "actor": "ly-ca-phe", "description": "Ly còn nhỏ như một hạt, ở giữa khung" }
+  ],
+  "stages": [
+    {
+      "beatId": "c1.b01",
+      "placements": [
+        { "actor": "hat-ca-phe", "zone": "center", "role": "focus" }
+      ]
+    },
+    {
+      "beatId": "c1.b02",
+      "placements": [
+        { "actor": "ly-ca-phe", "zone": "center", "role": "dim" },
+        { "actor": "nhiet-ke", "zone": "right", "role": "focus" },
+        { "actor": "nhan-nhiet-do", "zone": "top-right", "role": "normal" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "nhiet-do-rang", "actor": "nhan-nhiet-do", "beatId": "c1.b02", "text": "200°C" }
+  ],
+  "handoffIn": null,
+  "handoffOut": { "pose": "ly-giua-khung" },
+  "cueBindings": [
+    { "id": "hat-no-thanh-ly", "actor": "ly-ca-phe", "beatId": "c1.b01", "text": null, "occurrence": null, "pose": "ly-nho-giua-khung" },
+    { "id": "hien-nhiet-do", "actor": "nhan-nhiet-do", "beatId": "c1.b02", "text": "200", "occurrence": null, "pose": null }
+  ]
+}

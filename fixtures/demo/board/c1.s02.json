@@ -1,0 +1,32 @@
+{
+  "segment": "c1.s02",
+  "tableau": "Ba hạt xếp hàng theo độ rang",
+  "actors": [
+    { "id": "hat-nhat", "label": "Hạt rang nhạt" },
+    { "id": "hat-vua", "label": "Hạt rang vừa" },
+    { "id": "hat-sam", "label": "Hạt rang sẫm" },
+    { "id": "ly-ca-phe", "label": "Ly cà phê thu nhỏ về góc trái" }
+  ],
+  "poses": [
+    { "id": "ly-giua-khung", "actor": "ly-ca-phe", "description": "Ly đứng yên ở giữa khung, kích thước đầy đủ" },
+    { "id": "ly-thu-nho-goc-trai", "actor": "ly-ca-phe", "description": "Ly thu nhỏ ở góc trên bên trái" }
+  ],
+  "stages": [
+    {
+      "beatId": "c1.b03",
+      "placements": [
+        { "actor": "hat-nhat", "zone": "left", "role": "dim" },
+        { "actor": "hat-vua", "zone": "center", "role": "normal" },
+        { "actor": "hat-sam", "zone": "right", "role": "focus" },
+        { "actor": "ly-ca-phe", "zone": "top-left", "role": "dim" }
+      ]
+    }
+  ],
+  "designText": [],
+  "handoffIn": { "pose": "ly-giua-khung" },
+  "handoffOut": { "pose": "ly-thu-nho-goc-trai" },
+  "cueBindings": [
+    { "id": "hat-sam-hien", "actor": "hat-sam", "beatId": "c1.b03", "text": "sẫm", "occurrence": null, "pose": null },
+    { "id": "ly-thu-nho", "actor": "ly-ca-phe", "beatId": "c1.b03", "text": "càng", "occurrence": 3, "pose": "ly-thu-nho-goc-trai" }
+  ]
+}

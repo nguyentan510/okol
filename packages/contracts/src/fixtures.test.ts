@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import {
+  BoardSegmentSchema,
   EncodeProfileSchema,
   LockSchema,
   ProjectBriefSchema,
@@ -27,6 +28,7 @@ function loadProject(): ProjectArtifacts {
     brief: ProjectBriefSchema.parse(demo("brief.json")),
     script: ScriptSchema.parse(demo("script.json")),
     segments: timeline.segments.map((segment) => SegmentSpecSchema.parse(demo(`segments/${segment.id}.json`))),
+    boards: timeline.segments.map((segment) => BoardSegmentSchema.parse(demo(`board/${segment.id}.json`))),
     timeline,
     lock: LockSchema.parse(demo("project.lock.json")),
   };
@@ -128,6 +130,26 @@ test("fixtures/demo: mọi file JSON qua hợp đồng của nó", () => {
 
 test("fixtures/demo: kiểm chéo giữa các tạo tác sạch", () => {
   assert.deepEqual(checkProject(loadProject()), []);
+});
+
+test("fixtures/demo: mọi phân đoạn có file mã cảnh export const Scene, không còn cảnh mẫu", () => {
+  for (const segment of loadProject().segments) {
+    for (const scene of segment.scenes) {
+      assert.equal(scene.kind, "code", scene.id);
+      assert.ok(scene.entry !== null, scene.id);
+      const source = readFileSync(path.join(DEMO_DIR, scene.entry), "utf8");
+      assert.match(source, /export const Scene\b/, `${scene.entry} thiếu export const Scene`);
+      const imports = [...source.matchAll(/from\s+"([^"]+)"/g)].map((match) => match[1]);
+      for (const name of imports) assert.ok(["@okol/kit", "react", "remotion"].includes(name!), `${scene.entry} import ${name}`);
+    }
+  }
+});
+
+test("fixtures/demo: timeline.json và WAV đúng là đầu ra của buildVoice (generate.sh)", () => {
+  // Số khung của lát cắt: 53+39, 43, 29+53+48 (đầu ra của FakeToneProvider qua buildVoice).
+  const { timeline } = loadProject();
+  assert.deepEqual(timeline.segments.map((segment) => segment.durationFrames), [92, 43, 130]);
+  assert.equal(timeline.durationFrames, 265);
 });
 
 test("fixtures/demo: hai chương, mỗi chương vài beat; 3 phân đoạn có handoff khớp", () => {

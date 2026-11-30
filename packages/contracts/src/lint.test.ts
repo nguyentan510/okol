@@ -36,9 +36,10 @@ test("mọi schema hợp đồng được xuất theo tên <PascalCase>Schema", 
   }
 });
 
-test("mỗi hợp đồng có tên và phiên bản 1.0", () => {
+// segment.spec đã tăng số chính (số khung mỗi cảnh làm file 1.0 không còn hợp lệ).
+test("mỗi hợp đồng có tên và phiên bản đã biết", () => {
   for (const contract of CONTRACTS) {
-    assert.equal(contract.version, "1.0", contract.name);
+    assert.equal(contract.version, contract.name === "segment.spec" ? "2.0" : "1.0", contract.name);
   }
 });
 

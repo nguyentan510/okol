@@ -21,25 +21,49 @@
       "path": "segments/c1.s01.json",
       "contract": {
         "name": "segment.spec",
-        "version": "1.0"
+        "version": "2.0"
       },
-      "fingerprint": "7f690844f4ae336e50662b81546ff20c968dc861c6d094e2157d6fbc3ec9ce1a"
+      "fingerprint": "b99495f43484ec4047de33cfa60c171658a22290618e81d75504ea274aa938d3"
     },
     {
       "path": "segments/c1.s02.json",
       "contract": {
         "name": "segment.spec",
-        "version": "1.0"
+        "version": "2.0"
       },
-      "fingerprint": "54bf37539963f2b9884c32531ffa1dcad97984d9947dbe5d35f1227cd78fe8e7"
+      "fingerprint": "688aeb06151fe013d3591fc4698bdc09b421e1d44adb35cb1416ec6cbb04fea6"
     },
     {
       "path": "segments/c2.s01.json",
       "contract": {
         "name": "segment.spec",
+        "version": "2.0"
+      },
+      "fingerprint": "bd9c611dde02dbe114ad4acbfefff09fb0b092e413bde660f041a2ed5d179556"
+    },
+    {
+      "path": "board/c1.s01.json",
+      "contract": {
+        "name": "board.segment",
         "version": "1.0"
       },
-      "fingerprint": "d50c152ea11fc95ff50a46c3311408d593636af4a5049b02cc4846a6c341662e"
+      "fingerprint": "bf5615eac940ec42912fbed64e1dc36baa137d776eaff96fc32f29907cce7787"
+    },
+    {
+      "path": "board/c1.s02.json",
+      "contract": {
+        "name": "board.segment",
+        "version": "1.0"
+      },
+      "fingerprint": "af041d27b16819e6f9f1b18cc12862ecbfc90044ff62d2c61df72170fc29160e"
+    },
+    {
+      "path": "board/c2.s01.json",
+      "contract": {
+        "name": "board.segment",
+        "version": "1.0"
+      },
+      "fingerprint": "863c7e1cb3bcc31e6e94a79345dae9686d375623b9c17f20d796cee93ecb51f7"
     },
     {
       "path": "timeline.json",
@@ -47,7 +71,7 @@
         "name": "timeline",
         "version": "1.0"
       },
-      "fingerprint": "663ed74d5de2248c6435ad3883d305266d683ef03d75592b6f3be0d658b0ce6f"
+      "fingerprint": "74678e6d8836d9886c9e4e8ef0526f075a6fc24616ec5df15f247849e714ca88"
     },
     {
       "path": "art/ly-ca-phe.svg",
@@ -55,34 +79,54 @@
       "fingerprint": "38a9fad423525ba46e63a9cf8d3c4bde94799376427683c46dd6d749189e8da7"
     },
     {
+      "path": "scenes/c1.s01/sc1.tsx",
+      "contract": null,
+      "fingerprint": "16c9f3625372685f5ae5790a6a9f68ff694b9c72bab2276f2979d9737e815312"
+    },
+    {
+      "path": "scenes/c1.s01/sc2.tsx",
+      "contract": null,
+      "fingerprint": "994239088035592ba2ae9093dda24bb1286843aa03fc461a02d35d0672e3cc64"
+    },
+    {
+      "path": "scenes/c1.s02/sc1.tsx",
+      "contract": null,
+      "fingerprint": "820aca010e538d232c3e675e797e51f54c7525e5f91b1958cbf07b9e83382419"
+    },
+    {
+      "path": "scenes/c2.s01/sc1.tsx",
+      "contract": null,
+      "fingerprint": "a45900fe8e163ee87bfe6a56762c4a043aa315a96bb4e968a06f9b15829b5442"
+    },
+    {
       "path": "audio/c1.g01.t01.wav",
       "contract": null,
-      "fingerprint": "4fdb5da9308b4cfa65517efdde6817c169fdda8e8d52d2556c5625ac86823e71"
+      "fingerprint": "a15cfad85d859c54152477013c5b7703b7a013645debc1280d17ad98d49b7c38"
     },
     {
       "path": "audio/c1.g01.t02.wav",
       "contract": null,
-      "fingerprint": "e81e14802e3c5f914888457691de7148cccabea54ea15f4fdcbeb77cceb8d6c3"
+      "fingerprint": "1f981959d967b9d25b027db3b88bd715efaa3512d7a3005b1f60e3b8296e11e8"
     },
     {
       "path": "audio/c1.g02.t01.wav",
       "contract": null,
-      "fingerprint": "ce7e460ef2a45dada1383d203e85d998a5da8b7f14463ac922321ddffda87a42"
+      "fingerprint": "0d2d4524cd4e6a9f005648f3ac6b8fc81895b67eb8f62eefb467b4f9ed40cf41"
     },
     {
       "path": "audio/c2.g01.t01.wav",
       "contract": null,
-      "fingerprint": "ee50c31e058163c0b9d4a5ba5473edfd3bb5232fdd9bb221d52974f029cb76e3"
+      "fingerprint": "ed2a681213e6ccf188d3078e86394e5a847bd31b96fd0d9a22bdc8aa59dc4a7a"
     },
     {
       "path": "audio/c2.g02.t01.wav",
       "contract": null,
-      "fingerprint": "6b9bb429b19895bcbd9dac21b231720b6f2b76c9484b4a864499ca73998136bc"
+      "fingerprint": "cd28fadfdc426d98e15b4df007d7db50c528c5701132c63f20c941b83a787576"
     },
     {
       "path": "audio/c2.g02.t02.wav",
       "contract": null,
-      "fingerprint": "f243bebad09dc91f6a57db8f5f6f8418c9938702475dd0b2791e7d77b55ab1e0"
+      "fingerprint": "6cf4161518d95bd99cc220c8946fea157ffe0ef72181930a3a7bc79a44c2e706"
     }
   ],
   "gates": [
