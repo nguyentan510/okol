@@ -1,0 +1,34 @@
+{
+  "id": "c1.s02",
+  "beats": [
+    "c1.b03",
+    "c1.b04",
+    "c1.b05",
+    "c1.b06"
+  ],
+  "tableau": "Hạt cát biến hình thành tấm wafer, mạch khắc lên mặt wafer rồi thu nhỏ vào con chip, và con chip đứng cạnh hạt cát ban đầu",
+  "scenes": [
+    {
+      "id": "c1.s02.sc1",
+      "kind": "code",
+      "determinism": "exact",
+      "entry": "scenes/c1.s02/sc1.tsx",
+      "template": null,
+      "frames": null
+    }
+  ],
+  "handoffIn": {
+    "pose": "hat-cat-giua-khung"
+  },
+  "handoffOut": {
+    "pose": "chip-giua-khung"
+  },
+  "assets": [
+    "art/hat-cat.svg",
+    "art/tam-wafer.svg",
+    "art/mach-khac.svg",
+    "art/phong-sach.svg",
+    "art/cong-tac.svg",
+    "art/con-chip.svg"
+  ]
+}
