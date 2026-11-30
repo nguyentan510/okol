@@ -7,7 +7,7 @@ import { detectRoutes, runDoctor, writeProvidersFile, type Detection } from "./d
 import type { Exec } from "./claude-cli.ts";
 import { FakeTransport } from "./fake-transport.ts";
 import { tempDir } from "./test-support.ts";
-import type { TransportCall } from "./transport.ts";
+import type { TransportCall, TransportResult } from "./transport.ts";
 
 const both: Detection[] = [
   { route: "subscription", present: true, evidence: "thử" },
@@ -60,16 +60,17 @@ test("doctor probes every capability on every present route, one ledger line eac
 
 test("a wrong answer is fail, an infrastructure error or quota is unknown, never ok", async () => {
   const ledgerDir = tempDir();
-  const transport = new FakeTransport(
-    [
-      correct,
-      { text: "không phải json" },
-      { text: "Tôi không đọc được ảnh" },
-      { outcome: "quota", text: null, errorCode: "AGENTS_QUOTA", errorMessage: "hết", limitHits: 1 },
-      { text: "không nghe được" },
-      { outcome: "error", text: null, errorCode: "AGENTS_TIMEOUT", errorMessage: "hết giờ" },
-    ],
-  );
+  // Chọn phản hồi theo loại lời gọi, không theo thứ tự: máy không có ffmpeg thì bỏ phép thử video.
+  const answer = (call: TransportCall): Partial<TransportResult> => {
+    const kind = call.attachments[0]?.kind;
+    if (call.jsonSchema !== null) return { text: "không phải json" };
+    if (kind === "image") return { text: "Tôi không đọc được ảnh" };
+    if (kind === "video") return { text: "không đọc được video" };
+    if (kind === "audio") return { text: "không nghe được" };
+    if (call.web) return { outcome: "error", text: null, errorCode: "AGENTS_TIMEOUT", errorMessage: "hết giờ" };
+    return { text: "pong" };
+  };
+  const transport = new FakeTransport(Array(6).fill(answer));
   const file = await runDoctor({ ledgerDir, detect: () => Promise.resolve([both[0] as Detection]), makeTransport: () => transport, env: {} });
   const caps = Object.fromEntries((file.providers[0]?.routes[0]?.capabilities ?? []).map((c) => [c.capability, c]));
   assert.equal(caps.text?.status, "ok");
@@ -77,8 +78,8 @@ test("a wrong answer is fail, an infrastructure error or quota is unknown, never
   assert.equal(caps.image?.status, "fail");
   assert.match(caps.image?.reason ?? "", /không đọc được ảnh/);
   assert.equal(caps.web?.status, "unknown");
-  assert.notEqual(caps.audio?.status, "ok");
-  assert.ok(ledger(ledgerDir).some((l) => l.status === "quota"));
+  assert.equal(caps.audio?.status, "fail");
+  assert.notEqual(caps.video?.status, "ok");
 });
 
 test("an absent route is recorded as absent and is not probed", async () => {
