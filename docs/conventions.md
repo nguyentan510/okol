@@ -1,6 +1,6 @@
 # Chuẩn ngữ và quy tắc đặt tên
 
-File này quy định cách viết tài liệu và cách đặt tên mọi thứ trong repo okol. Thuật ngữ nằm ở `docs/GLOSSARY.md`. Hai file này được đọc trước `WP-K0-01`; từ `WP-K0-02`, lint kiểm các quy tắc máy kiểm được (đánh dấu **[lint]**).
+File này quy định cách viết tài liệu và cách đặt tên mọi thứ trong repo okol. Thuật ngữ nằm ở `docs/glossary.md`. Hai file này được đọc trước `WP-K0-01`; từ `WP-K0-02`, lint kiểm các quy tắc máy kiểm được (đánh dấu **[lint]**).
 
 ## 1. Chuẩn ngữ
 
@@ -8,7 +8,7 @@ File này quy định cách viết tài liệu và cách đặt tên mọi thứ
 
 | Nơi | Ngôn ngữ |
 | --- | --- |
-| Tài liệu trong `docs/`, ghi chú bàn giao, báo cáo Reviewer, `build/HUMAN.md`, `build/STATE.md` | Tiếng Việt |
+| Tài liệu trong `docs/`, ghi chú bàn giao, báo cáo Reviewer, `build/human.md`, `build/state.md` | Tiếng Việt |
 | Prompt của vai sản phẩm | Tiếng Việt, vì sản phẩm là lời tiếng Việt |
 | Mã, tên file, tên thư mục, định danh, khoá JSON và YAML, giá trị enum | Tiếng Anh |
 | Định danh nội dung (tư thế, motif, tài sản, slug dự án) | Tiếng Việt không dấu, kebab-case |
@@ -18,9 +18,9 @@ File này quy định cách viết tài liệu và cách đặt tên mọi thứ
 
 ### 1.2 Thuật ngữ
 
-1. Mỗi khái niệm một tên, lấy từ GLOSSARY. Không đổi từ cho đỡ lặp.
+1. Mỗi khái niệm một tên, lấy từ `docs/glossary.md`. Không đổi từ cho đỡ lặp.
 2. Lần đầu một thuật ngữ xuất hiện trong một tài liệu, viết tên chuẩn; nếu cần, kèm định danh mã trong ngoặc: "mốc lời (`cue`)".
-3. Thuật ngữ mới phải được thêm vào GLOSSARY trong cùng gói việc sinh ra nó.
+3. Thuật ngữ mới phải được thêm vào `docs/glossary.md` trong cùng gói việc sinh ra nó.
 4. Không dùng nhãn nội bộ của bản thảo: L1, L2, L3, M0–M4, E1–E10, H1–H7, P1–P11, T1–T8. Viết tên của thứ được nói tới.
 
 ### 1.3 Mức ràng buộc
@@ -48,8 +48,9 @@ File này quy định cách viết tài liệu và cách đặt tên mọi thứ
 - Câu ngắn, mỗi câu một ý. Dùng bảng cho thứ có nhiều thuộc tính, danh sách đánh số cho trình tự.
 - Tên file, lệnh, khoá, giá trị enum đặt trong dấu mã: `timeline.json`, `okol check`.
 - Không dùng "v.v.", "hợp lý", "phù hợp", "tối ưu" khi chưa nêu tiêu chí.
-- Ghi chú bàn giao có đúng bốn mục: Đã làm, Quyết định đã chọn, Chưa chắc, Cách kiểm lại.
-- Báo cáo của Reviewer có đúng ba mục: Kết quả (đạt hoặc trả lại), Lệnh đã chạy và mã thoát, Lỗi (mỗi lỗi một dòng, có đường dẫn).
+- Ghi chú bàn giao có đúng năm mục: Đã làm, Quyết định đã chọn, Chưa chắc, Số đo, Cách kiểm lại.
+- Báo cáo của Reviewer có đúng tám mục: `verdict`, `verify_rerun`, `ci`, `done_check`, `scope_check`, `blocking`, `non_blocking`, `unchecked`.
+- Định dạng đầy đủ của hai loại trên, phiếu giao việc và báo cáo về Orchestrator nằm ở `docs/agents.md`. Bàn giao và báo cáo đã gộp trước 30/11/2026 giữ định dạng cũ.
 
 ## 2. Định danh nội dung
 
@@ -93,7 +94,10 @@ Giá trị enum viết tiếng Anh, kebab-case. **[lint]** Tên tiếng Việt c
 | `data-box` | `text`, `art`, `decor` | chữ, hình, trang trí |
 | Động từ (dự kiến, chốt ở K3) | `enter`, `exit`, `emphasize`, `connect`, `travel`, `count`, `morph`, `push-in` | vào, ra, nhấn, nối, chạy theo đường, đếm, biến hình, máy quay đẩy vào |
 | `lane` (gói việc) | `A`, `B`, `C`, `sequential`, `integration` | làn A, B, C; gói tuần tự; gói tích hợp |
-| Trạng thái gói việc | `pending`, `assigned`, `in-review`, `returned`, `merged`, `blocked` | |
+| Trạng thái gói việc (`status`) | `pending`, `assigned`, `submitted`, `in-review`, `returned`, `passed`, `merged`, `blocked`, `needs-decision` | chờ, đã giao, đã nộp, đang duyệt, bị trả lại, đạt, đã gộp, bị chặn, cần quyết định |
+| Trạng thái trong báo cáo của Builder | `submitted`, `blocked`, `needs-decision` | |
+| Kết luận của Reviewer | `pass`, `returned` | đạt, trả lại |
+| Trạng thái CI trong báo cáo | `green`, `red`, `pending`, `unchecked` | |
 | Trạng thái việc trong hàng đợi | `pending`, `running`, `done`, `failed` | |
 | Kết quả so cặp | `win`, `tie`, `loss` | thắng, hoà, thua |
 
@@ -162,8 +166,11 @@ Mã cảnh chỉ import từ `@okol/kit`, `react` và `remotion`. **[lint]**
 | File gói việc | `build/packages/<id>.yaml` | `build/packages/WP-K0-05.yaml` |
 | Nhánh | `wp/k<mốc>-<nn>` | `wp/k0-05` |
 | Ghi chú bàn giao | `build/handoff/<id>.md` | `build/handoff/WP-K0-05.md` |
-| Báo cáo Reviewer | `build/review/<id>.md`; lần trả lại thứ n thêm `.r<n>` | `build/review/WP-K0-05.r1.md` |
+| Mẫu file gói việc | `build/packages/_template.yaml` | |
+| Báo cáo Reviewer | `build/review/<id>.md` cho lượt duyệt 1; lượt n ≥ 2 thêm `.r<n>` | `build/review/WP-K0-05.r2.md` |
+| Phiên tác nhân | `okol/<role>/<id>[/r<n>]`; tag `okol`, `<role>`, `<id>`, `lane-<x>` | `okol/reviewer/WP-K0-N2/r2` |
 | Nhật ký | `build/log/<ISO ngày>.md` | `build/log/2026-12-03.md` |
+| File trạng thái và tài liệu | kebab-case chữ thường; ngoại lệ: `README.md`, `CLAUDE.md` (tên do Claude Code đọc), `Dockerfile`, giấy phép font `OFL.txt`, component React và file đặt tên theo định danh viết hoa (`WP-K0-05.yaml`) | `build/state.md`, `docs/glossary.md` |
 | ADR | `docs/adr/<NNNN>-<slug>.md`; số do Orchestrator cấp trong trường `adr` của gói việc | `docs/adr/0001-concat-b-frames.md` |
 | Báo cáo mốc | `docs/k<mốc>-report.md` | `docs/k0-report.md` |
 | Điểm chờ người | `HG-K<mốc>-<N>`; riêng đầu vào ban đầu là `HG-0` | `HG-K1-3` |
