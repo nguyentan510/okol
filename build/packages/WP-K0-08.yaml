@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-08 --base main
+  - pnpm check:owns -- --package WP-K0-08 --base origin/main
 done:
   - "ffprobe đúng số khung và EncodeProfile"
   - "framemd5 bản nối bằng các clip ghép lại, lệch 0 khung"

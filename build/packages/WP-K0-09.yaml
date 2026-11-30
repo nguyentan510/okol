@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-09 --base main
+  - pnpm check:owns -- --package WP-K0-09 --base origin/main
 done:
   - "báo cáo có khung/giây, RAM đỉnh theo thời gian, chi phí cố định mỗi phân đoạn với concurrency 2, 3, 4, ghi dưới khoá máy"
   - "ngắt tiến trình rồi chạy tiếp không dựng lại phân đoạn đã xong"

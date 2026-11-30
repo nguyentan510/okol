@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-02 --base main
+  - pnpm check:owns -- --package WP-K0-02 --base origin/main
 done:
   - "mỗi hợp đồng có một ca đạt và một ca hỏng"
   - "fixtures/demo qua kiểm"
@@ -18,4 +18,4 @@ done:
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
-status: pending
+status: assigned

@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-05 --base main
+  - pnpm check:owns -- --package WP-K0-05 --base origin/main
 done:
   - "đổi từng loại đầu vào thì đúng tập phân đoạn bị đánh dấu cũ"
   - "ngắt tiến trình giữa lúc ghi không để lại file hỏng"

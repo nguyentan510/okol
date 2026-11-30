@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-04 --base main
+  - pnpm check:owns -- --package WP-K0-04 --base origin/main
 done:
   - "bắt đủ các khung lỗi cài sẵn trên fixtures"
   - "không báo sai trên fixtures sạch"

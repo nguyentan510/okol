@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-06 --base main
+  - pnpm check:owns -- --package WP-K0-06 --base origin/main
 done:
   - "mọi mốc có số khung nguyên"
   - "tổng mẫu bằng tổng khung nhân 1600"

@@ -11,11 +11,11 @@ verify:
   - pnpm test
   - pnpm typecheck
   - pnpm smoke:render
-  - pnpm check:owns -- --package WP-K0-01 --base main
+  - pnpm check:owns -- --package WP-K0-01 --base origin/main
 done:
   - "CI dựng một composition trống đúng số khung"
   - "lệnh kiểm 'diff nằm trong owns' bắt được ca vi phạm cài sẵn"
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
-status: assigned
+status: merged

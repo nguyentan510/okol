@@ -1,0 +1,21 @@
+id: WP-K0-N1
+goal: "check:owns đọc owns từ base thay vì từ nhánh đang kiểm"
+milestone: K0
+lane: "C"
+depends: ["WP-K0-01"]
+owns: ["tools/check-owns/"]
+reads: ["build/packages/", "build/review/WP-K0-01.md", "docs/conventions.md"]
+out_of_scope: ["thay đổi quy tắc owns khác", "CI", "các package dưới packages/"]
+verify:
+  - pnpm install --frozen-lockfile
+  - pnpm test
+  - pnpm typecheck
+  - pnpm check:owns -- --package WP-K0-N1 --base origin/main
+done:
+  - "check:owns đọc build/packages/<id>.yaml từ <base> (git show <base>:...), không từ HEAD"
+  - "ca thử: nhánh tự nới owns trong file gói của chính nó vẫn bị báo vi phạm"
+  - "ca thử: gói chưa có trên base thì lệnh thoát lỗi rõ ràng, không im lặng cho qua"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: assigned

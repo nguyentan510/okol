@@ -10,7 +10,7 @@ verify:  # Builder của gói thêm lệnh thử riêng dạng: pnpm --filter @o
   - pnpm install --frozen-lockfile
   - pnpm test
   - pnpm typecheck
-  - pnpm check:owns -- --package WP-K0-03 --base main
+  - pnpm check:owns -- --package WP-K0-03 --base origin/main
 done:
   - "cảnh thường cho cùng hash PNG ở concurrency 1 và 3"
   - "mỗi API thử (@remotion/gsap, nhoè chuyển động) có kết quả đạt/hỏng trong docs/adr kèm đường lùi"

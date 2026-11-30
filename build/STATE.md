@@ -3,9 +3,9 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K0, mở ngày 30/11/2026 theo yêu cầu trực tiếp của chủ dự án, khi "Điểm chờ 0" trong `build/HUMAN.md` chưa được điền. `WP-K0-01` không cần các đầu vào đó; các gói đo trên máy mục tiêu và gói gọi model (`WP-K0-07`, `WP-K0-09`) vẫn bị chặn cho tới khi có.
-- **Gói đang chạy:** `WP-K0-01` (Builder, nhánh `wp/k0-01`).
-- **Gói đã gộp:** không có.
-- **Việc kế tiếp:** Reviewer duyệt `WP-K0-01`; gộp; giao `WP-K0-02`. Song song: chủ dự án hoàn tất điểm chờ 0.
+- **Gói đang chạy:** `WP-K0-02` (phiên con Builder, nhánh `wp/k0-02`); `WP-K0-N1` (phiên con Builder, nhánh `wp/k0-n1`), song song vì không chung `owns`.
+- **Gói đã gộp:** `WP-K0-01` (pull request #2, 30/11/2026; Reviewer đạt, CI xanh).
+- **Việc kế tiếp:** Reviewer duyệt `WP-K0-02` và `WP-K0-N1`; gộp; mở ba làn K0. Song song: chủ dự án hoàn tất điểm chờ 0.
 
 ## Quyền và cách thực thi
 
@@ -15,7 +15,7 @@ Chỉ Orchestrator ghi file này.
 
 ## K0: thứ tự giao
 
-1. `WP-K0-01` rồi `WP-K0-02` (tuần tự).
+1. `WP-K0-01` (đã gộp) rồi `WP-K0-02` (tuần tự). `WP-K0-N1` (gói phát sinh từ review của `WP-K0-01`) chạy song song với `WP-K0-02`.
 2. Song song: làn A `WP-K0-03`, `WP-K0-04`; làn B `WP-K0-06`; làn C `WP-K0-05`, `WP-K0-07`.
 3. `WP-K0-08` (làn A, sau 03, 04, 05).
 4. `WP-K0-09` (tích hợp, máy mục tiêu, sau 06, 07, 08).
