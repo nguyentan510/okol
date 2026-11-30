@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <g id="bai-bien">
+    <rect id="bau-troi" x="0" y="0" width="640" height="200" fill="#9fd3f5"/>
+    <circle id="nang" cx="540" cy="60" r="30" fill="#ffd54a"/>
+    <g id="may">
+      <ellipse id="may-1" cx="120" cy="60" rx="60" ry="18" fill="#ffffff"/>
+      <ellipse id="may-2" cx="330" cy="90" rx="48" ry="14" fill="#ffffff"/>
+    </g>
+    <g id="chim">
+      <path id="chim-1" d="M240 40 q10 -12 20 0 q10 -12 20 0" fill="none" stroke="#33415c" stroke-width="3"/>
+      <path id="chim-2" d="M400 70 q8 -10 16 0 q8 -10 16 0" fill="none" stroke="#33415c" stroke-width="3"/>
+    </g>
+    <rect id="bien" x="0" y="200" width="640" height="80" fill="#2f8fc4"/>
+    <g id="song">
+      <path id="song-1" d="M0 230 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 v20 h-640 z" fill="#5db2dc"/>
+      <path id="song-2" d="M0 262 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 v18 h-640 z" fill="#8fd0ea"/>
+    </g>
+    <rect id="cat-bai" x="0" y="280" width="640" height="80" fill="#e8d3a2"/>
+  </g>
+</svg>

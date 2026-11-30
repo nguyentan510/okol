@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" width="200" height="320">
+  <g id="gia-may-chu">
+    <rect id="khung-gia" x="10" y="10" width="180" height="300" rx="6" fill="#323847"/>
+    <g id="ngan-may">
+      <rect id="ngan-1" x="22" y="24" width="156" height="40" rx="3" fill="#4a5266"/>
+      <rect id="ngan-2" x="22" y="74" width="156" height="40" rx="3" fill="#4a5266"/>
+      <rect id="ngan-3" x="22" y="124" width="156" height="40" rx="3" fill="#4a5266"/>
+      <rect id="ngan-4" x="22" y="174" width="156" height="40" rx="3" fill="#4a5266"/>
+      <rect id="ngan-5" x="22" y="224" width="156" height="40" rx="3" fill="#4a5266"/>
+    </g>
+    <g id="den-nhay">
+      <circle id="den-1" cx="160" cy="44" r="5" fill="#7be0a0"/>
+      <circle id="den-2" cx="160" cy="94" r="5" fill="#f4b860"/>
+      <circle id="den-3" cx="160" cy="144" r="5" fill="#7be0a0"/>
+      <circle id="den-4" cx="160" cy="194" r="5" fill="#7be0a0"/>
+      <circle id="den-5" cx="160" cy="244" r="5" fill="#f4b860"/>
+    </g>
+  </g>
+</svg>
