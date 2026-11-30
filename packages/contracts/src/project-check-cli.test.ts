@@ -1,7 +1,7 @@
 // Ca thử lệnh kiểm cả dự án: đạt trên fixtures/demo và projects/v1, hỏng khi cài lỗi, thoát 2 khi gọi sai.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
@@ -30,12 +30,19 @@ test("fixtures/demo thoát 0, không thiếu gì", () => {
   assert.doesNotMatch(r.out, /chưa có/);
 });
 
-test("projects/v1 thoát 0; phần chưa dựng được báo chưa có, không báo hỏng", () => {
-  const r = run("--project", path.join(REPO_ROOT, "projects/v1"));
+test("projects/v1 thật thoát 0 (không kiểm danh sách mục chưa có: dự án còn đổi)", () => {
+  assert.equal(run("--project", path.join(REPO_ROOT, "projects/v1")).code, 0);
+});
+
+test("dự án dựng dở: thiếu timeline, file khoá, segments thì báo chưa có và thoát 0", () => {
+  const dir = path.join(tmp, "partial");
+  mkdirSync(dir, { recursive: true });
+  const v1 = path.join(REPO_ROOT, "projects/v1");
+  for (const f of ["brief.json", "script.json"]) cpSync(path.join(v1, f), path.join(dir, f));
+  cpSync(path.join(v1, "board"), path.join(dir, "board"), { recursive: true });
+  const r = run("--project", dir);
   assert.equal(r.code, 0);
-  assert.match(r.out, /chưa có: timeline\.json/);
-  assert.match(r.out, /chưa có: project\.lock\.json/);
-  assert.match(r.out, /chưa có: segments\//);
+  assert.deepEqual(r.out.split("\n").filter((l) => l.startsWith("chưa có:")), ["chưa có: timeline.json", "chưa có: project.lock.json", "chưa có: segments/"]);
 });
 
 test("chạy được qua dấu -- đứng đầu như pnpm chuyển", () => {
