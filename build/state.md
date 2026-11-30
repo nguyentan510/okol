@@ -61,6 +61,7 @@ Chỉ Orchestrator ghi file này.
 - Voice: chưa có file khoá môi trường Python, chưa ghim revision model VieNeu-TTS; chuyển `VOICE_PROVIDER_FAILED` vào `src/errors.ts` ở `WP-K1-03` (review `WP-K1-N4`).
 - Repo chưa có lệnh kiểm cả dự án (`project-check`); `WP-K1-02` kiểm bằng script tạm. Làm ở `WP-K1-N5`.
 - Ngưỡng so le, đường cong, chữ chưa có khoá trong `okol.thresholds.json`; thêm khoá là đổi hợp đồng `thresholds` (gói tuần tự). Bảng phác `fixtures/demo` c1.s01 lệch mã cảnh (`ly-ca-phe` gắn mốc đầu beat nhưng chỉ vẽ ở cảnh 2), dòng Khớp lời bắt được (review `WP-K1-01`).
+- Bảng phác không khai bộ phận của diễn viên; `WP-K1-04` khai ở `packages/verify/art/parts.v1.json`. Đưa bộ phận vào hợp đồng `board.segment` ở gói hợp đồng sau (review `WP-K1-04`).
 - Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
 
 ## Ước lượng
