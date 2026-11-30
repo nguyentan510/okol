@@ -1,0 +1,100 @@
+{
+  "version": "1.0",
+  "note": "Repo chỉ lưu link, mốc khung (30 khung/giây, tính từ đầu clip tham chiếu) và hash sha256 của file đã tải; clip nằm ngoài repo (.cache/ hoặc máy chủ dự án). startFrame, endFrame, contentHash để null tới khi chủ dự án xem và tải clip.",
+  "rows": [
+    {
+      "id": "reason",
+      "name": "Có lý do",
+      "question": "Mỗi chuyển động trong clip mới diễn đạt một ý trong lời đọc ở đúng chỗ đó không, hay chỉ trang trí?",
+      "pairing": "Xem clip mới và đoạn neo cạnh nhau, bật tiếng. Với mỗi chuyển động lớn, nói được nó diễn đạt ý nào trong lời không. Thắng: nhiều chuyển động có ý hơn neo. Hoà: tương đương. Thua: có chuyển động không gắn với lời, nhiều hơn neo.",
+      "anchors": [
+        "ref-01",
+        "ref-02",
+        "ref-03",
+        "ref-04",
+        "ref-05"
+      ]
+    },
+    {
+      "id": "depth",
+      "name": "Chiều sâu và chất của liên tục",
+      "question": "Giữa các cảnh có lớp trước sau, máy quay có chủ đích và biến đổi có nghĩa không, hay chỉ cắt và hiện?",
+      "pairing": "Xem hai clip cạnh nhau ở các ranh giới cảnh. Thắng: ranh giới mới liền mạch hơn neo (vật mang sang, thu phóng, biến hình có nghĩa). Hoà: tương đương. Thua: cảnh nhảy cắt hoặc hiện thay thế rõ hơn neo.",
+      "anchors": [
+        "ref-01",
+        "ref-02",
+        "ref-03",
+        "ref-04",
+        "ref-05"
+      ]
+    },
+    {
+      "id": "understand",
+      "name": "Hiểu",
+      "question": "Tắt tiếng, người xem có nắm được ý chính của đoạn không?",
+      "pairing": "Tắt tiếng cả hai clip, xem một lượt, viết ý chính bằng một câu cho mỗi clip. Thắng: ý của clip mới rõ hơn. Hoà: nắm được ý ngang nhau. Thua: clip mới phải bật tiếng mới hiểu mà neo thì không.",
+      "anchors": [
+        "ref-01",
+        "ref-02",
+        "ref-03",
+        "ref-04",
+        "ref-05"
+      ]
+    },
+    {
+      "id": "slide-test",
+      "name": "Phép thử slide",
+      "question": "Chỉ xem khung cuối mỗi cảnh thì có mất thông tin không? Mất thì chuyển động đang làm việc, không mất thì cảnh chỉ là slide.",
+      "pairing": "Xem ảnh ghép khung cuối của mỗi cảnh (strip.ts: buildLastFrameSheet) rồi xem clip. Thắng: xem clip cho nhiều thông tin hơn xem ảnh ghép so với neo. Hoà: tương đương. Thua: ảnh ghép đã đủ thông tin, không có gì thêm trong chuyển động.",
+      "anchors": [
+        "ref-01",
+        "ref-02",
+        "ref-03",
+        "ref-04",
+        "ref-05"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "ref-01",
+      "title": "On Hand BI: Skill, CLI, MCP server, Plugin: khác nhau ở đâu?",
+      "link": "https://www.youtube.com/watch?v=En0cxooTY_E",
+      "startFrame": null,
+      "endFrame": null,
+      "contentHash": null
+    },
+    {
+      "id": "ref-02",
+      "title": "Mọt Công Nghệ: Nếu ngay bây giờ Nvidia 'sập' thì ai được hưởng lợi nhiều nhất?",
+      "link": "https://www.youtube.com/watch?v=nP32w13OE4Y",
+      "startFrame": null,
+      "endFrame": null,
+      "contentHash": null
+    },
+    {
+      "id": "ref-03",
+      "title": "Mọt Công Nghệ: Google, OpenAI hay Anthropic: cuộc đua AI nghìn tỷ đô",
+      "link": "https://www.youtube.com/watch?v=L17E8J8yreQ",
+      "startFrame": null,
+      "endFrame": null,
+      "contentHash": null
+    },
+    {
+      "id": "ref-04",
+      "title": "Đất: Sức Mạnh Của Claude?",
+      "link": "https://www.youtube.com/watch?v=q7fKeP6S6Ds",
+      "startFrame": null,
+      "endFrame": null,
+      "contentHash": null
+    },
+    {
+      "id": "ref-05",
+      "title": "Đất: ElevenLabs: Giọng Đọc AI Tốt Nhất Hiện Nay?",
+      "link": "https://www.youtube.com/watch?v=_muzyIA0594",
+      "startFrame": null,
+      "endFrame": null,
+      "contentHash": null
+    }
+  ]
+}
