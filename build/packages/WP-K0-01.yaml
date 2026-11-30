@@ -1,0 +1,16 @@
+id: WP-K0-01
+goal: "Khung repo, ảnh Docker ghim digest, CI một job, lệnh kiểm owns"
+milestone: K0
+lane: "tuần tự"
+depends: []
+owns: ["./ (gốc repo)", "build/", ".github/"]
+reads: ["docs/design.md", "docs/plan.md"]
+out_of_scope: ["hợp đồng", "mã sản phẩm"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "CI dựng một composition trống đúng số khung"
+  - "lệnh kiểm 'diff nằm trong owns' bắt được ca vi phạm cài sẵn"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending

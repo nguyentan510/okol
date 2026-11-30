@@ -1,0 +1,16 @@
+id: WP-K0-05
+goal: "Vân tay, bộ nhớ đệm theo nội dung, file khoá"
+milestone: K0
+lane: "C"
+depends: ["WP-K0-02"]
+owns: ["packages/store/"]
+reads: ["packages/contracts/", "fixtures/demo/", "docs/design.md (mục Vân tay phân đoạn)"]
+out_of_scope: ["hợp đồng", "CLI", "dựng hình"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "đổi từng loại đầu vào thì đúng tập phân đoạn bị đánh dấu cũ"
+  - "ngắt tiến trình giữa lúc ghi không để lại file hỏng"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending

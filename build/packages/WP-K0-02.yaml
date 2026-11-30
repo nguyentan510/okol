@@ -1,0 +1,17 @@
+id: WP-K0-02
+goal: "Hợp đồng v0 và fixtures/demo"
+milestone: K0
+lane: "tuần tự"
+depends: ["WP-K0-01"]
+owns: ["packages/contracts/", "fixtures/demo/"]
+reads: ["docs/design.md (mục Hợp đồng dữ liệu, Kiến trúc)"]
+out_of_scope: ["hiện thực module nào khác"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "mỗi hợp đồng có một ca đạt và một ca hỏng"
+  - "fixtures/demo qua kiểm"
+  - "phiên bản Zod khớp phiên bản Remotion yêu cầu (ghi ADR)"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending

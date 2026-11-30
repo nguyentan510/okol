@@ -1,0 +1,17 @@
+id: WP-K0-06
+goal: "Giọng theo câu và timeline theo khung"
+milestone: K0
+lane: "B"
+depends: ["WP-K0-02"]
+owns: ["packages/voice/"]
+reads: ["packages/contracts/", "fixtures/demo/"]
+out_of_scope: ["căn chỉnh cưỡng bức"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "mọi mốc có số khung nguyên"
+  - "tổng mẫu bằng tổng khung nhân 1600"
+  - "sửa một beat chỉ đổi một take"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending

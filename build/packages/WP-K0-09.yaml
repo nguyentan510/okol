@@ -1,0 +1,17 @@
+id: WP-K0-09
+goal: "Lát cắt dọc trên máy mục tiêu và báo cáo K0"
+milestone: K0
+lane: "tích hợp"
+depends: ["WP-K0-06", "WP-K0-07", "WP-K0-08"]
+owns: ["bench/", "docs/k0-report.md"]
+reads: ["mọi packages/"]
+out_of_scope: ["sửa module; lỗi tìm thấy thành gói sửa riêng"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "báo cáo có khung/giây, RAM đỉnh theo thời gian, chi phí cố định mỗi phân đoạn với concurrency 2, 3, 4, ghi dưới khoá máy"
+  - "ngắt tiến trình rồi chạy tiếp không dựng lại phân đoạn đã xong"
+  - "ba câu hỏi trong docs/adr/README.md đã có ADR trả lời"
+  - "không file nào ngoài owns bị đổi"
+human_gate: "chủ dự án duyệt docs/k0-report.md"
+max_returns: 2
+status: pending

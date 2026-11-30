@@ -1,0 +1,18 @@
+id: WP-K0-07
+goal: "okol doctor cho một provider, phong bì, sổ JSONL"
+milestone: K0
+lane: "C"
+depends: ["WP-K0-02"]
+owns: ["packages/agents/"]
+reads: ["packages/contracts/"]
+out_of_scope: ["tự chuyển đường", "provider thứ hai"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "providers.json không chứa khoá hay token"
+  - "một lời gọi theo hợp đồng mẫu trả ok"
+  - "mỗi lời gọi có một dòng sổ ghi đường đã dùng"
+  - "kết quả dò năng lực ảnh/video/âm thanh ghi vào ADR"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending

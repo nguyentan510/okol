@@ -1,0 +1,18 @@
+id: WP-K0-08
+goal: "Dựng phân đoạn, nối không nén lại, ghép tiếng"
+milestone: K0
+lane: "A"
+depends: ["WP-K0-03", "WP-K0-04", "WP-K0-05"]
+owns: ["packages/render/"]
+reads: ["packages/contracts/", "packages/kit/", "packages/store/", "fixtures/demo/"]
+out_of_scope: ["phối âm, nhạc (K2)"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "ffprobe đúng số khung và EncodeProfile"
+  - "framemd5 bản nối bằng các clip ghép lại, lệch 0 khung"
+  - "chạy lần hai trúng đệm hoàn toàn"
+  - "clip lệch EncodeProfile bị từ chối"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending

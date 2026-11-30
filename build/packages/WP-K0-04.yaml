@@ -1,0 +1,16 @@
+id: WP-K0-04
+goal: "Kiểm khung: boxes.jsonl, dải khung, so khung, số đo tối thiểu"
+milestone: K0
+lane: "A"
+depends: ["WP-K0-02"]
+owns: ["packages/verify/"]
+reads: ["packages/contracts/", "fixtures/demo/"]
+out_of_scope: ["bảng chấm đầy đủ (K1)"]
+verify: []  # Builder của WP-K0-01 đặt tên lệnh; gói sau điền lệnh cụ thể, Reviewer chạy lại
+done:
+  - "bắt đủ các khung lỗi cài sẵn trên fixtures"
+  - "không báo sai trên fixtures sạch"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+status: pending
