@@ -1,0 +1,7 @@
+{
+  "project": "v0",
+  "title": "Ly cà phê đi đâu",
+  "intent": "Dự án giả để thử pipeline: hai chương ngắn về hành trình của một ly cà phê.",
+  "audience": "Đội xây dựng okol; không phát hành.",
+  "targetDurationFrames": 270
+}

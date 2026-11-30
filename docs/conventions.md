@@ -67,7 +67,7 @@ Mọi định danh nội dung viết thường, không dấu, không khoảng tr
 | Diễn viên | kebab-case, duy nhất trong phân đoạn | `ly-ca-phe` | |
 | Tư thế | kebab-case | `ly-giua-khung` | Định nghĩa trong bảng phác |
 | Motif | kebab-case | `ly-ca-phe` | Khai trong bible |
-| Vùng | tên tiếng Anh trong tập đóng của kit | `left`, `center`, `right`, `top`, `bottom` | Tập đầy đủ do `WP-K0-03` chốt |
+| Vùng | tên tiếng Anh trong tập đóng của kit | `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`, `full`, `caption` | Mười một vùng, xuất ở `ZONES` của `@okol/kit`; lý do ở `docs/adr/0005-*` |
 | Dữ kiện | `f<NNN>` | `f012` | Không dùng tiền tố `k` |
 | Nguồn | `src<NN>` | `src04` | |
 | Tài sản | `art/<slug>.svg` | `art/ly-ca-phe.svg` | Bộ phận trong SVG có `id` kebab-case |
@@ -104,7 +104,7 @@ Thêm một giá trị vào tập đóng là thay đổi hợp đồng: chỉ qu
 - Tên hợp đồng: `<miền>.<thứ>`, viết thường, dấu chấm. **[lint]** Ví dụ: `script.beat`, `segment.spec`, `board.segment`, `timeline`, `encode.profile`, `envelope.request`, `envelope.response`, `ledger.entry`, `thresholds`, `bible`, `scene.graph`, `review.segment`, `producer.decision`.
 - Phiên bản: `<chính>.<phụ>`. Tăng số chính khi một file cũ không còn hợp lệ; khi đó phải kèm hàm chuyển file cũ.
 - Trong mã: schema Zod tên `<PascalCase>Schema`, kiểu suy ra tên `<PascalCase>`: `SegmentSpecSchema`, `SegmentSpec`.
-- Khoá JSON: camelCase. **[lint]** Không khoá động: mọi tập hợp là mảng các phần tử có `id`.
+- Khoá JSON: camelCase. **[lint]** Không khoá động: mọi tập hợp là mảng. Phần tử phải có `id` khi được tạo tác khác hoặc vân tay tham chiếu tới (beat, phân đoạn, cảnh, dữ kiện, take); danh sách giá trị có thứ tự chỉ dùng bên trong một phần tử (ví dụ `tokens`, `cues` của một beat) được phép không có `id` và được xác định bằng vị trí.
 - Trường tuỳ chọn viết thành kiểu cho phép `null` và vẫn nằm trong `required`.
 - Trường vân tay không bao giờ nằm trong tạo tác do tác nhân viết.
 
@@ -119,6 +119,7 @@ Thêm một giá trị vào tập đóng là thay đổi hợp đồng: chỉ qu
 | `projects/<id>/sources/<src>.json` | Bản chụp nội dung nguồn và hash |
 | `projects/<id>/bible.json` | Bible |
 | `projects/<id>/board/<phân đoạn>.json` | Bảng phác |
+| `projects/<id>/segments/<phân đoạn>.json` | Đặc tả phân đoạn (`segment.spec`) |
 | `projects/<id>/audio/<take>.wav` | Take giọng |
 | `projects/<id>/timeline.json` | Mốc lời theo khung |
 | `projects/<id>/art/<slug>.svg` | Minh hoạ |

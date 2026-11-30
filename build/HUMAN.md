@@ -31,6 +31,12 @@ Chặn: mọi gói việc. Không gói nào được giao trước khi đủ sá
 - [x] **Trần vòng chấm và thời gian phản hồi.** Số vòng tối đa ở mỗi điểm chấm, và thời gian phản hồi tự cam kết: chủ dự án để phiên hỗ trợ đề xuất. Đề xuất: tối đa **3 vòng** ở mỗi điểm chấm; hết 3 vòng mà chưa đạt thì Orchestrator chia lại việc hoặc mở điểm chờ người mới. Thời gian phản hồi: **48 giờ** kể từ lúc Orchestrator mở điểm chờ. Ghi vào `okol.thresholds.json` ở `build.ownerScoringRoundsCap`.
 - [x] **Đoạn lời giữ kín** (cấp trước K4, giữ ngoài repo). Khoảng 60 giây, nhịp trầm. Đã chuẩn bị: chủ dự án đồng ý cấp trước K4; chưa chuẩn bị.
 
+## HG-K0-1: giấy phép GSAP
+
+Không chặn gói nào đang chạy; chặn việc dùng GSAP trong video phát hành.
+
+- [ ] Kit dùng `gsap` qua `@remotion/gsap` (thử ở `WP-K0-03`, đạt). Giấy phép GSAP ghi là dùng "no charge" theo điều khoản riêng của nhà phát hành. Chủ dự án đọc điều khoản hiện hành và xác nhận được dùng cho video của mình. Kết luận (được dùng / không, thay bằng `spring()` và `interpolate()`):
+
 ## Các điểm chờ kế tiếp (Orchestrator mở khi tới)
 
 | Điểm | Mốc | Chủ dự án nhận | Câu hỏi |
