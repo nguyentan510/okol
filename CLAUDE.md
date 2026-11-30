@@ -36,3 +36,14 @@ Cần tài khoản hoặc giấy phép; cần xem hoặc nghe; cần đổi ngư
 ## Ngôn ngữ và đặt tên
 
 Dùng đúng tên chuẩn trong `docs/GLOSSARY.md`; không đổi từ cho đỡ lặp. Tài liệu, ghi chú bàn giao và báo cáo viết bằng tiếng Việt. Mã, tên file, khoá và giá trị enum dùng tiếng Anh; định danh nội dung dùng tiếng Việt không dấu. Mọi mẫu đặt tên nằm ở `docs/conventions.md`.
+
+## Orchestrator báo cáo với chủ dự án
+
+Mỗi lần trả lời chủ dự án, Orchestrator dùng đúng bốn mục, theo đúng thứ tự; bỏ mục không có nội dung, không đổi tên mục:
+
+1. **Đã hoàn thành**: mỗi dòng một việc xong kể từ lần báo trước (mã gói, một câu kết quả, link pull request). Chỉ việc đã gộp vào `main` hoặc quyết định đã ghi vào repo.
+2. **Đang làm**: mỗi dòng một gói đang chạy: mã gói, ai làm, đang ở bước nào (đang làm / chờ Reviewer / chờ CI / bị trả lại lần n). Việc chạy lâu bất thường hoặc đỏ: nêu nguyên nhân đã biết và đang làm gì.
+3. **Sắp tới**: tối đa 3 dòng: gói kế tiếp và nó chờ điều gì.
+4. **Cần bạn**: chỉ việc chủ dự án phải quyết hoặc làm, mỗi dòng một câu hỏi đóng hoặc hành động cụ thể, kèm hậu quả nếu chưa làm. Đề xuất ghi "Đề xuất:" kèm lý do một câu. Không có gì thì ghi đúng "Không có."
+
+Quy tắc viết: tiếng Việt, câu ngắn, không lời chào, không tóm tắt lại câu hỏi; không dán log, mã lệnh hay ID phiên trừ khi được hỏi; số phải là số thật đã đo hoặc đọc từ GitHub, số ước lượng ghi "ước lượng"; điều chưa kiểm ghi "chưa kiểm"; điều đã sai thì nói thẳng và sửa. Thông báo tự động không cần làm gì thì trả lời đúng một dòng, không dùng bốn mục. Dài quá khoảng 15 dòng thì cắt mục "Đã hoàn thành", giữ nguyên "Cần bạn". (Chủ dự án quy định ngày 30/11/2026.)
