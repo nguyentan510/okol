@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "clip": "<đường dẫn hoặc id lượt dựng của clip mới>",
+  "results": [
+    {
+      "row": "reason",
+      "anchor": "ref-01",
+      "outcome": null
+    },
+    {
+      "row": "depth",
+      "anchor": "ref-01",
+      "outcome": null
+    },
+    {
+      "row": "understand",
+      "anchor": "ref-01",
+      "outcome": null
+    },
+    {
+      "row": "slide-test",
+      "anchor": "ref-01",
+      "outcome": null
+    }
+  ]
+}
