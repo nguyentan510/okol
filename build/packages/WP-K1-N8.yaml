@@ -5,7 +5,8 @@ wave: K1-d1
 type: A                   # ADR mới; phép đo hiệu năng trên máy mục tiêu
 lane: "sequential"
 depends: ["WP-K1-05", "WP-K1-06"]
-owns: ["bench/results/k1-concurrency.json", "docs/adr/0022-concurrency-sau-k1.md"]
+owns: ["bench/results/k1-concurrency.json", "docs/adr/0022-concurrency-sau-k1.md", "bench/src/cli.ts", "bench/src/workspace.ts", "bench/README.md"]
+# owns mở rộng 01/12/2026 theo needs-decision r1: bench/src chỉ đo fixtures/demo; thêm lệnh matrix-k1 đọc projects/v1 và hai cảnh vàng, dùng lại measureSegment, TreeSampler và khoá máy
 reads: ["bench/", "projects/v1/", "goldens/", "packages/render/", "docs/k0-report.md", "docs/adr/0011-goi-webpack-chung-va-onphase.md"]
 adr: "0022"
 context:
@@ -16,7 +17,7 @@ context:
   - path: "goldens/qua-trinh/build.ts"
     why: "cờ --concurrency của cảnh vàng"
 ask_before:
-  - "cần sửa bench/src hay packages/render để đo được"
+  - "cần sửa packages/render, hoặc sửa bench/src ngoài cli.ts và workspace.ts"
   - "kết quả gợi ý đổi concurrency mặc định (hiện 4): ghi đề xuất vào ADR và báo needs-decision, không tự đổi"
   - "hai lần đo cùng mức lệch trên 10%"
 extra_checks:
@@ -31,4 +32,4 @@ done:
 human_gate: null
 max_returns: 2
 round: 1
-status: assigned
+status: assigned          # needs-decision r1 đã trả lời: mở rộng owns
