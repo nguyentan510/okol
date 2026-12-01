@@ -115,6 +115,27 @@ test("đường cong: c2.s01 đạt; chuyển động đều thì hỏng; chuy�
   assert.equal(eased.ok, true);
 });
 
+// Vật hiện ra từ khung 3 (chưa có hộp trước đó), độ mờ và vị trí tăng theo hàm cho trước trong 14 khung.
+const appear = (ease: (t: number) => number): BoxRow[] =>
+  Array.from({ length: 14 }, (_, i) => row(3 + i, "a", 200 * ease(i / 13), ease(i / 13)));
+
+test("đường cong: vật hiện ra bằng chuyển động tuyến tính thì hỏng; hiện ra có giảm tốc thì đạt", () => {
+  const linear = checkCurve(appear((t) => t), P);
+  assert.equal(linear.ok, false);
+  assert.match(linear.failures[0] as string, /CURVE_CONSTANT: a/);
+  assert.equal(checkCurve(appear((t) => 1 - (1 - t) ** 3), P).ok, true);
+});
+
+test("đường cong: khung độ mờ dưới 0,5 không tính vào tốc độ; đoạn còn quá ít khung tính được thì không xét", () => {
+  // Hộp đã có từ khung 0 nhưng mờ 0 rồi tăng tuyến tính: các khung dưới 0,5 bị bỏ, phần còn lại đều nên hỏng.
+  const fade = track("a", 14, (f) => f * 10, (f) => Math.min(1, f / 13));
+  const hidden = checkCurve(fade, P);
+  assert.equal(hidden.ok, false);
+  // Chỉ 3 khung đủ rõ trong đoạn 14 khung: dưới curveMinRunFrames nên không xét.
+  const brief = checkCurve(track("a", 14, (f) => f * 10, (f) => (f < 11 ? 0 : 1)), P);
+  assert.equal(brief.measures["runsChecked"], 0);
+});
+
 test("đường cong: đoạn chuyển động ngắn hơn ngưỡng không bị xét", () => {
   assert.equal(checkCurve(track("a", 3, (f) => f * 10), P).measures["runsChecked"], 0);
 });

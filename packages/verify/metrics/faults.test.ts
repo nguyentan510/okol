@@ -1,4 +1,5 @@
-// Bộ lỗi phát triển (WP-K1-07, docs/adr/0021): tám bản hỏng của phân đoạn c1.s01, mỗi bản làm hỏng đúng một dòng máy.
+// Bộ lỗi phát triển (WP-K1-07, docs/adr/0021): chín bản hỏng của phân đoạn c1.s01, mỗi bản làm hỏng đúng một dòng máy
+// (tám dòng, mỗi dòng một lỗi; lỗi 09 của WP-K1-N9 là lỗi thứ hai của dòng đường cong: tuyến tính khi hiện ra).
 // Ca thử chỉ đọc file đã lưu trong fixtures/faults-dev/: không dựng lại, không cần Chrome. Ngưỡng đọc từ bản đóng băng
 // fixtures/faults-dev/thresholds.json, không đọc okol.thresholds.json sống của repo.
 import assert from "node:assert/strict";
@@ -67,12 +68,12 @@ const faultDirs = readdirSync(FAULTS, { withFileTypes: true }).filter((e) => e.i
 const info = (slug: string): FaultInfo => JSON.parse(readFileSync(path.join(FAULTS, slug, "fault.json"), "utf8")) as FaultInfo;
 const started = Date.now();
 
-test("bộ lỗi có tám thư mục, mỗi dòng máy đúng một lỗi, đúng thứ tự bảng chấm", () => {
-  assert.equal(faultDirs.length, 8);
+test("bộ lỗi có chín thư mục: tám dòng máy theo thứ tự bảng chấm, lỗi 09 thêm cho dòng đường cong", () => {
+  assert.equal(faultDirs.length, 9);
   faultDirs.forEach((slug, i) => {
     const fault = info(slug);
     assert.equal(slug.slice(0, 2), String(i + 1).padStart(2, "0"));
-    assert.equal(fault.row, ROWS[i], `${slug}: dòng máy`);
+    assert.equal(fault.row, i < ROWS.length ? ROWS[i] : "curve", `${slug}: dòng máy`);
     assert.equal(slug.slice(3).split("-")[0], fault.row, `${slug}: tên thư mục mang tên dòng`);
     assert.ok(fault.description.length > 0 && fault.expect.length > 0);
     assert.equal(fault.segment, SEGMENT);
