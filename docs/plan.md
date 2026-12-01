@@ -18,20 +18,20 @@ K0, K1 và K2 được chia tới từng gói việc. K3–K6 chỉ chia tới t
 
 ## Đội xây dựng
 
-Ba vai có quyền tách bạch: Orchestrator chia và gộp nhưng không viết mã, Builder viết mã nhưng không gộp, Reviewer kiểm nhưng không sửa. Cách làm chi tiết (định danh phiên, vòng đời, phiếu giao việc, báo cáo) nằm ở `docs/agents.md`.
+Ba vai có quyền tách bạch: Orchestrator chia và gộp nhưng không viết mã, Builder viết mã nhưng không gộp, Reviewer kiểm nhưng không sửa. Đội làm theo bản lite: mọi gói làm và kiểm trên git của máy, gom theo đợt, mỗi đợt đẩy GitHub một lần. Cách làm chi tiết nằm ở `docs/agents.md`.
 
 | Vai | Làm | Không được làm | Ngữ cảnh được nhận |
 | --- | --- | --- | --- |
-| Orchestrator | Chia mốc thành gói; giao gói; gộp khi Reviewer đạt và CI xanh; soạn điểm chờ người; ghi trạng thái | Viết mã sản phẩm; tự qua điểm chờ người; đổi ngưỡng | Bản thiết kế, kế hoạch, trạng thái, báo cáo của Reviewer |
-| Builder (2–3) | Một gói mỗi lúc, trong một worktree, nhánh `wp/<id viết thường>`; tự chạy `verify`; viết ghi chú bàn giao | Ghi ngoài `owns`; sửa hợp đồng, `package.json`, Dockerfile, lõi kit ngoài gói tuần tự; nới ca thử hoặc ngưỡng | File gói việc, các đường dẫn trong `reads`, phần thiết kế liên quan |
-| Reviewer | Đọc gói và diff bằng ngữ cảnh mới; tự chạy lại `verify`; kiểm điều kiện xong, phạm vi, và việc ca thử hay ngưỡng có bị nới | Sửa mã; gộp; đọc lập luận của Builder ngoài ghi chú bàn giao; chấm đẹp xấu | File gói việc, diff, ghi chú bàn giao, kết quả `verify`, vật liệu duyệt hình |
+| Orchestrator | Chia mốc thành gói và đợt; giao gói; đọc diff gói loại B; tích hợp gói vào nhánh đợt khi lệnh kiểm gói đạt (và Reviewer đạt với gói loại A); đẩy đợt khi lệnh kiểm đợt đạt, gộp khi CI xanh; soạn điểm chờ người; ghi trạng thái | Viết mã sản phẩm; tự qua điểm chờ người; đổi ngưỡng | Bản thiết kế, kế hoạch, trạng thái, báo cáo của Reviewer |
+| Builder (tối đa 2) | Tác nhân con; một gói mỗi lúc, trong một worktree, nhánh `wp/<id viết thường>` chỉ trên máy; tự chạy lệnh kiểm gói; viết ghi chú bàn giao | Ghi ngoài `owns`; sửa hợp đồng, `package.json`, Dockerfile, lõi kit ngoài gói tuần tự; nới ca thử hoặc ngưỡng | File gói việc, các đường dẫn trong `reads`, phần thiết kế liên quan |
+| Reviewer (chỉ gói loại A) | Đọc gói và diff bằng ngữ cảnh mới; tự chạy lại `verify`; kiểm điều kiện xong, phạm vi, và việc ca thử hay ngưỡng có bị nới | Sửa mã; gộp; đọc lập luận của Builder ngoài ghi chú bàn giao; chấm đẹp xấu | File gói việc, diff, ghi chú bàn giao, kết quả `verify`, vật liệu duyệt hình |
 
 Model: Orchestrator dùng Claude Opus 5.5 với effort medium; Builder và Reviewer dùng Claude Sonnet 5.5 với effort medium (quyết định của chủ dự án ngày 30/11/2026, bảng ở `CLAUDE.md`).
 
 Quy tắc song song:
 
 - Mỗi mốc mở bằng các gói tuần tự (hợp đồng, khung chung) và đóng bằng một gói tích hợp làm ra sản phẩm thật. Ở giữa, các làn A, B, C chạy song song trên fixtures.
-- Mỗi thư mục có đúng một gói sở hữu tại một thời điểm. CI từ chối diff chạm file ngoài `owns`.
+- Mỗi thư mục có đúng một gói sở hữu tại một thời điểm. `check:owns` từ chối diff chạm file ngoài `owns` trước khi gói được tích hợp vào nhánh đợt.
 - `packages/contracts`, `fixtures/`, lõi `packages/kit`, Dockerfile và `EncodeProfile` chỉ đổi qua gói tuần tự. Hợp đồng lõi do một Builder viết, Reviewer duyệt rồi đóng băng.
 - Thử chức năng chạy trong container của từng Builder, cùng digest ảnh Docker. Phép đo hiệu năng và bản dựng nghiệm thu chỉ chạy trên máy mục tiêu, lần lượt, qua một khoá máy.
 - Gói có điểm chờ người không được nằm trên đường găng của làn khác.

@@ -4,7 +4,7 @@
 
 ## Giao thức tác nhân
 
-Mọi tác nhân làm theo `docs/agents.md`: vai, định danh phiên, vòng đời gói việc, phiếu giao việc, báo cáo, ghi chú bàn giao và báo cáo Reviewer. File gói việc theo mẫu `build/packages/_template.yaml` (mục 4 của `docs/agents.md`). Tên file, khoá, giá trị enum và mã lỗi dùng tiếng Anh; thuật ngữ dùng tên chuẩn tiếng Việt trong `docs/glossary.md`; mô tả và diễn giải viết tiếng Việt.
+Mọi tác nhân làm theo `docs/agents.md` (bản lite): làm và kiểm trên git của máy, Builder và Reviewer là tác nhân con trong cùng máy, Reviewer chỉ cho gói loại A, mỗi đợt đẩy GitHub một lần qua một pull request. File gói việc theo mẫu `build/packages/_template.yaml` (mục 4 của `docs/agents.md`). Tên file, khoá, giá trị enum và mã lỗi dùng tiếng Anh; thuật ngữ dùng tên chuẩn tiếng Việt trong `docs/glossary.md`; mô tả và diễn giải viết tiếng Việt.
 
 ## Model cho từng vai
 
@@ -14,7 +14,7 @@ Mọi tác nhân làm theo `docs/agents.md`: vai, định danh phiên, vòng đ�
 | Builder | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | medium |
 | Reviewer | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | medium |
 
-Orchestrator truyền đúng model và effort khi tạo phiên con Builder hoặc Reviewer. Đổi bảng này là quyết định của chủ dự án.
+Orchestrator truyền đúng model và effort khi tạo tác nhân con Builder hoặc Reviewer. Đổi bảng này là quyết định của chủ dự án.
 
 ## Quy tắc cứng
 
@@ -26,6 +26,8 @@ Orchestrator truyền đúng model và effort khi tạo phiên con Builder hoặ
 6. Bị trả lại quá `max_returns` thì dừng; Orchestrator chia lại gói hoặc mở điểm chờ người.
 7. Mọi thứ ghi "cần kiểm chứng" trong thiết kế phải được trả lời bằng phép thử, không bằng suy đoán. Kết quả ghi vào `docs/adr/`.
 8. Số ADR do Orchestrator cấp trong trường `adr` của file gói. Builder chỉ dùng đúng số đó; gói cần thêm ADR thì xin số mới, không tự chọn.
+9. Chỉ đẩy lên GitHub nhánh đợt đã qua lệnh kiểm đợt (`docs/agents.md`, mục 5). Nhánh gói `wp/*` không bao giờ được đẩy.
+10. Gói đụng `packages/contracts`, lõi `packages/kit`, `fixtures/` hoặc ngưỡng luôn là loại A.
 
 ## Dừng và hỏi chủ dự án khi
 
