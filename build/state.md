@@ -11,7 +11,6 @@ Chỉ Orchestrator ghi file này.
 
 | Mã | Câu hỏi | Đề xuất | Hậu quả nếu chưa trả lời |
 | --- | --- | --- | --- |
-| D-K1-1 | Bật sao lưu giữa đợt lên nhánh `wip/*`? | Có, vì máy có thể bị thu hồi khi rảnh và nhánh `wip/*` không chạy CI | Mất máy giữa đợt thì mất việc chưa đẩy của đợt |
 | D-K1-2 | Ai tạo repo private cho `WP-K1-08`? | Chủ dự án tạo, cho Orchestrator quyền ghi | `WP-K1-08` chưa giao được |
 | D-K1-3 | Xoá 10 nhánh cũ trên GitHub (`wp/k0-01`…`wp/k0-07`, `wp/k0-n1`, `claude/compassionate-cerf-53tbwg`, `docs/glossary-naming`)? | Có, các gói đó đã gộp | Không ảnh hưởng việc làm, chỉ rối danh sách nhánh |
 
@@ -22,7 +21,7 @@ Chỉ Orchestrator ghi file này.
 - **Thực thi:** Builder và Reviewer là tác nhân con trong cùng máy với Orchestrator, mỗi gói một worktree và một nhánh `wp/*` chỉ trên máy. Chỉ nhánh đợt `dot/k<mốc>-d<n>` được đẩy lên GitHub, một pull request mỗi đợt.
 - **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; tác nhân con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`).
 - **Giới hạn đồng thời:** tối đa 2 Builder chạy cùng lúc (chủ dự án quyết 30/11/2026). Lệnh kiểm đợt và phép đo hiệu năng chạy khi không Builder nào chạy.
-- **Sao lưu giữa đợt:** tắt (mặc định của bản lite). Chủ dự án bật thì đẩy nhánh `wip/k<mốc>-d<n>` sau mỗi lần tích hợp, không mở pull request.
+- **Sao lưu giữa đợt:** bật (chủ dự án duyệt D-K1-1 ngày 01/12/2026). Orchestrator đẩy nhánh `wip/k<mốc>-d<n>` sau mỗi lần tích hợp, không mở pull request; xoá khi đợt gộp.
 - **Máy mục tiêu:** container cloud (4 lõi, 15 GB RAM, không GPU, Docker có nhưng phải tự chạy `dockerd`), theo chọn của chủ dự án; máy local của chủ dự án (4 lõi, 16 GB) là dự phòng. Mỗi lần đo ghi `lscpu` và `free`; hai lần đo lệch đáng kể thì chuyển sang máy local.
 
 ## K1: thứ tự giao
