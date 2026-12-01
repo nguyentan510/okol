@@ -123,3 +123,9 @@ export async function prepareProject(name = "project"): Promise<SliceProject> {
     voice: { cacheHits: voice.cacheHits, cacheMisses: voice.cacheMisses, takes: voice.takes.length, durationFrames: voice.timeline.durationFrames },
   };
 }
+
+// Dự án có sẵn trong repo (projects/v1, goldens/*): đọc tại chỗ, không sao chép, không dựng giọng. Mã cảnh và timeline đã nằm trong repo.
+export function loadExistingProject(dir: string): SliceProject {
+  const inputs = loadProjectInputs(dir);
+  return { dir: inputs.dir, inputs, voice: { cacheHits: 0, cacheMisses: 0, takes: 0, durationFrames: inputs.timeline.durationFrames } };
+}

@@ -1,19 +1,21 @@
 # Bàn giao WP-K1-N8 (vòng 1): needs-decision
 
 ## 1. Đã làm
-Chưa đo. Chỉ đọc file gói, `docs/k0-report.md` (mục đo concurrency), `bench/src/cli.ts`, `bench/src/workspace.ts`, `bench/src/phases.ts` và `goldens/qua-trinh/build.ts`. Không có file nào trong `owns` được tạo; chưa chạy lệnh kiểm nào.
+- Merge `dot/k1-d1` (owns đã mở rộng) vào `wp/k1-n8`.
+- Thêm lệnh `matrix-k1` vào `bench/src/cli.ts` và hàm `loadExistingProject` vào `bench/src/workspace.ts`; dùng lại `measureSegment`, `TreeSampler`, khoá máy. Không sửa `packages/render` hay file `bench/src` khác. Không thêm `bench/README.md` (không cần).
+- Đo 24 lần (concurrency 1 đến 4, hai vòng xen kẽ, ba nguồn: `projects/v1`, `goldens/qua-trinh`, `goldens/so-sanh`) sau một lần khởi động mỗi phân đoạn bị bỏ. Kết quả: `bench/results/k1-concurrency.json` (có `lscpu`, `free`, từng lần: mức, nguồn, số khung, tổng giây, khung/giây, RSS đỉnh, hash lệch).
+- ADR `docs/adr/0022-concurrency-sau-k1.md`: bảng kết quả, so với K0, đề xuất giữ 4.
 
-## 2. Vì sao dừng
-Công cụ đo hiện có không đo được `projects/v1`:
-- `matrix` và `slice` của `bench/src/cli.ts` luôn gọi `prepareProject()`, vốn sao chép `fixtures/demo` và ghi đè mã cảnh bằng mã riêng của bench. Không có cờ hay biến môi trường để trỏ sang `projects/v1`.
-- Đo ba phân đoạn `projects/v1` (c1.s01, c1.s02, c1.s03) với RSS đỉnh cả cây tiến trình, mức 1 đến 4 xen kẽ, chỉ làm được nếu thêm một lệnh vào `bench/src` hoặc viết công cụ mới; cả hai thuộc `ask_before` của gói và không nằm trong `owns`.
-- Hai cảnh vàng đo được bằng công cụ có sẵn (`node goldens/<tên>/build.ts --concurrency N --skip-second-render` chạy dưới `node bench/src/cli.ts locked --`), nhưng đó chỉ là một nửa phạm vi.
+## 2. Số đo chính
+Gộp cả năm nguồn-lượt: mức 1, 2, 3, 4 cho 8,28, 16,21, 23,00, 29,17 khung/giây; RSS đỉnh 741, 987, 1.197, 1.440 MB. Hash khung lệch 0 trên mọi lần.
 
 ## 3. Quyết định cần có
-Xem mục `decisions` của báo cáo.
+`goldens/qua-trinh` ở concurrency 4: hai lần đo 30,75 và 26,78 khung/giây, lệch 14,8% (trên ngưỡng 10% của `ask_before`). Mọi ô khác lệch dưới 8%. Thứ tự không đổi. Chi tiết ở ADR, mục "Độ nhiễu".
 
-## 4. Số đo
-Chưa có.
+## 4. Lưu ý
+- Lần chạy `matrix-k1` đầu bị công cụ dừng giữa chừng (hết thời gian chờ lệnh nền); đã chạy lại từ đầu, số đo là của lần chạy lại. Gói webpack trúng đệm lúc đo nên tổng giây không gồm chi phí gói lần đầu.
+- Khung/giây ở đây tính trên cả pha `render` (ADR 0011), không so thẳng từng số với K0.
+- Đề xuất concurrency giữ 4, không đổi mặc định.
 
 ## 5. Chưa kiểm
-Toàn bộ lệnh kiểm gói, mọi phép đo, ADR 0022.
+Nguyên nhân chênh 14,8%; chi phí gói lần đầu; cảnh nặng; dựng song song hai phân đoạn; máy thứ hai.

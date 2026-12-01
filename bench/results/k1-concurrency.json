@@ -1,0 +1,1163 @@
+{
+  "machine": {
+    "startedAt": "2026-12-01T04:23:06.388Z",
+    "node": "v22.23.5",
+    "nproc": "4",
+    "cpus": 4,
+    "memTotalMb": 16087,
+    "loadavg": [
+      4.24,
+      3.54,
+      2.73
+    ],
+    "uname": "Linux vm 6.18.44-fc-v1045 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux",
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor @ 2.30GHz\nCPU family:                              6\nModel:                                   173\nThread(s) per core:                      1\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4600.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               192 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                8 MiB (4 instances)\nL3 cache:                                504 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "free": "               total        used        free      shared  buff/cache   available\nMem:           16087         996       12778          12        2603       15090\nSwap:              0           0           0\n"
+  },
+  "lockHeld": true,
+  "note": "fps = số khung ÷ thời gian dựng khung (renderSegment onPhase render), không gồm gói (trúng đệm sau lần khởi động) và mã hoá; totalSeconds là thời gian tường của cả nguồn.",
+  "warmup": [
+    {
+      "source": "projects/v1",
+      "segmentId": "c1.s01",
+      "concurrency": 2,
+      "frames": 231,
+      "bundleMs": 3,
+      "bundleCacheHit": true,
+      "renderMs": 13878,
+      "encodeMs": 2743,
+      "totalMs": 16624,
+      "fps": 16.65,
+      "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+    },
+    {
+      "source": "projects/v1",
+      "segmentId": "c1.s02",
+      "concurrency": 2,
+      "frames": 446,
+      "bundleMs": 3,
+      "bundleCacheHit": true,
+      "renderMs": 26305,
+      "encodeMs": 5439,
+      "totalMs": 31747,
+      "fps": 16.95,
+      "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+    },
+    {
+      "source": "projects/v1",
+      "segmentId": "c1.s03",
+      "concurrency": 2,
+      "frames": 455,
+      "bundleMs": 5,
+      "bundleCacheHit": true,
+      "renderMs": 28814,
+      "encodeMs": 4840,
+      "totalMs": 33659,
+      "fps": 15.79,
+      "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+    },
+    {
+      "source": "goldens/qua-trinh",
+      "segmentId": "c1.s01",
+      "concurrency": 2,
+      "frames": 315,
+      "bundleMs": 2,
+      "bundleCacheHit": true,
+      "renderMs": 18706,
+      "encodeMs": 2682,
+      "totalMs": 21390,
+      "fps": 16.84,
+      "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+    },
+    {
+      "source": "goldens/so-sanh",
+      "segmentId": "c1.s01",
+      "concurrency": 2,
+      "frames": 385,
+      "bundleMs": 2,
+      "bundleCacheHit": true,
+      "renderMs": 22772,
+      "encodeMs": 3084,
+      "totalMs": 25858,
+      "fps": 16.91,
+      "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+    }
+  ],
+  "order": "vòng 1 và 2; mỗi vòng concurrency 1, 2, 3, 4; mỗi mức ba nguồn",
+  "hashMismatchesTotal": 0,
+  "runs": [
+    {
+      "run": 1,
+      "repetition": 1,
+      "concurrency": 1,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 152.3,
+      "renderSeconds": 138.78,
+      "fps": 8.16,
+      "peakRssMb": 741,
+      "peak": {
+        "rssMb": 741,
+        "atMs": 138631,
+        "pssMb": null,
+        "maxProcesses": 6
+      },
+      "processesMax": 6,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 1,
+          "frames": 231,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 27523,
+          "encodeMs": 2983,
+          "totalMs": 30509,
+          "fps": 8.39,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 1,
+          "frames": 446,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 53964,
+          "encodeMs": 5373,
+          "totalMs": 59340,
+          "fps": 8.26,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 1,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 57292,
+          "encodeMs": 4923,
+          "totalMs": 62217,
+          "fps": 7.94,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "repetition": 1,
+      "concurrency": 1,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 40.03,
+      "renderSeconds": 37.36,
+      "fps": 8.43,
+      "peakRssMb": 696,
+      "peak": {
+        "rssMb": 696,
+        "atMs": 35024,
+        "pssMb": 682,
+        "maxProcesses": 6
+      },
+      "processesMax": 6,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 1,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 37363,
+          "encodeMs": 2609,
+          "totalMs": 39974,
+          "fps": 8.43,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "repetition": 1,
+      "concurrency": 1,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 48.6,
+      "renderSeconds": 45.53,
+      "fps": 8.46,
+      "peakRssMb": 681,
+      "peak": {
+        "rssMb": 681,
+        "atMs": 37522,
+        "pssMb": 650,
+        "maxProcesses": 6
+      },
+      "processesMax": 6,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 1,
+          "frames": 385,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 45528,
+          "encodeMs": 3017,
+          "totalMs": 48547,
+          "fps": 8.46,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "repetition": 1,
+      "concurrency": 2,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 84.05,
+      "renderSeconds": 70.56,
+      "fps": 16.04,
+      "peakRssMb": 971,
+      "peak": {
+        "rssMb": 971,
+        "atMs": 75707,
+        "pssMb": null,
+        "maxProcesses": 7
+      },
+      "processesMax": 7,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 2,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 14006,
+          "encodeMs": 3180,
+          "totalMs": 17188,
+          "fps": 16.49,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 2,
+          "frames": 446,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 27146,
+          "encodeMs": 5308,
+          "totalMs": 32457,
+          "fps": 16.43,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 2,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 29404,
+          "encodeMs": 4847,
+          "totalMs": 34253,
+          "fps": 15.47,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "repetition": 1,
+      "concurrency": 2,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 22.29,
+      "renderSeconds": 19.47,
+      "fps": 16.18,
+      "peakRssMb": 892,
+      "peak": {
+        "rssMb": 892,
+        "atMs": 10016,
+        "pssMb": null,
+        "maxProcesses": 7
+      },
+      "processesMax": 7,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 2,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 19473,
+          "encodeMs": 2762,
+          "totalMs": 22237,
+          "fps": 16.18,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "repetition": 1,
+      "concurrency": 2,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 26.07,
+      "renderSeconds": 23.02,
+      "fps": 16.73,
+      "peakRssMb": 862,
+      "peak": {
+        "rssMb": 862,
+        "atMs": 23016,
+        "pssMb": 682,
+        "maxProcesses": 7
+      },
+      "processesMax": 7,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 2,
+          "frames": 385,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 23017,
+          "encodeMs": 3010,
+          "totalMs": 26029,
+          "fps": 16.73,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "repetition": 1,
+      "concurrency": 3,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 64.76,
+      "renderSeconds": 50.35,
+      "fps": 22.48,
+      "peakRssMb": 1197,
+      "peak": {
+        "rssMb": 1197,
+        "atMs": 54589,
+        "pssMb": null,
+        "maxProcesses": 8
+      },
+      "processesMax": 8,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 3,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 9564,
+          "encodeMs": 2670,
+          "totalMs": 12236,
+          "fps": 24.15,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 3,
+          "frames": 446,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 18668,
+          "encodeMs": 5433,
+          "totalMs": 24103,
+          "fps": 23.89,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 3,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 22114,
+          "encodeMs": 6137,
+          "totalMs": 28253,
+          "fps": 20.58,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "repetition": 1,
+      "concurrency": 3,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 16.51,
+      "renderSeconds": 13.67,
+      "fps": 23.04,
+      "peakRssMb": 1077,
+      "peak": {
+        "rssMb": 1077,
+        "atMs": 12045,
+        "pssMb": 682,
+        "maxProcesses": 8
+      },
+      "processesMax": 8,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 3,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 13671,
+          "encodeMs": 2777,
+          "totalMs": 16450,
+          "fps": 23.04,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "repetition": 1,
+      "concurrency": 3,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 18.42,
+      "renderSeconds": 15.28,
+      "fps": 25.19,
+      "peakRssMb": 1051,
+      "peak": {
+        "rssMb": 1051,
+        "atMs": 13013,
+        "pssMb": 681,
+        "maxProcesses": 8
+      },
+      "processesMax": 8,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 3,
+          "frames": 385,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 15283,
+          "encodeMs": 3092,
+          "totalMs": 18377,
+          "fps": 25.19,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "repetition": 1,
+      "concurrency": 4,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 51.75,
+      "renderSeconds": 38.73,
+      "fps": 29.23,
+      "peakRssMb": 1419,
+      "peak": {
+        "rssMb": 1419,
+        "atMs": 23533,
+        "pssMb": 768,
+        "maxProcesses": 9
+      },
+      "processesMax": 9,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 4,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 7558,
+          "encodeMs": 2834,
+          "totalMs": 10394,
+          "fps": 30.56,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 4,
+          "frames": 446,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 14668,
+          "encodeMs": 5222,
+          "totalMs": 19892,
+          "fps": 30.41,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 4,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 16501,
+          "encodeMs": 4795,
+          "totalMs": 21298,
+          "fps": 27.57,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 11,
+      "repetition": 1,
+      "concurrency": 4,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 12.75,
+      "renderSeconds": 10.24,
+      "fps": 30.75,
+      "peakRssMb": 1258,
+      "peak": {
+        "rssMb": 1258,
+        "atMs": 9020,
+        "pssMb": 681,
+        "maxProcesses": 9
+      },
+      "processesMax": 9,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 4,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 10243,
+          "encodeMs": 2453,
+          "totalMs": 12698,
+          "fps": 30.75,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 12,
+      "repetition": 1,
+      "concurrency": 4,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 14.65,
+      "renderSeconds": 11.68,
+      "fps": 32.97,
+      "peakRssMb": 1230,
+      "peak": {
+        "rssMb": 1230,
+        "atMs": 11018,
+        "pssMb": 682,
+        "maxProcesses": 9
+      },
+      "processesMax": 9,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 4,
+          "frames": 385,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 11679,
+          "encodeMs": 2924,
+          "totalMs": 14605,
+          "fps": 32.97,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 13,
+      "repetition": 2,
+      "concurrency": 1,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 150.62,
+      "renderSeconds": 137.32,
+      "fps": 8.24,
+      "peakRssMb": 738,
+      "peak": {
+        "rssMb": 738,
+        "atMs": 67539,
+        "pssMb": null,
+        "maxProcesses": 6
+      },
+      "processesMax": 6,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 1,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 27570,
+          "encodeMs": 2846,
+          "totalMs": 30418,
+          "fps": 8.38,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 1,
+          "frames": 446,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 52517,
+          "encodeMs": 5425,
+          "totalMs": 57944,
+          "fps": 8.49,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 1,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 57229,
+          "encodeMs": 4815,
+          "totalMs": 62046,
+          "fps": 7.95,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 14,
+      "repetition": 2,
+      "concurrency": 1,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 40.34,
+      "renderSeconds": 37.64,
+      "fps": 8.37,
+      "peakRssMb": 699,
+      "peak": {
+        "rssMb": 699,
+        "atMs": 22517,
+        "pssMb": 680,
+        "maxProcesses": 6
+      },
+      "processesMax": 6,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 1,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 37643,
+          "encodeMs": 2637,
+          "totalMs": 40282,
+          "fps": 8.37,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 15,
+      "repetition": 2,
+      "concurrency": 1,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 48.67,
+      "renderSeconds": 45.66,
+      "fps": 8.43,
+      "peakRssMb": 687,
+      "peak": {
+        "rssMb": 687,
+        "atMs": 47519,
+        "pssMb": 682,
+        "maxProcesses": 6
+      },
+      "processesMax": 6,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 1,
+          "frames": 385,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 45656,
+          "encodeMs": 2959,
+          "totalMs": 48617,
+          "fps": 8.43,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 16,
+      "repetition": 2,
+      "concurrency": 2,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 82.97,
+      "renderSeconds": 69.61,
+      "fps": 16.26,
+      "peakRssMb": 987,
+      "peak": {
+        "rssMb": 987,
+        "atMs": 38040,
+        "pssMb": null,
+        "maxProcesses": 7
+      },
+      "processesMax": 7,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 2,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 13840,
+          "encodeMs": 2686,
+          "totalMs": 16528,
+          "fps": 16.69,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 2,
+          "frames": 446,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 26430,
+          "encodeMs": 5057,
+          "totalMs": 31489,
+          "fps": 16.87,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 2,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 29335,
+          "encodeMs": 5458,
+          "totalMs": 34795,
+          "fps": 15.51,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 17,
+      "repetition": 2,
+      "concurrency": 2,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 23.15,
+      "renderSeconds": 20.05,
+      "fps": 15.71,
+      "peakRssMb": 880,
+      "peak": {
+        "rssMb": 880,
+        "atMs": 10516,
+        "pssMb": 680,
+        "maxProcesses": 7
+      },
+      "processesMax": 7,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 2,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 20048,
+          "encodeMs": 3008,
+          "totalMs": 23058,
+          "fps": 15.71,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 18,
+      "repetition": 2,
+      "concurrency": 2,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 26.41,
+      "renderSeconds": 23.32,
+      "fps": 16.51,
+      "peakRssMb": 864,
+      "peak": {
+        "rssMb": 864,
+        "atMs": 22018,
+        "pssMb": 682,
+        "maxProcesses": 7
+      },
+      "processesMax": 7,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 2,
+          "frames": 385,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 23323,
+          "encodeMs": 3045,
+          "totalMs": 26371,
+          "fps": 16.51,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 19,
+      "repetition": 2,
+      "concurrency": 3,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 63.81,
+      "renderSeconds": 49.42,
+      "fps": 22.91,
+      "peakRssMb": 1196,
+      "peak": {
+        "rssMb": 1196,
+        "atMs": 26535,
+        "pssMb": 696,
+        "maxProcesses": 8
+      },
+      "processesMax": 8,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 3,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 9570,
+          "encodeMs": 3142,
+          "totalMs": 12714,
+          "fps": 24.14,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 3,
+          "frames": 446,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 18574,
+          "encodeMs": 5586,
+          "totalMs": 24162,
+          "fps": 24.01,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 3,
+          "frames": 455,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 21276,
+          "encodeMs": 5500,
+          "totalMs": 26778,
+          "fps": 21.39,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 20,
+      "repetition": 2,
+      "concurrency": 3,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 17.37,
+      "renderSeconds": 14.26,
+      "fps": 22.09,
+      "peakRssMb": 1068,
+      "peak": {
+        "rssMb": 1068,
+        "atMs": 11522,
+        "pssMb": 680,
+        "maxProcesses": 8
+      },
+      "processesMax": 8,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 3,
+          "frames": 315,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 14262,
+          "encodeMs": 3055,
+          "totalMs": 17319,
+          "fps": 22.09,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 21,
+      "repetition": 2,
+      "concurrency": 3,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 19.47,
+      "renderSeconds": 16.31,
+      "fps": 23.61,
+      "peakRssMb": 1041,
+      "peak": {
+        "rssMb": 1041,
+        "atMs": 12022,
+        "pssMb": 683,
+        "maxProcesses": 8
+      },
+      "processesMax": 8,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 3,
+          "frames": 385,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 16308,
+          "encodeMs": 3122,
+          "totalMs": 19433,
+          "fps": 23.61,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    },
+    {
+      "run": 22,
+      "repetition": 2,
+      "concurrency": 4,
+      "source": "projects/v1",
+      "frames": 1132,
+      "totalSeconds": 54.6,
+      "renderSeconds": 40.6,
+      "fps": 27.88,
+      "peakRssMb": 1440,
+      "peak": {
+        "rssMb": 1440,
+        "atMs": 23533,
+        "pssMb": null,
+        "maxProcesses": 9
+      },
+      "processesMax": 9,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13",
+        "c1.s02": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3",
+        "c1.s03": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 4,
+          "frames": 231,
+          "bundleMs": 2,
+          "bundleCacheHit": true,
+          "renderMs": 7587,
+          "encodeMs": 2911,
+          "totalMs": 10500,
+          "fps": 30.45,
+          "frameDigest": "d2cdb65d6b65b03b3a8b9c83766e1814da51c6fd1142a0c685537c3bc7ce5b13"
+        },
+        {
+          "segmentId": "c1.s02",
+          "concurrency": 4,
+          "frames": 446,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 15362,
+          "encodeMs": 5419,
+          "totalMs": 20784,
+          "fps": 29.03,
+          "frameDigest": "1bae31d610079d1a7f1962b648ed0dafc4764d079c9031de255bd46e0742e2d3"
+        },
+        {
+          "segmentId": "c1.s03",
+          "concurrency": 4,
+          "frames": 455,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 17654,
+          "encodeMs": 5495,
+          "totalMs": 23152,
+          "fps": 25.77,
+          "frameDigest": "fbb6356c927548931bf82b777aeb9f6c0c0bdb7acafc967a63ec35124bfa8595"
+        }
+      ]
+    },
+    {
+      "run": 23,
+      "repetition": 2,
+      "concurrency": 4,
+      "source": "goldens/qua-trinh",
+      "frames": 315,
+      "totalSeconds": 15.4,
+      "renderSeconds": 11.76,
+      "fps": 26.78,
+      "peakRssMb": 1265,
+      "peak": {
+        "rssMb": 1265,
+        "atMs": 10526,
+        "pssMb": 682,
+        "maxProcesses": 9
+      },
+      "processesMax": 9,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 4,
+          "frames": 315,
+          "bundleMs": 4,
+          "bundleCacheHit": true,
+          "renderMs": 11761,
+          "encodeMs": 3581,
+          "totalMs": 15346,
+          "fps": 26.78,
+          "frameDigest": "8310c45c443d6a8049d4071e798b525560b3286cd57e82172553544b77e24048"
+        }
+      ]
+    },
+    {
+      "run": 24,
+      "repetition": 2,
+      "concurrency": 4,
+      "source": "goldens/so-sanh",
+      "frames": 385,
+      "totalSeconds": 16.09,
+      "renderSeconds": 12.6,
+      "fps": 30.56,
+      "peakRssMb": 1220,
+      "peak": {
+        "rssMb": 1220,
+        "atMs": 11523,
+        "pssMb": 684,
+        "maxProcesses": 9
+      },
+      "processesMax": 9,
+      "differingFramesVsFirstRun": 0,
+      "frameDigests": {
+        "c1.s01": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+      },
+      "segments": [
+        {
+          "segmentId": "c1.s01",
+          "concurrency": 4,
+          "frames": 385,
+          "bundleMs": 3,
+          "bundleCacheHit": true,
+          "renderMs": 12598,
+          "encodeMs": 3457,
+          "totalMs": 16058,
+          "fps": 30.56,
+          "frameDigest": "0384f620457ed39a1641af8892e0921d023e1c1508a6b5e930f90e458ed1d8c4"
+        }
+      ]
+    }
+  ]
+}

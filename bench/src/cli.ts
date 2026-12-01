@@ -1,5 +1,6 @@
 // Lối vào của bench. Mọi lệnh đo giữ khoá máy (bench/.lock, O_EXCL) cho tới khi xong; các phép đo chạy lần lượt, không song song.
 //   node src/cli.ts matrix            khung/giây, RAM đỉnh, chi phí cố định theo concurrency 2, 3, 4 (mỗi mức 2 lần)
+//   node src/cli.ts matrix-k1        concurrency 1 đến 4 trên projects/v1 (ba phân đoạn) và hai cảnh vàng, mỗi mức hai lần xen kẽ; ghi results/k1-concurrency.json
 //   node src/cli.ts slice [N]         lát cắt dọc trọn fixtures/demo ở concurrency N (mặc định 3): 2 lần nguội, 2 lần đệm trúng
 //   node src/cli.ts resume            SIGKILL giữa chừng rồi chạy tiếp: phân đoạn đã xong không dựng lại
 //   node src/cli.ts hashes [--write] hash khung ở concurrency 1 so với bench/reference/frame-hashes.json (lệch thì thoát khác 0); --write chỉ để chủ dự án đổi chuẩn
@@ -16,7 +17,7 @@ import { acquireLock, BENCH_DIR } from "./lock.ts";
 import { peak, TreeSampler } from "./sampler.ts";
 import type { MemSample } from "./sampler.ts";
 import { bundleDirFor, runSlice } from "./slice.ts";
-import { OUT_DIR, PROFILE_FILE, prepareProject } from "./workspace.ts";
+import { OUT_DIR, PROFILE_FILE, REPO_ROOT, loadExistingProject, prepareProject } from "./workspace.ts";
 
 const RESULTS = path.join(BENCH_DIR, "results");
 const CLI = path.join(BENCH_DIR, "src", "cli.ts");
@@ -91,6 +92,86 @@ async function matrix(): Promise<void> {
   }
   const { frameHashes: _w, ...warmRest } = warm;
   save("matrix.json", { machine: machine(), lockHeld: true, warmup: warmRest, order, runs });
+}
+
+// Nguồn đo của K1: dự án v1 (cả ba phân đoạn) và hai cảnh vàng (mỗi cảnh một phân đoạn), đọc tại chỗ trong repo.
+const K1_SOURCES = [
+  { name: "projects/v1", dir: path.join(REPO_ROOT, "projects", "v1") },
+  { name: "goldens/qua-trinh", dir: path.join(REPO_ROOT, "goldens", "qua-trinh") },
+  { name: "goldens/so-sanh", dir: path.join(REPO_ROOT, "goldens", "so-sanh") },
+] as const;
+
+async function matrixK1(): Promise<void> {
+  const { measureSegment } = await import("./phases.ts");
+  const profile = loadProfile(PROFILE_FILE);
+  const sources = K1_SOURCES.map((s) => ({ name: s.name, project: loadExistingProject(s.dir) }));
+  const sh = (cmd: string): string => spawnSync("bash", ["-c", cmd], { encoding: "utf8" }).stdout;
+  // Mỗi nguồn một lần khởi động ở concurrency 2, bị bỏ khỏi số đo (nạp đệm đĩa, gói webpack lần đầu); ghi riêng.
+  const warmup: unknown[] = [];
+  for (const src of sources) {
+    for (const seg of src.project.inputs.timeline.segments) {
+      const r = await measureSegment(src.project, seg.id, 2, profile, path.join(OUT_DIR, "work-k1"));
+      const { frameHashes: _h, ...rest } = r;
+      warmup.push({ source: src.name, ...rest });
+    }
+  }
+  const reference = new Map<string, string[]>();
+  const runs: unknown[] = [];
+  let mismatches = 0;
+  let n = 0;
+  // Hai vòng; trong mỗi vòng các mức 1, 2, 3, 4 lần lượt, mỗi mức chạy đủ ba nguồn. Xen kẽ vì độ trôi theo thời gian không dồn vào một mức.
+  for (const repetition of [1, 2]) {
+    for (const concurrency of [1, 2, 3, 4]) {
+      for (const src of sources) {
+        const sampler = new TreeSampler();
+        sampler.start();
+        const t = performance.now();
+        const segments = [];
+        for (const seg of src.project.inputs.timeline.segments) segments.push(await measureSegment(src.project, seg.id, concurrency, profile, path.join(OUT_DIR, "work-k1")));
+        const wallMs = Math.round(performance.now() - t);
+        const samples = sampler.stop();
+        const frames = segments.reduce((a, s) => a + s.frames, 0);
+        const renderMs = segments.reduce((a, s) => a + s.renderMs, 0);
+        let differing = 0;
+        for (const s of segments) {
+          const key = `${src.name}/${s.segmentId}`;
+          const ref = reference.get(key);
+          if (ref === undefined) reference.set(key, [...s.frameHashes]);
+          else differing += s.frameHashes.filter((h, i) => h !== ref[i]).length + Math.abs(s.frameHashes.length - ref.length);
+        }
+        mismatches += differing;
+        n += 1;
+        const row = {
+          run: n,
+          repetition,
+          concurrency,
+          source: src.name,
+          frames,
+          totalSeconds: Math.round(wallMs / 10) / 100,
+          renderSeconds: Math.round(renderMs / 10) / 100,
+          fps: Math.round((frames / (renderMs / 1000)) * 100) / 100,
+          peakRssMb: peak(samples).rssMb,
+          peak: peak(samples),
+          processesMax: Math.max(...samples.map((x) => x.processes)),
+          differingFramesVsFirstRun: differing,
+          frameDigests: Object.fromEntries(segments.map((s) => [s.segmentId, s.frameDigest])),
+          segments: segments.map(({ frameHashes: _x, ...rest }) => rest),
+        };
+        runs.push(row);
+        console.log(`k1 run ${n}: rep=${repetition} c=${concurrency} ${src.name} frames=${frames} total=${row.totalSeconds}s fps=${row.fps} peakRSS=${row.peakRssMb} MB differing=${differing}`);
+      }
+    }
+  }
+  save("k1-concurrency.json", {
+    machine: { ...machine(), lscpu: sh("lscpu"), free: sh("free -m"), nproc: sh("nproc").trim() },
+    lockHeld: true,
+    note: "fps = số khung ÷ thời gian dựng khung (renderSegment onPhase render), không gồm gói (trúng đệm sau lần khởi động) và mã hoá; totalSeconds là thời gian tường của cả nguồn.",
+    warmup,
+    order: "vòng 1 và 2; mỗi vòng concurrency 1, 2, 3, 4; mỗi mức ba nguồn",
+    hashMismatchesTotal: mismatches,
+    runs,
+  });
+  if (mismatches > 0) throw new Error(`BENCH_K1_HASH: ${mismatches} khung lệch giữa các mức concurrency`);
 }
 
 async function slice(concurrency: number): Promise<void> {
@@ -267,6 +348,7 @@ async function main(): Promise<number> {
   const lock = acquireLock(cmd);
   try {
     if (cmd === "matrix") await matrix();
+    else if (cmd === "matrix-k1") await matrixK1();
     else if (cmd === "slice") await slice(Number(rest[0] ?? "3"));
     else if (cmd === "resume") await resume();
     else if (cmd === "hashes") await hashes(rest.includes("--write"));
