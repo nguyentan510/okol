@@ -53,3 +53,10 @@
 {"date":"2026-11-30","session":"okol/builder/WP-K1-N7","package":"WP-K1-N7","role":"builder","model":"claude-sonnet-5-5","cost_usd":0.57,"result":"gộp #44"}
 {"date":"2026-11-30","session":"okol/builder/WP-K1-05","package":"WP-K1-05","role":"builder","model":"claude-sonnet-5-5","cost_usd":5.07,"result":"gộp #42"}
 {"date":"2026-11-30","session":"okol/reviewer/WP-K1-05/r1","package":"WP-K1-05","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":0.42,"result":"đạt"}
+{"date":"2026-12-01","session":"okol/builder/WP-K1-07","package":"WP-K1-07","role":"builder","model":"claude-sonnet-5-5","cost_usd":null,"tokens":202770,"minutes":17,"result":"tích hợp K1-d1"}
+{"date":"2026-12-01","session":"okol/reviewer/WP-K1-07/r1","package":"WP-K1-07","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":null,"tokens":92975,"minutes":3,"result":"pass"}
+{"date":"2026-12-01","session":"okol/builder/WP-K1-N9","package":"WP-K1-N9","role":"builder","model":"claude-sonnet-5-5","cost_usd":null,"tokens":121212,"minutes":6,"result":"tích hợp K1-d1"}
+{"date":"2026-12-01","session":"okol/reviewer/WP-K1-N9/r1","package":"WP-K1-N9","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":null,"tokens":102951,"minutes":5,"result":"pass"}
+{"date":"2026-12-01","session":"okol/builder/WP-K1-N8","package":"WP-K1-N8","role":"builder","model":"claude-sonnet-5-5","cost_usd":null,"tokens":137261,"minutes":36,"result":"tích hợp K1-d1, một lần needs-decision"}
+{"date":"2026-12-01","session":"okol/reviewer/WP-K1-N8/r1","package":"WP-K1-N8","role":"reviewer","model":"claude-sonnet-5-5","cost_usd":null,"tokens":81686,"minutes":3,"result":"pass"}
+{"date":"2026-12-01","session":"okol/orchestrator/K1-d1","package":"-","role":"orchestrator","model":"claude-opus-5-5","cost_usd":null,"tokens":null,"minutes":null,"result":"phiên Orchestrator 30/11–01/12 (trước đó ước lượng khoảng 79,9 USD tới báo cáo 30/11); tác nhân con không báo USD, chỉ báo token"}
