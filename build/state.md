@@ -5,7 +5,7 @@ Chỉ Orchestrator ghi file này.
 - **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
 - **Gói đang chạy:** không có. Đã gộp K1: N1–N7, 01–06.
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp (đợt `K1-d1`):** soạn và giao `WP-K1-07` (bộ lỗi phát triển), `WP-K1-08` (bộ lỗi giữ kín, cần repo private), đo lại `concurrency` với hai cảnh vàng, rồi HG-K1-3. Báo cáo tiến độ: `build/report/2026-11-30.md`.
+- **Việc kế tiếp (đợt `K1-d1`):** `WP-K1-07` (bộ lỗi phát triển), `WP-K1-N8` (đo lại `concurrency` với hai cảnh vàng), rồi HG-K1-3. `WP-K1-08` dời sang đầu K4. Báo cáo tiến độ: `build/report/2026-11-30.md`.
 
 ## Quyết định đang mở
 
@@ -15,9 +15,7 @@ Chỉ Orchestrator ghi file này.
 
 ## Bộ lỗi giữ kín
 
-- Repo private `nguyentan510/okol-faults-holdout`, Orchestrator tạo ngày 01/12/2026 theo chủ dự án (D-K1-2).
-- Không clone repo này vào máy khi có Builder đang chạy. `WP-K1-08` chạy một mình: Reviewer clone vào thư mục ngoài repo okol, cài lỗi, đẩy, rồi xoá bản trên máy trước khi giao gói khác.
-- Builder không bao giờ nhận đường dẫn hay tên repo này trong lời giao việc.
+- `WP-K1-08` dời sang đầu K4 (chủ dự án duyệt 01/12/2026): không nằm trên đường găng K1, chỉ dùng từ K4. Khi làm: một phiên cloud riêng cài lỗi vào repo private `nguyentan510/okol-faults-holdout` (đã tạo, đang trống); repo không bao giờ được clone lên máy của Orchestrator.
 
 ## Quyền và cách thực thi
 
