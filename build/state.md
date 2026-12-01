@@ -77,6 +77,8 @@ Chỉ Orchestrator ghi file này.
 - `goldens/` chưa nằm trong `pnpm typecheck` (handoff `WP-K1-06`). Liên tục `fixtures/demo` c1.s01 vẫn 0/1 (handoff `WP-K1-N5`).
 - Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
 
+- Dòng `curve` còn điểm mù: vật hiện ra trượt nhỏ (khoảng 24 điểm ảnh) hoặc chỉ mờ dần không bị bắt, vì `boxes.jsonl` làm tròn độ mờ hai chữ số và tốc độ nhân độ mờ với 100. Sửa tận gốc đụng `packages/verify/src` và các `boxes.jsonl` đã lưu; hoãn sang đầu K2, gói loại A tuần tự, kèm lỗi 10 (review `WP-K1-N9`). Dòng 4 của `docs/rubric.md` và tiêu đề ADR 0021 còn chữ "tám lỗi": sửa ở lần chạm kế tiếp.
+
 ## Ước lượng
 
 K1 (lập 30/11/2026, từ `build/ledger.jsonl` và thời gian gộp K0; mọi số là ước lượng):
