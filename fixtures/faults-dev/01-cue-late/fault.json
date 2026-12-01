@@ -1,0 +1,11 @@
+{
+  "row": "cue",
+  "how": "scene-patch",
+  "description": "Hạt cát hiện muộn 8 khung so với mốc 'hạt cát' của lời: người viết cảnh đếm khung cứng (khung 208) thay vì dùng useCue.",
+  "segment": "c1.s01",
+  "expect": [
+    "CUE_LATE"
+  ],
+  "patch": "scene.patch",
+  "rebuild": "áp scene.patch lên bản sao projects/v1, dựng lại phân đoạn c1.s01 một lần, giữ boxes.jsonl"
+}

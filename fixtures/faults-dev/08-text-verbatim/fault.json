@@ -1,0 +1,10 @@
+{
+  "row": "text",
+  "how": "input-edit",
+  "description": "Chữ thiết kế của beat c1.b02 chép nguyên lời đọc của beat thay vì một nhãn ngắn.",
+  "segment": "c1.s01",
+  "expect": [
+    "TEXT_VERBATIM"
+  ],
+  "edit": "board.json: designText nhan-xuat-phat-b02 đổi text thành nguyên lời đọc của beat c1.b02"
+}

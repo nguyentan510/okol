@@ -1,0 +1,11 @@
+--- a/scenes/c1.s01/sc1.tsx
++++ b/scenes/c1.s01/sc1.tsx
+@@ -180,7 +180,7 @@
+   };
+   const ask = seg(open.framesSince, 6, 14);
+   const typing = open.framesSince > 34;
+-  const answer = seg(answerCue.framesSince, 0, 12);
++  const answer = seg(open.framesSince, 6, 14);
+ 
+   // Nền bãi biển lùi xuống ở beat 1 (lớp phủ xám trong SVG, không đổi hộp, không dùng bộ lọc để dựng tất định), bình thường ở beat 2.
+   const dim = 1 - seg(next.framesSince, 0, 20, INOUT);

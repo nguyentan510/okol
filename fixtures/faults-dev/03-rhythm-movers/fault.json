@@ -1,0 +1,11 @@
+{
+  "row": "rhythm",
+  "how": "scene-patch",
+  "description": "Thêm một vật phụ (hải âu) luôn chuyển động suốt phân đoạn, nên lúc đã có năm vật chuyển động thì thành sáu.",
+  "segment": "c1.s01",
+  "expect": [
+    "RHYTHM_MOVERS"
+  ],
+  "patch": "scene.patch",
+  "rebuild": "áp scene.patch lên bản sao projects/v1, dựng lại phân đoạn c1.s01 một lần, giữ boxes.jsonl"
+}

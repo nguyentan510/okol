@@ -1,0 +1,11 @@
+{
+  "row": "curve",
+  "how": "scene-patch",
+  "description": "Một đám mây phụ trôi ngang bằng nội suy tuyến tính trong 16 khung (khung 40 đến 56), nên vận tốc hằng suốt đoạn chuyển động.",
+  "segment": "c1.s01",
+  "expect": [
+    "CURVE_CONSTANT"
+  ],
+  "patch": "scene.patch",
+  "rebuild": "áp scene.patch lên bản sao projects/v1, dựng lại phân đoạn c1.s01 một lần, giữ boxes.jsonl"
+}

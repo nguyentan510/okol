@@ -1,0 +1,44 @@
+{
+  "segment": "c1.s01",
+  "tableau": "Một khung chat trên điện thoại đặt giữa bãi biển; máy quay thu phóng xuống cát cho tới khi cả khung chỉ còn một hạt cát",
+  "actors": [
+    { "id": "man-hinh-hoi", "label": "Khung chat trên điện thoại, hiện câu hỏi rồi câu trả lời" },
+    { "id": "bai-bien", "label": "Nền bãi biển sống: sóng vỗ, mây trôi, chim bay, nắng chiếu" },
+    { "id": "hat-cat", "label": "Một hạt cát, từ vô danh trên bãi tới tâm điểm của khung" },
+    { "id": "nhan-cau-hoi", "label": "Chữ thiết kế nhỏ bên cạnh điện thoại" },
+    { "id": "nhan-xuat-phat", "label": "Chữ thiết kế đặt câu hỏi về điểm xuất phát" }
+  ],
+  "poses": [
+    { "id": "hat-cat-giua-khung", "actor": "hat-cat", "description": "Hạt cát nằm yên ở giữa khung, phóng to chiếm phần lớn khung hình" }
+  ],
+  "stages": [
+    {
+      "beatId": "c1.b01",
+      "placements": [
+        { "actor": "man-hinh-hoi", "zone": "center", "role": "focus" },
+        { "actor": "bai-bien", "zone": "full", "role": "dim" },
+        { "actor": "nhan-cau-hoi", "zone": "top-right", "role": "normal" }
+      ]
+    },
+    {
+      "beatId": "c1.b02",
+      "placements": [
+        { "actor": "hat-cat", "zone": "center", "role": "focus" },
+        { "actor": "bai-bien", "zone": "full", "role": "normal" },
+        { "actor": "man-hinh-hoi", "zone": "bottom-right", "role": "dim" },
+        { "actor": "nhan-xuat-phat", "zone": "top-left", "role": "normal" }
+      ]
+    }
+  ],
+  "designText": [
+    { "id": "nhan-cau-hoi-b01", "actor": "nhan-cau-hoi", "beatId": "c1.b01", "text": "câu hỏi" },
+    { "id": "nhan-xuat-phat-b02", "actor": "nhan-xuat-phat", "beatId": "c1.b02", "text": "bắt đầu từ đâu?" }
+  ],
+  "handoffIn": null,
+  "handoffOut": { "pose": "hat-cat-giua-khung" },
+  "cueBindings": [
+    { "id": "hien-cau-hoi", "actor": "man-hinh-hoi", "beatId": "c1.b01", "text": null, "occurrence": null, "pose": null },
+    { "id": "hien-cau-tra-loi", "actor": "man-hinh-hoi", "beatId": "c1.b01", "text": "trả lời", "occurrence": null, "pose": null },
+    { "id": "hat-cat-vao-tam", "actor": "hat-cat", "beatId": "c1.b02", "text": "hạt cát", "occurrence": null, "pose": "hat-cat-giua-khung" }
+  ]
+}
