@@ -35,4 +35,4 @@ done:
 human_gate: null
 max_returns: 2
 round: 1
-status: assigned
+status: built

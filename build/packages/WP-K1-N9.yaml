@@ -1,0 +1,35 @@
+id: WP-K1-N9
+goal: "Dòng đường cong bắt được vật hiện ra bằng chuyển động tuyến tính, và bộ lỗi phát triển có thêm lỗi đó"
+milestone: K1
+wave: K1-d1
+type: A                   # sửa số đo của bảng chấm và fixtures/ (quy tắc cứng 10)
+lane: "sequential"
+depends: ["WP-K1-07"]
+owns: ["packages/verify/metrics/checks.ts", "packages/verify/metrics/checks.test.ts", "packages/verify/metrics/faults.test.ts", "fixtures/faults-dev/", "docs/rubric.md", "docs/adr/0021-bo-loi-phat-trien.md"]
+reads: ["packages/verify/", "projects/v1/", "goldens/", "docs/adr/0016-ngung-motion-va-determinism.md", "build/handoff/WP-K1-07.md", "build/review/WP-K1-07.md"]
+adr: null                 # bổ sung vào ADR 0021, không cần ADR mới
+context:
+  - path: "build/handoff/WP-K1-07.md"
+    why: "Builder WP-K1-07 phát hiện điểm mù: khung hiện ra tính tốc độ 0 nên độ biến thiên vọt lên khoảng 1, CURVE_CONSTANT không bật"
+  - path: "packages/verify/metrics/checks.ts"
+    why: "checkCurve: nơi tính độ biến thiên tốc độ của mỗi đoạn chuyển động"
+  - path: "fixtures/faults-dev/README.md"
+    why: "cách cài và tái tạo một lỗi; lỗi mới theo đúng mẫu"
+ask_before:
+  - "sửa xong mà một dòng máy của projects/v1 hoặc hai cảnh vàng từ đạt thành hỏng"
+  - "cần đổi tham số curveMinRunFrames hoặc curveMinSpeedVariation"
+extra_checks:
+  - "node --test packages/verify/metrics/faults.test.ts"
+  - "node goldens/qua-trinh/build.ts --skip-second-render"
+  - "node goldens/so-sanh/build.ts --skip-second-render"
+done:
+  - "checkCurve không tính các khung vật đang hiện ra (độ mờ dưới 0,5) vào tốc độ của đoạn chuyển động; có ca thử cho trường hợp đó"
+  - "fixtures/faults-dev/ có thêm lỗi 09 'tuyến tính khi hiện ra'; dòng curve thoát 1 trên lỗi đó"
+  - "bản sạch vẫn đạt cả tám dòng; tám lỗi cũ vẫn bị bắt đúng dòng"
+  - "hai cảnh vàng vẫn qua mọi dòng máy"
+  - "docs/rubric.md dòng 4 và ADR 0021 ghi thay đổi"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+status: pending
