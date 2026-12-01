@@ -104,6 +104,9 @@ function speedVector(a: BoxRow | undefined, b: BoxRow | undefined): number {
 }
 
 // 4. Đường cong (một phần): đoạn chuyển động liên tục đủ dài mà vận tốc hằng là hỏng.
+// Khung vật đang hiện ra (độ mờ dưới visibleOpacity) và khung đầu tiên vật có hộp không tính vào tốc độ của đoạn: khung hiện ra không có khung trước
+// nên tốc độ tính 0 và kéo độ biến thiên lên khoảng 1, che chuyển động đều của vật vừa hiện ra (ADR 0021, phát hiện 1).
+// Đoạn còn dưới curveMinRunFrames khung tính được thì không xét, như đoạn ngắn.
 export function checkCurve(rows: readonly BoxRow[], params: Params): MetricResult {
   const movers = moverFrames(rows);
   const at = rowsAt(rows);
@@ -116,7 +119,13 @@ export function checkCurve(rows: readonly BoxRow[], params: Params): MetricResul
       const length = run.last - run.first + 1;
       if (length < params.curveMinRunFrames) continue;
       const speeds: number[] = [];
-      for (let f = run.first; f <= run.last; f++) speeds.push(speedVector(lookup.get(f - 1), lookup.get(f)));
+      for (let f = run.first; f <= run.last; f++) {
+        const prev = lookup.get(f - 1);
+        const cur = lookup.get(f);
+        if (prev === undefined || cur === undefined || cur.opacity < params.visibleOpacity) continue;
+        speeds.push(speedVector(prev, cur));
+      }
+      if (speeds.length < params.curveMinRunFrames) continue;
       const mean = speeds.reduce((s, v) => s + v, 0) / speeds.length;
       const variation = mean === 0 ? 0 : (Math.max(...speeds) - Math.min(...speeds)) / mean;
       runsChecked += 1;

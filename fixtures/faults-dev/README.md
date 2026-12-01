@@ -1,6 +1,6 @@
 # Bộ lỗi phát triển
 
-Tám bản hỏng của phân đoạn `c1.s01` (đoạn chuẩn `projects/v1`), mỗi bản làm hỏng đúng một dòng máy của bảng chấm (`docs/rubric.md`), cùng một bản sạch. Dùng để xây và giữ số đo: số đo phải bắt đủ tám lỗi mà không báo sai trên bản sạch. Đây là bộ lỗi phát triển của `docs/design.md` ("Chấm chất lượng"); bộ lỗi giữ kín dùng để chấm nằm ngoài repo. Lý do chọn lỗi: `docs/adr/0021-bo-loi-phat-trien.md`.
+Chín bản hỏng của phân đoạn `c1.s01` (đoạn chuẩn `projects/v1`), mỗi bản làm hỏng đúng một dòng máy của bảng chấm (`docs/rubric.md`), cùng một bản sạch. Dùng để xây và giữ số đo: số đo phải bắt đủ chín lỗi mà không báo sai trên bản sạch. Đây là bộ lỗi phát triển của `docs/design.md` ("Chấm chất lượng"); bộ lỗi giữ kín dùng để chấm nằm ngoài repo. Lý do chọn lỗi: `docs/adr/0021-bo-loi-phat-trien.md`.
 
 Ca thử: `packages/verify/metrics/faults.test.ts`. Ca thử chỉ đọc các file ở đây, không dựng lại, không cần Chrome.
 
@@ -45,6 +45,7 @@ Chạy từ gốc repo sau `pnpm install --frozen-lockfile`. Lệnh in `giống 
 | `02-stagger-together` | Sửa mã cảnh: bóng trả lời hiện cùng lúc bóng hỏi | `node fixtures/faults-dev/reproduce.ts 02-stagger-together` |
 | `03-rhythm-movers` | Sửa mã cảnh: thêm vật phụ luôn chuyển động, thành sáu vật cùng lúc | `node fixtures/faults-dev/reproduce.ts 03-rhythm-movers` |
 | `04-curve-linear` | Sửa mã cảnh: một đám mây phụ trôi tuyến tính 16 khung | `node fixtures/faults-dev/reproduce.ts 04-curve-linear` |
+| `09-curve-linear-appear` | Sửa mã cảnh: chữ `câu hỏi` hiện ra bằng nội suy tuyến tính 14 khung, trượt 240 điểm ảnh (WP-K1-N9) | `node fixtures/faults-dev/reproduce.ts 09-curve-linear-appear` |
 | `05-sound-lag` | Sửa đầu vào: tiếng thứ hai ở khung 207 thay vì 200 | `node fixtures/faults-dev/reproduce.ts 05-sound-lag` |
 | `06-focus-still` | Sửa đầu vào: tiêu điểm của beat `c1.b01` đặt vào `hat-cat`, vật chưa xuất hiện | `node fixtures/faults-dev/reproduce.ts 06-focus-still` |
 | `07-carry-cut` | Sửa mã cảnh: tách hai cảnh, cảnh hai dựng nền và khung chat với mã vật mới | `node fixtures/faults-dev/reproduce.ts 07-carry-cut` |
@@ -54,4 +55,4 @@ Chạy từ gốc repo sau `pnpm install --frozen-lockfile`. Lệnh in `giống 
 
 ## Ngoài phạm vi
 
-Bộ lỗi chưa phủ khai báo `handoff` của dòng `carry` và chưa phủ bốn dòng người (`reason`, `depth`, `understand`, `slide-test`). Điểm mù đã biết của dòng `curve` (vật vừa hiện ra) ghi ở ADR 0021.
+Bộ lỗi chưa phủ khai báo `handoff` của dòng `carry` và chưa phủ bốn dòng người (`reason`, `depth`, `understand`, `slide-test`). Điểm mù của dòng `curve` (vật vừa hiện ra) đã được WP-K1-N9 sửa và phủ bằng lỗi `09-curve-linear-appear`; xem ADR 0021.
