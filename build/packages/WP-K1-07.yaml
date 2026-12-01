@@ -1,0 +1,38 @@
+id: WP-K1-07
+goal: "Có bộ lỗi phát triển: tám bản hỏng của đoạn chuẩn, mỗi bản làm hỏng đúng một dòng máy của bảng chấm, và một ca thử chứng minh số đo bắt đủ tám lỗi mà không báo sai trên bản sạch"
+milestone: K1
+wave: K1-d1
+type: A                   # sửa fixtures/ (quy tắc cứng 10) và có ADR mới
+lane: "sequential"
+depends: ["WP-K1-05"]
+owns: ["fixtures/faults-dev/", "packages/verify/metrics/faults.test.ts", "docs/adr/0021-bo-loi-phat-trien.md"]
+reads: ["projects/v1/", "packages/verify/", "packages/render/", "packages/kit/", "packages/contracts/", "goldens/", "docs/rubric.md", "docs/design.md", "okol.thresholds.json"]
+adr: "0021"
+context:
+  - path: "docs/rubric.md"
+    why: "tám dòng máy, lệnh, cờ đầu vào và mã thoát; bộ lỗi này là 'neo hỏng' nhắc ở mục Clip neo"
+  - path: "projects/v1/review/k1-05.md"
+    why: "lệnh tái tạo bản dựng 40 giây và chạy mọi dòng máy; bản sạch là đầu ra của các lệnh này"
+  - path: "goldens/qua-trinh/build.ts"
+    why: "mẫu dựng một phân đoạn rồi chạy tám dòng máy trên boxes.jsonl"
+  - path: "docs/design.md"
+    why: "mục 'Chấm chất lượng': hai bộ lỗi, bộ phát triển để xây số đo"
+ask_before:
+  - "một dòng máy không thể làm hỏng bằng một lỗi thực tế (lỗi người viết cảnh hay mắc) mà không sửa mã số đo"
+  - "số đo báo sai trên bản sạch, hoặc không bắt được một lỗi mà lỗi đó rõ ràng là hỏng: đây là số đo trái giả định, phải báo, không sửa packages/verify/metrics"
+  - "đầu vào lưu trong repo cho một lỗi vượt khoảng 2 MB"
+extra_checks:
+  - "node --test packages/verify/metrics/faults.test.ts"
+done:
+  - "fixtures/faults-dev/ có tám thư mục <nn>-<slug>, mỗi thư mục một fault.json (row, mô tả lỗi bằng lời, cách cài: sửa mã cảnh hay sửa đầu vào) và đúng các đầu vào mà lệnh của dòng đó cần"
+  - "lỗi ở dòng chuyển động (khớp lời, so le, nhịp, đường cong, liên tục) được cài bằng một bản sửa mã cảnh của projects/v1, dựng lại một lần, chỉ lưu boxes.jsonl và bản vá; lỗi dòng tiếng, dẫn mắt, chữ được cài bằng sửa đầu vào"
+  - "fixtures/faults-dev/clean/ chứa đầu vào của bản sạch; ca thử chạy cả tám dòng trên bản sạch và mọi dòng thoát 0"
+  - "với mỗi lỗi, ca thử chạy dòng của lỗi đó và nhận mã thoát 1, kèm mã lỗi đúng dòng trên stderr"
+  - "ca thử chỉ đọc file đã lưu, không dựng lại, không cần Chrome; chạy dưới 60 giây"
+  - "fixtures/faults-dev/README.md có lệnh tái tạo từng lỗi từ projects/v1"
+  - "ADR 0021 ghi: tám lỗi đã chọn và lý do; kết quả chạy thử bản lite (tác nhân con trong worktree trả nhánh về Orchestrator), gồm điều trơn tru và điều vướng"
+  - "không file nào ngoài owns bị đổi"
+human_gate: null
+max_returns: 2
+round: 1
+status: assigned
