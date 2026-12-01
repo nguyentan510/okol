@@ -1,0 +1,11 @@
+{
+  "row": "curve",
+  "how": "scene-patch",
+  "description": "Chữ 'câu hỏi' (nhan-cau-hoi) hiện ra bằng nội suy tuyến tính trong 14 khung (khung 13 đến 26), trượt 240 điểm ảnh và mờ dần đều từng khung, nên vận tốc hằng suốt đoạn hiện ra.",
+  "segment": "c1.s01",
+  "expect": [
+    "CURVE_CONSTANT"
+  ],
+  "patch": "scene.patch",
+  "rebuild": "áp scene.patch lên bản sao projects/v1, dựng lại phân đoạn c1.s01 một lần, giữ boxes.jsonl"
+}

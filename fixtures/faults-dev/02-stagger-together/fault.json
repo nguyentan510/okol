@@ -1,0 +1,11 @@
+{
+  "row": "stagger",
+  "how": "scene-patch",
+  "description": "Bóng hỏi và bóng trả lời của khung chat hiện cùng một lúc, nên các bộ phận của khung chat cùng bắt đầu và cùng dừng.",
+  "segment": "c1.s01",
+  "expect": [
+    "STAGGER_TOGETHER"
+  ],
+  "patch": "scene.patch",
+  "rebuild": "áp scene.patch lên bản sao projects/v1, dựng lại phân đoạn c1.s01 một lần, giữ boxes.jsonl"
+}

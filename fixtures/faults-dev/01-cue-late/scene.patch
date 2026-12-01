@@ -1,0 +1,11 @@
+--- a/scenes/c1.s01/sc1.tsx
++++ b/scenes/c1.s01/sc1.tsx
+@@ -197,7 +197,7 @@
+       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${s})` }}>
+         <Beach frame={frame} veil={0.3 * dim} style={beachStyle} />
+         <Phone frame={frame} ask={ask} typing={typing} answer={answer} veil={0.25 * slide} style={phoneStyle} />
+-        {grainCue.reached ? (
++        {frame >= 208 ? (
+           <Grain style={{ position: "absolute", left: GRAIN.x - GRAIN.size / 2, top: GRAIN.y - GRAIN.size / 2, width: GRAIN.size, height: GRAIN.size }} />
+         ) : null}
+       </div>

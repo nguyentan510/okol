@@ -1,0 +1,10 @@
+{
+  "row": "focus",
+  "how": "input-edit",
+  "description": "Bảng phác của beat c1.b01 đặt tiêu điểm vào hạt cát, vật chưa xuất hiện ở beat đó, nên tiêu điểm không chuyển động trong beat.",
+  "segment": "c1.s01",
+  "expect": [
+    "FOCUS_STILL"
+  ],
+  "edit": "board.json: beat c1.b01, man-hinh-hoi đổi role từ focus thành dim và thêm hat-cat (zone center) role focus"
+}

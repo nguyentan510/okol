@@ -1,0 +1,10 @@
+{
+  "row": "sound",
+  "how": "input-edit",
+  "description": "Tiếng 'vút' của hạt cát đặt ở khung 207, trễ 7 khung sau chuyển động bắt đầu ở khung 200.",
+  "segment": "c1.s01",
+  "expect": [
+    "SOUND_UNMATCHED"
+  ],
+  "edit": "events.json: sự kiện thứ hai đổi frame từ 200 thành 207"
+}

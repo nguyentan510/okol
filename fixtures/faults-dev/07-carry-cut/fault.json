@@ -1,0 +1,12 @@
+{
+  "row": "carry",
+  "how": "scene-patch",
+  "description": "Phân đoạn tách thành hai cảnh ở khung 109; cảnh hai dựng lại nền bãi biển và khung chat với mã vật mới (bai-bien-c2, man-hinh-hoi-c2), nên không vật nào của bảng phác mang sang qua ranh.",
+  "segment": "c1.s01",
+  "expect": [
+    "CARRY_NONE",
+    "CARRY_RATIO"
+  ],
+  "patch": "scene.patch",
+  "rebuild": "áp scene.patch lên bản sao projects/v1, dựng lại phân đoạn c1.s01 một lần, giữ boxes.jsonl"
+}

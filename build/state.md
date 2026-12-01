@@ -3,16 +3,19 @@
 Chỉ Orchestrator ghi file này.
 
 - **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
-- **Gói đang chạy:** không có. Đã gộp K1: N1–N7, 01–06.
+- **Gói đang chạy:** không có. Đã gộp K1: N1–N7, 01–06. Đợt `K1-d1` (`WP-K1-07`, `WP-K1-N9`, `WP-K1-N8`) gộp qua pull request của đợt.
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp (đợt `K1-d1`):** soạn và giao `WP-K1-07` (bộ lỗi phát triển), `WP-K1-08` (bộ lỗi giữ kín, cần repo private), đo lại `concurrency` với hai cảnh vàng, rồi HG-K1-3. Báo cáo tiến độ: `build/report/2026-11-30.md`.
+- **Việc kế tiếp:** HG-K1-3 so cặp đoạn chuẩn (chủ dự án). `WP-K1-08` dời sang đầu K4. `concurrency` mặc định giữ 4 theo ADR 0022 (8,28 / 16,21 / 23,00 / 29,17 khung/giây ở mức 1–4). Báo cáo tiến độ: `build/report/2026-11-30.md`.
 
 ## Quyết định đang mở
 
 | Mã | Câu hỏi | Đề xuất | Hậu quả nếu chưa trả lời |
 | --- | --- | --- | --- |
-| D-K1-2 | Ai tạo repo private cho `WP-K1-08`? | Chủ dự án tạo, cho Orchestrator quyền ghi | `WP-K1-08` chưa giao được |
-| D-K1-3 | Xoá 10 nhánh cũ trên GitHub (`wp/k0-01`…`wp/k0-07`, `wp/k0-n1`, `claude/compassionate-cerf-53tbwg`, `docs/glossary-naming`)? | Có, các gói đó đã gộp | Không ảnh hưởng việc làm, chỉ rối danh sách nhánh |
+| D-K1-3 | Xoá 10 nhánh cũ trên GitHub: chủ dự án tự chạy lệnh (Orchestrator đã gửi lệnh, kiểm cả 10 nhánh trùng head pull request đã gộp) | - | Không ảnh hưởng việc làm |
+
+## Bộ lỗi giữ kín
+
+- `WP-K1-08` dời sang đầu K4 (chủ dự án duyệt 01/12/2026): không nằm trên đường găng K1, chỉ dùng từ K4. Khi làm: một phiên cloud riêng cài lỗi vào repo private `nguyentan510/okol-faults-holdout` (đã tạo, đang trống); repo không bao giờ được clone lên máy của Orchestrator.
 
 ## Quyền và cách thực thi
 
@@ -73,6 +76,8 @@ Chỉ Orchestrator ghi file này.
 - Voice: khoá Python chưa có hash; `packages/voice/providers/vieneu/__pycache__/` chưa được `.gitignore` chặn; 12/21 mốc lời là xấp xỉ, độ lệch chưa đo; khoảng nghỉ giữa câu chưa quyết (review `WP-K1-03`).
 - `goldens/` chưa nằm trong `pnpm typecheck` (handoff `WP-K1-06`). Liên tục `fixtures/demo` c1.s01 vẫn 0/1 (handoff `WP-K1-N5`).
 - Hash gói webpack không nằm trong `clipCacheKey`; Orchestrator chấp nhận vì kit, Remotion và mã cảnh đã nằm trong vân tay phân đoạn. `resume` chưa có ca ngắt giữa lúc gói (review `WP-K0-N3`).
+
+- Dòng `curve` còn điểm mù: vật hiện ra trượt nhỏ (khoảng 24 điểm ảnh) hoặc chỉ mờ dần không bị bắt, vì `boxes.jsonl` làm tròn độ mờ hai chữ số và tốc độ nhân độ mờ với 100. Sửa tận gốc đụng `packages/verify/src` và các `boxes.jsonl` đã lưu; hoãn sang đầu K2, gói loại A tuần tự, kèm lỗi 10 (review `WP-K1-N9`). Dòng 4 của `docs/rubric.md` và tiêu đề ADR 0021 còn chữ "tám lỗi": sửa ở lần chạm kế tiếp.
 
 ## Ước lượng
 

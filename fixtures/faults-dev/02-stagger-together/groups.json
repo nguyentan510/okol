@@ -1,0 +1,39 @@
+[
+  {
+    "object": "man-hinh-hoi",
+    "parts": [
+      "khung-may",
+      "man-hinh",
+      "bong-hoi",
+      "bong-tra-loi",
+      "nut-gui"
+    ]
+  },
+  {
+    "object": "bai-bien",
+    "parts": [
+      "bau-troi",
+      "nang",
+      "may",
+      "may-1",
+      "may-2",
+      "chim",
+      "chim-1",
+      "chim-2",
+      "bien",
+      "song",
+      "song-1",
+      "song-2",
+      "cat-bai"
+    ]
+  },
+  {
+    "object": "hat-cat",
+    "parts": [
+      "than-hat",
+      "mat-sang",
+      "mat-toi",
+      "dom-sang"
+    ]
+  }
+]

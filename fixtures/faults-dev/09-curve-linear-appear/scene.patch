@@ -1,0 +1,38 @@
+--- a/scenes/c1.s01/sc1.tsx
++++ b/scenes/c1.s01/sc1.tsx
+@@ -37,7 +37,7 @@
+ };
+ 
+ // Chữ thiết kế: nhãn nền mực, chữ kem. Vào bằng trượt nhẹ và hiện dần, ra bằng mờ dần.
+-const Label: FC<{ actor: string; text: string; zone: "top-left" | "top-right"; enter: number; leave: number | null }> = ({ actor, text, zone, enter, leave }) => {
++const Label: FC<{ actor: string; text: string; zone: "top-left" | "top-right"; enter: number; leave: number | null; slide?: number }> = ({ actor, text, zone, enter, leave, slide = 24 }) => {
+   const out = leave === null ? 0 : leave;
+   if (enter <= 0 || out >= 1) return null;
+   const c = zoneCenter(zone);
+@@ -47,7 +47,7 @@
+         {...boxProps("text", actor)}
+         style={{
+           fontSize: 60, fontWeight: 700, whiteSpace: "nowrap", padding: "10px 30px", borderRadius: 20, backgroundColor: INK, color: CREAM,
+-          opacity: enter * (1 - out), transform: `translateY(${(1 - enter) * 24}px)`,
++          opacity: enter * (1 - out), transform: `translateY(${(1 - enter) * slide}px)`,
+         }}
+       >
+         {text}
+@@ -188,7 +188,7 @@
+     position: "absolute", left: -192, top: -216, width: 2304, height: 1296,
+   };
+ 
+-  const labelAsk = seg(open.framesSince, 12, 14);
++  const labelAsk = seg(open.framesSince, 12, 14, (t) => t);
+   const labelAskOut = seg(next.framesSince, -12, 8, INOUT);
+   const labelFrom = seg(next.framesSince, 6, 14);
+ 
+@@ -201,7 +201,7 @@
+           <Grain style={{ position: "absolute", left: GRAIN.x - GRAIN.size / 2, top: GRAIN.y - GRAIN.size / 2, width: GRAIN.size, height: GRAIN.size }} />
+         ) : null}
+       </div>
+-      <Label actor="nhan-cau-hoi" text="câu hỏi" zone="top-right" enter={labelAsk} leave={labelAskOut} />
++      <Label actor="nhan-cau-hoi" text="câu hỏi" zone="top-right" enter={labelAsk} leave={labelAskOut} slide={240} />
+       <Label actor="nhan-xuat-phat" text="bắt đầu từ đâu?" zone="top-left" enter={labelFrom} leave={null} />
+       <Captions />
+     </Stage>
