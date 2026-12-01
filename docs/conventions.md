@@ -96,8 +96,9 @@ Giá trị enum viết tiếng Anh, kebab-case. **[lint]** Tên tiếng Việt c
 | `role` (stage của bảng phác) | `focus`, `normal`, `dim` | tiêu điểm, bình thường, lùi xuống; `StageRoleSchema`. Mỗi stage đúng một `focus` |
 | Động từ (dự kiến, chốt ở K3) | `enter`, `exit`, `emphasize`, `connect`, `travel`, `count`, `morph`, `push-in` | vào, ra, nhấn, nối, chạy theo đường, đếm, biến hình, máy quay đẩy vào |
 | `lane` (gói việc) | `A`, `B`, `C`, `sequential`, `integration` | làn A, B, C; gói tuần tự; gói tích hợp |
-| Trạng thái gói việc (`status`) | `pending`, `assigned`, `submitted`, `in-review`, `returned`, `passed`, `merged`, `blocked`, `needs-decision` | chờ, đã giao, đã nộp, đang duyệt, bị trả lại, đạt, đã gộp, bị chặn, cần quyết định |
-| Trạng thái trong báo cáo của Builder | `submitted`, `blocked`, `needs-decision` | |
+| Trạng thái gói việc (`status`) | `pending`, `assigned`, `built`, `in-review`, `returned`, `integrated`, `merged`, `blocked`, `needs-decision` | chờ, đã giao, đã làm xong, đang duyệt, bị trả lại, đã tích hợp vào nhánh đợt, đã gộp vào `main`, bị chặn, cần quyết định. File gói gộp trước bản lite còn `submitted`, `passed` |
+| Trạng thái trong báo cáo của Builder | `built`, `blocked`, `needs-decision` | |
+| Loại gói việc (`type`) | `A`, `B` | A: bắt buộc Reviewer; B: Orchestrator đọc diff (`docs/agents.md`, mục 3) |
 | Kết luận của Reviewer | `pass`, `returned` | đạt, trả lại |
 | Trạng thái CI trong báo cáo | `green`, `red`, `pending`, `unchecked` | |
 | Trạng thái việc trong hàng đợi | `pending`, `running`, `done`, `failed` | |
@@ -168,11 +169,15 @@ Mỗi file cảnh bằng mã (`scenes/<phân đoạn>/sc<N>.tsx`) export đúng 
 | Gói việc | `WP-K<mốc>-<NN>` | `WP-K0-05` |
 | Gói phát sinh trong mốc | `WP-K<mốc>-N<N>` | `WP-K2-N1` |
 | File gói việc | `build/packages/<id>.yaml` | `build/packages/WP-K0-05.yaml` |
-| Nhánh | `wp/k<mốc>-<nn>` | `wp/k0-05` |
+| Đợt | `K<mốc>-d<n>` | `K1-d1` |
+| Nhánh đợt (nhánh duy nhất được đẩy) | `dot/k<mốc>-d<n>` | `dot/k1-d1` |
+| Nhánh sao lưu đợt (chỉ khi chủ dự án bật) | `wip/k<mốc>-d<n>` | `wip/k1-d1` |
+| Nhánh gói (chỉ trên máy) | `wp/k<mốc>-<nn>` | `wp/k0-05` |
 | Ghi chú bàn giao | `build/handoff/<id>.md` | `build/handoff/WP-K0-05.md` |
 | Mẫu file gói việc | `build/packages/_template.yaml` | |
 | Báo cáo Reviewer | `build/review/<id>.md` cho lượt duyệt 1; lượt n ≥ 2 thêm `.r<n>` | `build/review/WP-K0-05.r2.md` |
-| Phiên tác nhân | `okol/<role>/<id>[/r<n>]`; tag `okol`, `<role>`, `<id>`, `lane-<x>` | `okol/reviewer/WP-K0-N2/r2` |
+| Tác nhân con | `okol/<role>/<id>[/r<n>]` | `okol/reviewer/WP-K0-N2/r2` |
+| Phiên Orchestrator | `okol/orchestrator/<mã đợt>` | `okol/orchestrator/K1-d1` |
 | Nhật ký | `build/log/<ISO ngày>.md` | `build/log/2026-12-03.md` |
 | File trạng thái và tài liệu | kebab-case chữ thường; ngoại lệ: `README.md`, `CLAUDE.md` (tên do Claude Code đọc), `Dockerfile`, giấy phép font `OFL.txt`, component React và file đặt tên theo định danh viết hoa (`WP-K0-05.yaml`) | `build/state.md`, `docs/glossary.md` |
 | ADR | `docs/adr/<NNNN>-<slug>.md`; số do Orchestrator cấp trong trường `adr` của gói việc | `docs/adr/0001-concat-b-frames.md` |
@@ -183,7 +188,7 @@ Mỗi file cảnh bằng mã (`scenes/<phân đoạn>/sc<N>.tsx`) export đúng 
 ### 5.4 Commit và pull request
 
 - Thông điệp commit: `<id gói việc>: <câu mệnh lệnh tiếng Anh>`, ví dụ `WP-K0-05: add segment fingerprint and stale matrix`. Commit ngoài gói việc dùng tiền tố `docs:`, `build:` hoặc `fix:`.
-- Một pull request cho một gói việc; tiêu đề trùng dòng đầu của commit chính.
+- Một pull request cho một đợt; tiêu đề `K<mốc>-d<n>: <tóm tắt>`. Pull request gói việc chỉ có ở các gói gộp trước bản lite.
 - Không commit `out/`, `.cache/`, `providers.json`, khoá hay token.
 
 ## 6. Việc cần làm theo sau

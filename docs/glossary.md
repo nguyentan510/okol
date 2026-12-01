@@ -122,11 +122,15 @@ Khi `docs/design.md` hoặc `docs/plan.md` dùng một từ khác với bảng n
 | mốc | `milestone` | K0–K6 | giai đoạn, phase, M0–M4 |
 | gói việc | `WP` | Đơn vị giao việc: một file YAML, một Builder, một nhánh | task, ticket, gói (trơn) |
 | làn | `lane` | Nhóm gói việc chạy song song với làn khác: A, B, C | track, luồng |
+| đợt | `wave` | Nhóm gói việc giao, tích hợp trên một nhánh đợt và đẩy GitHub cùng một pull request | batch, lô, sprint |
+| tích hợp | `integrated` | Gói đã merge vào nhánh đợt trên máy, chưa vào `main` | gộp (dành cho vào `main`) |
+| tác nhân con | `subagent` | Builder hoặc Reviewer chạy trong cùng máy với Orchestrator, worktree riêng | phiên con (khi nói về bản lite) |
 | gói tuần tự | `lane: sequential` | Gói phải xong trước khi mở các làn; nơi duy nhất được sửa thứ dùng chung | gói nền |
 | gói tích hợp | `lane: integration` | Gói cuối mốc, chạy trên máy mục tiêu, ra sản phẩm thật | gói tổng |
 | sở hữu | `owns` | Các đường dẫn một gói việc được ghi | phạm vi ghi |
 | điều kiện xong | `done` | Danh sách điều kiện máy kiểm được của một gói việc | DoD, tiêu chí hoàn thành |
-| lệnh kiểm | `verify` | Lệnh Builder và Reviewer chạy để chứng minh điều kiện xong | test (khi nói về cả bộ) |
+| lệnh kiểm | `verify` | Lệnh Builder và Reviewer chạy để chứng minh điều kiện xong của một gói | test (khi nói về cả bộ) |
+| lệnh kiểm đợt | `verify:wave` | Bản trên máy của toàn bộ CI, chạy trên nhánh đợt trước khi đẩy | CI cục bộ, cổng máy |
 | trả lại | `return` | Reviewer không cho đạt, kèm danh sách lỗi | reject, bounce |
 | trần vòng | `maxReturns`, `ownerScoringRoundsCap` | Số lần trả lại hoặc số vòng chấm tối đa | giới hạn vòng |
 | điểm chờ người | `humanGate` | Chỗ đội dừng chờ chủ dự án, ghi ở `build/human.md` | cổng (ngoài ba cổng video), HG |

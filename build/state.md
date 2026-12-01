@@ -5,16 +5,23 @@ Chỉ Orchestrator ghi file này.
 - **Mốc hiện tại:** K1 (Đoạn chuẩn), mở ngày 30/11/2026 theo chủ dự án. K0 đã qua (HG-K0-2). `concurrency` dựng khung mặc định: 4.
 - **Gói đang chạy:** không có. Đã gộp K1: N1–N7, 01–06.
 - **Gói đã gộp:** `WP-K0-01` (#2), `WP-K0-N1` (#3), `WP-K0-02` (#4, hợp đồng đóng băng ở v1.0), `WP-K0-05` (#6), `WP-K0-06` (#5, sau một lần trả lại), `WP-K0-03` (#7), `WP-K0-07` (#11), `WP-K0-04` (#9, sau một lần sửa CI treo), `WP-K0-08` (#13, EncodeProfile bFrames 0, ADR 0007), `WP-K0-N2` (#12, sau một lần CI đỏ do cứng concurrency 3), `WP-K0-09` (#15, lát cắt dọc và báo cáo K0, ADR 0009; một lần CI đỏ do file duyệt trùng sai tên), `WP-K0-N4` (#19, CI 6 job song song, khoảng 2 phút, ADR 0012), `WP-K0-N3` (#20, gói webpack chung theo nội dung và `onPhase`, lát cắt lạnh 49–52 s xuống 23 s, ADR 0011); đều Reviewer đạt, CI xanh, 30/11/2026.
-- **Việc kế tiếp:** `WP-K1-07` (bộ lỗi phát triển), `WP-K1-08` (bộ lỗi giữ kín, cần repo private), đo lại `concurrency` với hai cảnh vàng, rồi HG-K1-3. Báo cáo tiến độ: `build/report/2026-11-30.md`.
+- **Việc kế tiếp (đợt `K1-d1`):** soạn và giao `WP-K1-07` (bộ lỗi phát triển), `WP-K1-08` (bộ lỗi giữ kín, cần repo private), đo lại `concurrency` với hai cảnh vàng, rồi HG-K1-3. Báo cáo tiến độ: `build/report/2026-11-30.md`.
+
+## Quyết định đang mở
+
+| Mã | Câu hỏi | Đề xuất | Hậu quả nếu chưa trả lời |
+| --- | --- | --- | --- |
+| D-K1-2 | Ai tạo repo private cho `WP-K1-08`? | Chủ dự án tạo, cho Orchestrator quyền ghi | `WP-K1-08` chưa giao được |
+| D-K1-3 | Xoá 10 nhánh cũ trên GitHub (`wp/k0-01`…`wp/k0-07`, `wp/k0-n1`, `claude/compassionate-cerf-53tbwg`, `docs/glossary-naming`)? | Có, các gói đó đã gộp | Không ảnh hưởng việc làm, chỉ rối danh sách nhánh |
 
 ## Quyền và cách thực thi
 
-- **Giao thức tác nhân:** `docs/agents.md` (chủ dự án duyệt 30/11/2026). Áp dụng từ gói đầu tiên giao sau `WP-K0-09`. Từ 30/11/2026, phiên Orchestrator chính là phiên "Agent protocol analysis"; phiên Orchestrator cũ đã lưu trữ.
-- **Gộp:** chủ dự án cho phép Orchestrator tự gộp pull request của gói việc vào `main` khi Reviewer cho đạt và CI xanh (30/11/2026). Thiếu một trong hai điều kiện thì không gộp.
-- **Thực thi song song:** phiên chính là Orchestrator. Builder và Reviewer chạy trong phiên con riêng trên môi trường "okol", mỗi gói một nhánh `wp/k<mốc>-<nn>` và một pull request; Reviewer là phiên con mới cho mỗi pull request. Gói tuần tự có thể chạy trong phiên chính.
-- **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; phiên con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`). Các phiên con tạo trước quyết định này chạy Opus 5.5 và được để chạy tới hết gói.
-- **Giới hạn đồng thời:** từ 30/11/2026, tối đa 2 phiên Builder chạy cùng lúc (chủ dự án quyết, vì hạn mức 7 ngày của tài khoản ở mức cảnh báo). Builder đã nộp và đang chờ duyệt không tính.
-- **Vòng đời phiên con:** tối đa 3 phiên Builder và 1 phiên Reviewer mỗi gói chạy cùng lúc. Lưu trữ (archive) phiên Reviewer ngay khi gói gộp; phiên Builder khi gói gộp và làn của nó không còn gói kế tiếp ngay. Chi phí của mỗi phiên ghi vào `build/ledger.jsonl` lúc lưu trữ. (Chủ dự án đồng ý 30/11/2026.)
+- **Giao thức tác nhân:** `docs/agents.md` bản lite (chủ dự án quyết 01/12/2026), áp dụng từ đợt `K1-d1`. Bản lite thay giao thức 30/11/2026 và bản đề xuất v2 (chưa từng gộp). Phiên Orchestrator đặt tên `okol/orchestrator/<mã đợt>`.
+- **Gộp:** chủ dự án cho phép Orchestrator tự gộp pull request của đợt vào `main` khi lệnh kiểm đợt đạt trên máy và CI xanh (30/11/2026, áp cho đợt từ 01/12/2026). Gói chỉ được tích hợp vào nhánh đợt khi lệnh kiểm gói đạt, và Reviewer đạt với gói loại A.
+- **Thực thi:** Builder và Reviewer là tác nhân con trong cùng máy với Orchestrator, mỗi gói một worktree và một nhánh `wp/*` chỉ trên máy. Chỉ nhánh đợt `dot/k<mốc>-d<n>` được đẩy lên GitHub, một pull request mỗi đợt.
+- **Model:** Orchestrator dùng Claude Opus 5.5, effort medium; tác nhân con Builder và Reviewer dùng Claude Sonnet 5.5, effort medium (chủ dự án quyết 30/11/2026; bảng ở `CLAUDE.md`).
+- **Giới hạn đồng thời:** tối đa 2 Builder chạy cùng lúc (chủ dự án quyết 30/11/2026). Lệnh kiểm đợt và phép đo hiệu năng chạy khi không Builder nào chạy.
+- **Sao lưu giữa đợt:** bật (chủ dự án duyệt D-K1-1 ngày 01/12/2026). Orchestrator đẩy nhánh `wip/k<mốc>-d<n>` sau mỗi lần tích hợp, không mở pull request; xoá khi đợt gộp.
 - **Máy mục tiêu:** container cloud (4 lõi, 15 GB RAM, không GPU, Docker có nhưng phải tự chạy `dockerd`), theo chọn của chủ dự án; máy local của chủ dự án (4 lõi, 16 GB) là dự phòng. Mỗi lần đo ghi `lscpu` và `free`; hai lần đo lệch đáng kể thì chuyển sang máy local.
 
 ## K1: thứ tự giao
@@ -38,9 +45,9 @@ Chỉ Orchestrator ghi file này.
 
 ## Quy tắc Orchestrator rút ra
 
-- Mỗi gói đúng một phiên Reviewer mỗi lượt. Trước khi tạo Reviewer, liệt kê phiên có tag của gói để tránh trùng.
+- Mỗi gói đúng một Reviewer mỗi lượt.
 - File thêm vào nhánh gói phải đúng mẫu tên (`build/review/<id>[.r<n>].md`); chạy `check:owns` trước khi quyết giữ file lạ.
-- Không thu hẹp `owns` của một gói khi nhánh của nó đang mở: `check:owns` đọc `owns` từ `main`, nên nhánh đó sẽ bị báo vi phạm. Chỉ sửa file gói khi gói chưa giao hoặc đã gộp.
+- Không thu hẹp `owns` của một gói khi nhánh của nó đang mở: `check:owns` đọc `owns` từ nhánh đợt, nên nhánh gói sẽ bị báo vi phạm. Chỉ mở rộng theo ngoại lệ ở `docs/agents.md` mục 4.
 
 ## Việc hoãn từ review
 

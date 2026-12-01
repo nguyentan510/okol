@@ -1,32 +1,26 @@
-# Mẫu file gói việc. Ý nghĩa từng khoá: docs/agents.md, mục 4.
-# Chép thành build/packages/<id>.yaml, điền đủ rồi commit lên main trước khi giao.
+# Mẫu file gói việc. Ý nghĩa từng khoá: docs/agents.md, mục 6.
+# Chép thành build/packages/<id>.yaml, điền đủ rồi commit vào nhánh đợt trước khi giao.
+# owns của một thư mục mã gồm luôn test, package.json, tsconfig.json, README của thư mục đó và ADR được cấp.
+# Có ca thử đọc trạng thái sống của repo thì thêm vào done yêu cầu dùng file tạm.
 id: WP-K<milestone>-<nn>
 goal: "<một câu: gói xong thì hệ có thêm gì>"
 milestone: K<n>
-lane: "<A|B|C|sequential|integration>"
+wave: K<n>-d<n>
+type: A                   # A|B; xem docs/agents.md mục 3; nghi ngờ thì chọn A
 depends: []
 owns: []
 reads: []
-out_of_scope: []
-adr: null                 # số ADR Orchestrator cấp, ví dụ "0011"
+adr: null                 # số ADR Orchestrator cấp, ví dụ "0021"
 context:
-  - path: "<đường dẫn | link pull request>"
+  - path: "<đường dẫn>"
     why: "<một dòng: vì sao cần đọc>"
-env:
-  - "<điều kiện môi trường: số lõi CI, máy mục tiêu, khoá máy>"
 ask_before:
   - "<việc phải hỏi Orchestrator trước khi làm>"
-verify:
-  - pnpm install --frozen-lockfile
-  - pnpm test
-  - pnpm typecheck
-  - pnpm check:owns -- --package <id> --base origin/main
-extra_checks: []
+extra_checks: []          # chạy sau lệnh kiểm gói ở docs/agents.md mục 5
 done:
   - "<điều kiện đo được bằng lệnh và mã thoát>"
   - "không file nào ngoài owns bị đổi"
 human_gate: null
 max_returns: 2
 round: 1
-prior_review: null
-status: pending           # pending|assigned|submitted|in-review|returned|passed|merged|blocked|needs-decision
+status: pending           # pending|assigned|built|in-review|returned|integrated|merged|blocked|needs-decision

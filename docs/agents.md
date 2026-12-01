@@ -1,14 +1,15 @@
-# Giao thức tác nhân
+# Giao thức tác nhân (bản lite)
 
-File này là nguồn duy nhất của **cách làm** cho đội xây dựng okol: Orchestrator, Builder, Reviewer.
+File này là nguồn duy nhất của **cách làm** cho đội xây dựng okol: Orchestrator, Builder, Reviewer. File gói việc `build/packages/<id>.yaml` là nguồn duy nhất của **việc được giao**. Lời giao việc không chứa quy tắc; nó chỉ trỏ về hai nguồn này.
 
-Hai nguồn sự thật:
+Quy ước ngôn ngữ: tên file, khoá, giá trị enum và mã lỗi viết tiếng Anh. Thuật ngữ dùng tên chuẩn tiếng Việt trong `docs/glossary.md`. Mô tả viết tiếng Việt. Model, effort và quy tắc cứng nằm ở `CLAUDE.md`; quy tắc đặt tên nằm ở `docs/conventions.md`.
 
-- File gói việc `build/packages/<id>.yaml` là nguồn duy nhất của **việc được giao**.
-- File này là nguồn duy nhất của **cách làm**.
-- Phiếu giao việc không chứa quy tắc; nó chỉ trỏ về hai nguồn trên.
+Bốn nguyên tắc của bản lite (chủ dự án quyết ngày 01/12/2026):
 
-Quy ước ngôn ngữ: tên file, khoá, giá trị enum và mã lỗi viết tiếng Anh. Thuật ngữ dùng tên chuẩn tiếng Việt trong `docs/glossary.md`. Mô tả và diễn giải viết tiếng Việt. Model, effort và quy tắc cứng nằm ở `CLAUDE.md`; quy tắc đặt tên nằm ở `docs/conventions.md`.
+1. **Git trên máy trước, GitHub sau.** Mọi gói được làm, kiểm và tích hợp trên git của máy chạy phiên Orchestrator. GitHub chỉ nhận một nhánh đợt đã qua lệnh kiểm đợt.
+2. **Một phiên, nhiều tác nhân con.** Builder và Reviewer là tác nhân con chạy trong cùng máy với Orchestrator, mỗi gói một worktree. Không tạo phiên cloud riêng cho từng gói.
+3. **Reviewer chỉ cho gói loại A.** Gói loại B do Orchestrator đọc diff.
+4. **Một đợt, một pull request, một lần CI.** Không có pull request chỉ sửa `build/`.
 
 ---
 
@@ -16,218 +17,197 @@ Quy ước ngôn ngữ: tên file, khoá, giá trị enum và mã lỗi viết t
 
 | Vai (`role`) | Việc | Được ghi | Không được |
 | --- | --- | --- | --- |
-| `orchestrator` | Chia mốc thành gói việc, cấp số ADR, giao gói, gộp khi Reviewer `pass` và CI xanh, mở điểm chờ người | `build/state.md`, `build/packages/`, `build/log/`, `build/ledger.jsonl`, `build/human.md` | Viết mã sản phẩm; gộp khi thiếu một trong hai điều kiện |
-| `builder` | Làm một gói việc, tự chạy `verify`, viết ghi chú bàn giao | Đường dẫn trong `owns`, `build/handoff/<id>.md`, ADR được cấp | Ghi ngoài `owns`; nới ca thử hay ngưỡng; tự chọn số ADR |
-| `reviewer` | Đọc file gói, diff và ghi chú bàn giao bằng ngữ cảnh mới, tự chạy lại `verify`, kết luận | `build/review/<id>[.r<n>].md` | Sửa mã; gộp; đọc lập luận của Builder ngoài ghi chú bàn giao |
+| `orchestrator` | Mở và đóng đợt; soạn gói, cấp số ADR; giao gói; đọc diff gói loại B; tích hợp gói vào nhánh đợt; chạy lệnh kiểm đợt; đẩy nhánh đợt và gộp pull request đợt; mở điểm chờ người | `build/`; nhánh đợt (qua merge) | Viết mã sản phẩm; tích hợp gói khi lệnh kiểm gói chưa đạt; đẩy nhánh đợt khi lệnh kiểm đợt chưa đạt |
+| `builder` | Làm một gói trong worktree riêng; chạy lệnh kiểm gói; commit lên nhánh gói; viết ghi chú bàn giao | Đường dẫn trong `owns`, `build/handoff/<id>.md`, ADR được cấp | Ghi ngoài `owns`; nới ca thử hay ngưỡng; tự chọn số ADR; đẩy lên GitHub; merge vào nhánh đợt |
+| `reviewer` | Chỉ cho gói loại A: đọc file gói, diff và ghi chú bàn giao bằng ngữ cảnh mới, chạy lại lệnh kiểm gói, kết luận | `build/review/<id>[.r<n>].md` | Sửa mã; tích hợp; đọc lập luận của Builder ngoài ghi chú bàn giao |
 
-Reviewer được đọc ghi chú bàn giao vì đó là tạo tác đã commit; Reviewer không đọc hội thoại hay tin nhắn của phiên Builder.
-
----
-
-## 2. Định danh
-
-- Tên phiên: `okol/<role>/<id>[/r<n>]`, ví dụ `okol/reviewer/WP-K0-N2/r2`.
-- Tag phiên: `okol`, `<role>`, `<id>`, và `lane-<x>` nếu gói có làn.
-- Mỗi gói việc một phiên Builder; lượt sửa của cùng gói dùng lại phiên đó.
-- Mỗi lượt duyệt một phiên Reviewer mới (`r1`, `r2`…).
-- Nhánh: `wp/<id viết thường>`, ví dụ `wp/k0-09`, `wp/k0-n2`.
-- Commit ghi đúng phiên đã làm commit đó.
-- Dòng sổ trong `build/ledger.jsonl` dùng tên phiên ở trường `session`.
+Builder và Reviewer được tạo bằng công cụ tác nhân con, có worktree riêng, đúng model và effort trong `CLAUDE.md`. Reviewer là tác nhân con mới cho mỗi lượt duyệt và không nhận gì từ Builder ngoài các tạo tác đã commit.
 
 ---
 
-## 3. Vòng đời gói việc
+## 2. Đợt và định danh
+
+- **Đợt** là nhóm gói được giao, tích hợp và đẩy lên GitHub cùng nhau. Mã đợt: `K<mốc>-d<n>`, ví dụ `K1-d1`. Một đợt nên có tối đa 4 gói hoặc khoảng 3 giờ làm việc (ước lượng), để việc chưa đẩy không lớn.
+- Nhánh đợt: `dot/k<mốc>-d<n>`, tách từ `origin/main` mới nhất. Đây là nhánh duy nhất được đẩy lên GitHub.
+- Nhánh gói: `wp/<id viết thường>`, tách từ nhánh đợt, **chỉ nằm trên máy**, không bao giờ đẩy.
+- Tác nhân con: mô tả `okol/<role>/<id>[/r<n>]`, ví dụ `okol/reviewer/WP-K1-07/r2`.
+- Phiên Orchestrator: `okol/orchestrator/<mã đợt>` khi mở phiên mới cho đợt; một phiên có thể chạy tiếp nhiều đợt nếu ngữ cảnh còn gọn.
+- Commit ghi đúng tác nhân đã làm. Dòng sổ `build/ledger.jsonl` ghi tên tác nhân ở trường `session`.
+
+---
+
+## 3. Loại gói
+
+**Loại A** (bắt buộc Reviewer) khi có ít nhất một điều:
+
+- sửa `packages/contracts`, lõi `packages/kit`, `fixtures/`, Dockerfile hoặc `EncodeProfile`;
+- đụng `okol.thresholds.json` hoặc mã đọc ngưỡng;
+- tạo hay sửa nội dung sản phẩm (lời, bảng phác, giọng, minh hoạ, cảnh);
+- diff trên 150 dòng, không tính lockfile và ảnh golden;
+- có ADR mới.
+
+**Loại B** là mọi gói còn lại. Orchestrator ghi loại trong khoá `type` của file gói lúc soạn gói; nghi ngờ thì chọn A.
+
+---
+
+## 4. Vòng đời gói việc
 
 ```
-pending → assigned → submitted → in-review → (returned → submitted)* → passed → merged
-                         ↘ blocked | needs-decision ↗
+pending → assigned → built → [in-review → (returned → built)*] → integrated → merged
+                        ↘ blocked | needs-decision ↗
 ```
 
-- `assigned`: Orchestrator tạo phiên Builder, đặt `status: assigned`.
-- `submitted`: Builder mở pull request và báo `submitted`.
-- `in-review`: Orchestrator tạo phiên Reviewer.
-- `returned`: tăng `round`. Vượt `max_returns` thì dừng; Orchestrator chia lại gói hoặc mở điểm chờ người.
-- `passed`: Reviewer `pass` và CI xanh trên đúng commit đã duyệt.
-- `merged`: gộp khi Reviewer `pass` **và** CI xanh trên đúng head đang gộp. Nếu `main` đã đổi phần mã sau lần CI xanh thì merge `main` vào nhánh, chờ CI chạy lại, rồi mới gộp.
-- Sau khi gộp:
-  1. cập nhật file gói, `build/state.md`, `build/log/`, `build/ledger.jsonl`;
-  2. lưu trữ phiên Reviewer;
-  3. lưu trữ phiên Builder nếu làn không có gói kế ngay.
+- `assigned`: Orchestrator đã giao cho tác nhân con Builder.
+- `built`: Builder báo lệnh kiểm gói đạt trên một commit của nhánh gói.
+- `in-review`, `returned`: chỉ gói loại A. Bị trả lại thì tăng `round`; vượt `max_returns` thì dừng, Orchestrator chia lại gói hoặc mở điểm chờ người.
+- `integrated`: Orchestrator đã merge nhánh gói vào nhánh đợt.
+- `merged`: pull request của đợt đã gộp vào `main`.
 
-Khi nhánh của gói đang mở, Orchestrator chỉ được đổi `status`, `round`, `prior_review` trong file gói trên `main`, vì `check:owns` đọc `owns` từ `main`. Ngoại lệ duy nhất: khi Builder báo `needs-decision` vì việc trong `done` buộc phải sửa file ngoài `owns`, Orchestrator được **mở rộng** `owns` (không bao giờ thu hẹp) và các mục `done` đi kèm, ghi lý do ngay trong file gói và nhật ký.
+Trong đợt, file gói nằm trên nhánh đợt, và `check:owns` đọc `owns` từ nhánh đợt. Orchestrator không thu hẹp `owns` của gói đang làm. Ngoại lệ duy nhất: khi Builder báo `needs-decision` vì việc trong `done` buộc phải sửa file ngoài `owns`, Orchestrator được **mở rộng** `owns` cùng các mục `done` đi kèm, ghi lý do trong file gói và nhật ký, rồi Builder merge nhánh đợt vào nhánh gói.
 
 ---
 
-## 4. File gói việc
+## 5. Lệnh kiểm
 
-Mẫu: `build/packages/_template.yaml`. Orchestrator điền đủ `context`, `env`, `ask_before`, `adr`, rồi commit file gói lên `main` **trước** khi giao.
+Mọi lệnh phải thoát 0; mã thoát thật ghi vào báo cáo hoặc nhật ký.
+
+**Lệnh kiểm gói** (`verify`): Builder chạy trong worktree của gói, Reviewer chạy lại.
+
+```
+pnpm install --frozen-lockfile
+pnpm check:owns -- --package <id> --base dot/k<mốc>-d<n>
+pnpm typecheck
+pnpm test
+<extra_checks của file gói>
+```
+
+**Lệnh kiểm đợt** (`verify:wave`): Orchestrator chạy trên nhánh đợt sau khi đã merge `origin/main` mới nhất vào nhánh đợt. Đây là bản trên máy của toàn bộ CI.
+
+```
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
+pnpm smoke:render
+pnpm --filter @okol/kit run test:determinism
+pnpm --filter @okol/kit run spike -- --scene spike-gsap
+pnpm --filter @okol/kit run spike -- --scene spike-motion-blur
+```
+
+Máy có 4 lõi dùng chung. Lệnh kiểm đợt, phép đo hiệu năng và bản dựng nghiệm thu chỉ chạy khi không có Builder nào đang chạy. Orchestrator giữ khoá máy.
+
+---
+
+## 6. File gói việc
+
+Mẫu: `build/packages/_template.yaml`. Orchestrator commit file gói vào nhánh đợt **trước** khi giao.
 
 | Khoá | Nghĩa |
 | --- | --- |
-| `id`, `goal`, `milestone`, `lane` | Định danh, một câu "gói xong thì hệ có thêm gì", mốc, làn |
-| `depends` | Gói phải `merged` trước khi giao |
-| `owns`, `reads`, `out_of_scope` | Được ghi, được đọc, không làm |
-| `adr` | Số ADR Orchestrator cấp, ví dụ `"0011"`; `null` nếu gói không cần |
+| `id`, `goal`, `milestone`, `wave` | Định danh, một câu "gói xong thì hệ có thêm gì", mốc, mã đợt |
+| `type` | `A` hoặc `B` theo mục 3 |
+| `depends` | Gói phải `integrated` hoặc `merged` trước khi giao |
+| `owns`, `reads` | Được ghi, được đọc |
+| `adr` | Số ADR Orchestrator cấp, ví dụ `"0021"`; `null` nếu không cần |
 | `context` | Mỗi mục một `path` và một dòng `why` |
-| `env` | Điều kiện môi trường: số lõi CI, máy mục tiêu, khoá máy |
 | `ask_before` | Việc riêng của gói phải hỏi Orchestrator trước khi làm |
-| `verify`, `extra_checks` | Lệnh chứng minh điều kiện xong; `extra_checks` là lệnh riêng của gói ngoài bộ chung |
+| `extra_checks` | Lệnh riêng của gói, chạy thêm sau lệnh kiểm gói |
 | `done` | Điều kiện đo được bằng lệnh và mã thoát; luôn có "không file nào ngoài owns bị đổi" |
 | `human_gate` | Điểm chờ người gắn với gói, hoặc `null` |
-| `max_returns`, `round`, `prior_review` | Trần vòng, lượt hiện tại, file review của lượt trước |
-| `status` | Một giá trị trong vòng đời ở mục 3 |
+| `max_returns`, `round`, `status` | Trần vòng, lượt hiện tại, trạng thái theo mục 4 |
+
+Khi soạn `owns`:
+
+- Gói sở hữu một thư mục mã thì `owns` gồm luôn test, `package.json`, `tsconfig.json` và README của thư mục đó, cộng file ADR được cấp.
+- Tìm test đọc trạng thái sống của repo (ví dụ đọc `okol.thresholds.json` hay `projects/` thật). Thấy thì thêm vào `done` yêu cầu ca thử dùng file tạm.
 
 ---
 
-## 5. Phiếu giao việc
+## 7. Giao việc và báo cáo
 
-Tám mục, đúng thứ tự; mục rỗng ghi `-`, không bỏ.
+Lời giao cho tác nhân con Builder:
 
 ```
-# <ROLE> <id> r<n>
-
-## 1. identity
-role: <builder|reviewer>
-package: <id>
-round: <n>
-branch: wp/<id viết thường>
-lane: <x>
-
-## 2. goal
-<goal của file gói>
-
-## 3. scope
-owns: <...>
-reads: <...>
-out_of_scope: <...>
-adr: <số | ->
-
-## 4. context
-- <path>: <why>
-- env: <...>
-
-## 5. round_context
-<lượt 1: -. Lượt n: lý do trả lại, commit duyệt trước, phần cần xem lại>
-
-## 6. done_when
-verify:
-- <lệnh>
-extra_checks:
-- <lệnh>
-done:
-- <mục>
-
-## 7. ask_before
-- <mục riêng của gói>
-- (luôn có) đặt quy ước mới; đổi hợp đồng; ghi ngoài owns;
-  số đo trái giả định thiết kế; câu cần xem hoặc nghe
-
-## 8. report
-Theo docs/agents.md mục 6.
-Trước khi làm, đọc: CLAUDE.md, docs/agents.md, file gói, các mục trong context.
+BUILDER <id> r<n>
+Worktree: nhánh wp/<id viết thường>, tách từ dot/k<mốc>-d<n>.
+Đọc trước: CLAUDE.md, docs/agents.md, build/packages/<id>.yaml và các mục trong context.
+Vòng trước: <- | lý do trả lại và build/review/<id>[.r<n>].md>
+Báo cáo theo docs/agents.md mục 7.
 ```
 
----
+Lời giao cho Reviewer giống vậy, thay dòng đầu bằng `REVIEWER <id> r<n>` và thêm commit cần duyệt.
 
-## 6. Báo cáo về Orchestrator
-
-Dòng đầu cố định:
+Báo cáo là tin cuối của tác nhân con. Dòng đầu cố định, các dòng sau đủ khoá, không có nội dung thì ghi `-`:
 
 ```
 <ROLE> <id> [r<n>]: <status>
-```
-
-- Builder: `submitted` | `blocked` | `needs-decision`
-- Reviewer: `pass` | `returned`
-
-Các dòng sau đủ mọi khoá, đúng thứ tự; không có nội dung thì ghi `-`:
-
-```
-pr: <link | ->
-commit: <sha>
+commit: <sha trên nhánh gói>
 verify: <lệnh>=<mã thoát>; ...
-ci: green | red | pending | unchecked
 blocking: <mỗi lỗi một dòng | ->
 decisions: <câu hỏi đóng cho Orchestrator | ->
 unchecked: <điều chưa kiểm | ->
-detail: <build/handoff/... | build/review/...>
+detail: <build/handoff/<id>.md | build/review/<id>[.r<n>].md>
 ```
 
-Quy tắc:
+- Builder: `built` | `blocked` | `needs-decision`
+- Reviewer: `pass` | `returned`
 
-- Mã thoát là số thật đã chạy.
-- Reviewer chỉ ghi `pass` khi đã đọc CI trên cùng commit. CI chưa xong thì ghi `ci: pending`; Orchestrator chờ CI.
-- Chi tiết dài nằm trong ghi chú bàn giao hoặc báo cáo Reviewer; tin nhắn chỉ trỏ tới.
+Ghi chú bàn giao `build/handoff/<id>.md` có năm mục: **Đã làm**, **Quyết định đã chọn**, **Chưa chắc**, **Số đo** (`-` nếu không đo), **Cách kiểm lại** (lệnh và mã thoát thật).
 
-Orchestrator gửi phiên con:
+Báo cáo Reviewer `build/review/<id>.md` (lượt n ≥ 2: `<id>.r<n>.md`) có năm mục, mỗi mục một tiêu đề cấp hai: `verdict` (kèm commit đã duyệt), `verify_rerun`, `done_check`, `scope_check` (file đổi so với `owns`; ca thử hay ngưỡng có bị nới không), `notes` (lỗi chặn, ghi chú không chặn, điều chưa kiểm).
+
+Orchestrator nhắn tiếp tác nhân con đang chạy:
 
 ```
 ORCH → <id> [r<n>]: <yêu cầu một câu>
 reason: <nguyên nhân đã kiểm>
 do: <các bước>
-constraints: <không rebase, không force-push, không nới ca thử...>
 ```
 
 ---
 
-## 7. Quy tắc làm việc
+## 8. Vòng lặp của Orchestrator
 
-- Merge `main` vào nhánh khi cần; không rebase, không force-push, không sửa lịch sử nhánh người khác.
-- CI đỏ: tìm nguyên nhân gốc; chạy lại tối đa một lần; không tắt hay bỏ qua ca thử.
+**Mở đợt**
+
+1. `git fetch origin main`; tạo nhánh `dot/k<mốc>-d<n>` từ `origin/main`.
+2. Đọc `build/state.md`, gồm cả mục "Quyết định đang mở". Đợt đầu của mốc: phân loại "Việc hoãn từ review" thành ba nhóm: vào gói của mốc, hoãn kèm mốc đích, hoặc bỏ. Gạch mục đã xong.
+3. Soạn file gói, commit vào nhánh đợt.
+
+**Chạy đợt**
+
+4. Giao tối đa 2 Builder cùng lúc, chạy nền. Gói cần đo hiệu năng chạy một mình.
+5. Nhận báo cáo `built`: tự chạy lại `check:owns` trên nhánh gói; đọc ghi chú bàn giao. Loại B: đọc diff rồi quyết. Loại A: giao Reviewer.
+6. Đạt: `git merge --no-ff wp/<id>` vào nhánh đợt, đặt `status: integrated`, xoá worktree và nhánh gói. Còn chỗ thì giao gói kế.
+7. `needs-decision`: tự quyết nếu thuộc quyền Orchestrator; nếu không, ghi `build/human.md` và hỏi chủ dự án. Câu chặn gói đang chạy thì hỏi ngay; câu không gấp thì gom vào bảng quyết định cuối đợt.
+
+**Đóng đợt**
+
+8. Merge `origin/main` vào nhánh đợt; chạy lệnh kiểm đợt. Đỏ thì sửa trên máy qua gói (hoặc gói N mới) rồi chạy lại.
+9. Cập nhật `build/` trên nhánh đợt trong một commit: file gói, `state.md`, `log/`, `ledger.jsonl` (kể cả dòng của chính Orchestrator), `human.md`.
+10. Chỉ khi lệnh kiểm đợt đạt hết: đẩy nhánh đợt, mở pull request `K<mốc>-d<n>: <tóm tắt>`. CI xanh thì gộp (chủ dự án cho phép), đặt `status: merged` cho các gói ở đợt sau, xoá nhánh đợt.
+11. CI đỏ trên pull request đợt: tìm nguyên nhân gốc trên máy, sửa, chạy lại lệnh kiểm đợt, đẩy commit mới. Không sửa thẳng trên GitHub.
+12. Báo chủ dự án theo `CLAUDE.md`. Mục "Cần bạn" là bảng quyết định có mã (`D-K<mốc>-<n>`), mỗi dòng một câu hỏi đóng, đề xuất và hậu quả nếu chưa trả lời.
+
+Thông báo chỉ xác nhận (đăng ký theo dõi, commit cũ, đã gộp) không cần xử lý. Orchestrator chỉ theo dõi pull request của đợt.
+
+---
+
+## 9. Mất máy và sao lưu
+
+Máy của phiên có thể bị thu hồi; việc chưa đẩy sẽ mất. Vì vậy đợt phải ngắn (mục 2) và nhánh đợt được đẩy ngay khi đạt. Mặc định không đẩy gì giữa đợt. Chỉ khi chủ dự án bật sao lưu (ghi trong `build/state.md`), Orchestrator đẩy thêm nhánh đợt lên `wip/k<mốc>-d<n>` sau mỗi lần tích hợp gói. Nhánh `wip/*` không mở pull request nên không chạy CI, và bị xoá khi đợt gộp.
+
+---
+
+## 10. Quy tắc làm việc
+
+- Merge thay vì rebase; không force-push; không sửa lịch sử nhánh người khác.
+- Lệnh kiểm đỏ: tìm nguyên nhân gốc; chạy lại tối đa một lần; không tắt hay bỏ qua ca thử.
 - Gặp mục `ask_before`: dừng, báo `needs-decision`.
 - Không commit secret, đầu ra dựng, bộ nhớ đệm, khoá hay token.
 - Phép đo hiệu năng chạy trên máy mục tiêu, lần lượt, dưới khoá máy.
 
 ---
 
-## 8. Ghi chú bàn giao và báo cáo Reviewer
+## 11. Áp dụng
 
-Ghi chú bàn giao `build/handoff/<id>.md` có đúng năm mục, theo thứ tự:
-
-1. **Đã làm**
-2. **Quyết định đã chọn**
-3. **Chưa chắc**
-4. **Số đo** (ghi `-` nếu gói không đo gì)
-5. **Cách kiểm lại** (lệnh và mã thoát thật)
-
-Báo cáo Reviewer `build/review/<id>.md` cho lượt 1, `build/review/<id>.r<n>.md` cho lượt n ≥ 2. Có đúng tám mục, mỗi mục một tiêu đề cấp hai, theo thứ tự:
-
-| Mục | Nội dung |
-| --- | --- |
-| `verdict` | `pass` hoặc `returned`, kèm commit đã duyệt |
-| `verify_rerun` | Bảng lệnh và mã thoát Reviewer tự chạy |
-| `ci` | `green`, `red`, `pending` hoặc `unchecked`, kèm commit CI đã chạy |
-| `done_check` | Từng mục `done` kèm bằng chứng |
-| `scope_check` | File đổi so với `owns`; ca thử hay ngưỡng có bị nới không |
-| `blocking` | Lỗi buộc trả lại, mỗi lỗi một dòng có đường dẫn |
-| `non_blocking` | Ghi chú không chặn gộp; Orchestrator chuyển vào "Việc hoãn từ review" |
-| `unchecked` | Điều Reviewer chưa kiểm và lý do |
-
----
-
-## 9. Vòng lặp của Orchestrator
-
-Khi giao gói:
-
-1. Kiểm `depends` đã `merged` và không có điểm chờ người chặn.
-2. Điền và commit file gói lên `main`.
-3. Sinh phiếu giao việc (mục 5).
-4. Tạo phiên con với tên, tag, model và effort đúng `CLAUDE.md`.
-
-Khi nhận báo cáo:
-
-1. Đọc dòng đầu; đối chiếu số liệu với GitHub hoặc file trước khi tin.
-2. Xử lý theo trạng thái:
-   - `submitted` → tạo phiên Reviewer.
-   - `pass` và CI xanh đúng head → gộp.
-   - `returned` hoặc CI đỏ → gửi `ORCH →` kèm nguyên nhân gốc.
-   - `needs-decision` → tự quyết nếu thuộc quyền Orchestrator; nếu không, ghi `build/human.md` và hỏi chủ dự án.
-3. Sau khi gộp: làm các bước ở mục 3.
-
-Trả lời chủ dự án theo đúng ba kiểu quy định trong `CLAUDE.md`.
-
----
-
-## 10. Áp dụng
-
-Giao thức áp dụng cho mọi gói giao sau ngày 30/11/2026, bắt đầu từ gói đầu tiên sau `WP-K0-09`. `WP-K0-09` đang chạy theo cách cũ và không bị sửa file gói giữa chừng. Ghi chú bàn giao và báo cáo Reviewer đã gộp trước đó giữ nguyên định dạng cũ.
+Bản lite thay bản trước từ đợt `K1-d1`, bắt đầu với `WP-K1-07`. Gói đã gộp, ghi chú bàn giao và báo cáo Reviewer cũ giữ nguyên định dạng. Giá trị `status` cũ (`submitted`, `passed`) chỉ còn trong file gói đã gộp.

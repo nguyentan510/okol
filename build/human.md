@@ -102,3 +102,10 @@ Vật phẩm: `packages/verify/metrics/human/pairs.json` (năm clip neo là năm
 | Duyệt kịch bản và bảng phác | K2 | Kịch bản kèm nguồn, bảng phác cả video | Đạt, hoặc ghi chú theo beat |
 | Nghe nhạc | K2 | Một phút video có giọng và nhạc | Nghe được suốt 3 phút không |
 | Cổng 3 video một | cuối K2 | Video, báo cáo K2, sổ chi phí | Ghi chú theo mốc thời gian |
+
+## Giao thức lite (01/12/2026)
+
+- [x] Chủ dự án duyệt hai đề xuất của bản v2: Orchestrator ghi thẳng `build/` không qua pull request riêng; gói loại B không cần Reviewer, Orchestrator đọc diff.
+- [x] Chủ dự án yêu cầu dựng lại luồng tác nhân ở mức lite: làm và kiểm trên git của máy, chỉ đẩy GitHub khi mọi thứ đã ổn. Orchestrator viết `docs/agents.md` bản lite; bản lite thay bản v2 chưa gộp.
+- [x] Chủ dự án duyệt bản lite và cho áp dụng; duyệt D-K1-1: bật sao lưu giữa đợt lên nhánh `wip/*`.
+- [ ] D-K1-2, D-K1-3: xem `build/state.md`, mục "Quyết định đang mở".
