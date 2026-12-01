@@ -11,8 +11,13 @@ Chỉ Orchestrator ghi file này.
 
 | Mã | Câu hỏi | Đề xuất | Hậu quả nếu chưa trả lời |
 | --- | --- | --- | --- |
-| D-K1-2 | Ai tạo repo private cho `WP-K1-08`? | Chủ dự án tạo, cho Orchestrator quyền ghi | `WP-K1-08` chưa giao được |
 | D-K1-3 | Xoá 10 nhánh cũ trên GitHub (`wp/k0-01`…`wp/k0-07`, `wp/k0-n1`, `claude/compassionate-cerf-53tbwg`, `docs/glossary-naming`)? | Có, các gói đó đã gộp | Không ảnh hưởng việc làm, chỉ rối danh sách nhánh |
+
+## Bộ lỗi giữ kín
+
+- Repo private `nguyentan510/okol-faults-holdout`, Orchestrator tạo ngày 01/12/2026 theo chủ dự án (D-K1-2).
+- Không clone repo này vào máy khi có Builder đang chạy. `WP-K1-08` chạy một mình: Reviewer clone vào thư mục ngoài repo okol, cài lỗi, đẩy, rồi xoá bản trên máy trước khi giao gói khác.
+- Builder không bao giờ nhận đường dẫn hay tên repo này trong lời giao việc.
 
 ## Quyền và cách thực thi
 
